@@ -1,0 +1,42 @@
+name: Repository checks
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  scaffold:
+    name: Repository scaffold
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Check project structure
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          for directory in rtl src/siliconpilot tests/unit tests/cocotb tests/holdout formal benchmarks configs scripts docs results; do
+            if [[ ! -d "$directory" ]]; then
+              echo "::error::Missing directory: $directory"
+              exit 1
+            fi
+          done
+
+          test -s README.md
+          test -s proposal.md
+
+      - name: Summarize CI scope
+        shell: bash
+        run: |
+          echo "Repository structure and project documents checked." >> "$GITHUB_STEP_SUMMARY"
+          echo "RTL simulation, formal verification, and Python tests are pending implementation." >> "$GITHUB_STEP_SUMMARY"

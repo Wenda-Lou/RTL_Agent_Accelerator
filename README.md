@@ -6,7 +6,7 @@ SiliconPilot-V is an RTL engineering and agent experimentation framework grounde
 
 The central question: **Can an AI agent use real EDA feedback to locate and repair RTL defects while preserving functional correctness?**
 
-> **Current status: repository scaffolding.** Apart from this README and the project proposal, source files, configurations, tests, scripts, and other documents are empty placeholders. No accelerator, verification workflow, or agent is runnable yet, and no experimental results are available.
+> **Current status: repository scaffolding.** A minimal CI workflow checks the repository structure and the presence of nonempty project documents. Apart from that workflow, this README, and the project proposal, source files, configurations, tests, scripts, and other documents are empty placeholders. No accelerator, hardware verification workflow, or agent is runnable yet, and no experimental results are available.
 
 See [proposal.md](proposal.md) for the full proposal and six-week implementation plan.
 
@@ -73,7 +73,7 @@ All files below have been created. Their descriptions indicate planned responsib
 ├── .gitignore                   # Git ignore rules placeholder
 ├── .github/
 │   └── workflows/
-│       └── ci.yml               # CI configuration placeholder
+│       └── ci.yml               # Repository structure and document checks
 ├── rtl/
 │   ├── fifo.sv                  # Parameterizable synchronous FIFO
 │   ├── stream_buffer.sv         # Streaming interface buffer
@@ -178,7 +178,7 @@ The implementation will follow these constraints:
 | Optional implementation analysis | Vivado or OpenROAD |
 | Experiment infrastructure | Git, GitHub Actions, structured logs |
 
-Tool versions, installation instructions, and dependency locking will be added during implementation. The `pyproject.toml`, setup scripts, and CI configuration are currently empty, so installation, test, and execution commands are not yet available.
+Tool versions, installation instructions, and dependency locking will be added during implementation. The `pyproject.toml` and setup scripts are currently empty, so installation, test, and execution commands are not yet available. The current CI workflow runs on pushes, pull requests, and manual dispatches; it checks repository directories and nonempty project documents. Hardware regression and Python test jobs will be added as their implementations become available.
 
 ## Development Roadmap
 
