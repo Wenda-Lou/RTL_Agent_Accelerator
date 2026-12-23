@@ -3,8 +3,9 @@
 Reserved for controlled RTL mutations and their measured verification
 outcomes.
 
-**Current state:** no accelerator RTL exists, so no meaningful RTL mutation
-or mutation result can exist yet. This directory contains only this README.
+**Current state:** Phase 1 accelerator RTL exists and passes directed
+bring-up, but no mutation benchmark has been defined or run yet. This
+directory contains only this README.
 
 Phase 3 targets at least six meaningful mutations. Each will identify the
 original and mutated behavior, the changed source location, expected effect,

@@ -1,5 +1,10 @@
 # Phase 0 report — repository audit and reinitialization
 
+> **Historical Phase 0 snapshot.** Statements below such as “no accelerator
+> RTL exists” describe the repository at the end of Phase 0. Current
+> implementation and verification status is in
+> [PHASE1_REPORT.md](PHASE1_REPORT.md) and [README.md](../README.md).
+
 **Date:** 2026-12-23
 
 **Baseline commit:** `59f2fd5` on `main` (`origin/main`), working tree clean

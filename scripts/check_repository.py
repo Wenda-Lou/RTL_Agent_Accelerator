@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check Phase 0 repository hygiene without running any accelerator tests."""
+"""Check Phase 1 repository hygiene without running accelerator simulations."""
 
 from __future__ import annotations
 
@@ -17,14 +17,31 @@ REQUIRED_FILES = (
     "README.md",
     "pyproject.toml",
     "requirements-dev.txt",
+    "toolchain.json",
     "docs/SPEC.md",
     "docs/ARCHITECTURE.md",
     "docs/ROADMAP.md",
     "docs/DEVELOPMENT.md",
     "docs/PHASE0_REPORT.md",
+    "docs/PHASE1_REPORT.md",
     "docs/learning/README.md",
     "docs/archive/proposal-v0.md",
+    "reports/phase1/README.md",
+    "reports/phase1/waveforms/README.md",
+    "reports/phase1/waveforms/normal.vcd",
+    "reports/phase1/waveforms/stalled.vcd",
+    "rtl/sync_fifo.sv",
+    "rtl/int8_multiply_lanes.sv",
+    "rtl/dot_product_add_tree.sv",
+    "rtl/dot_product_top.sv",
+    "scripts/setup_eda.py",
+    "scripts/tool_environment.py",
+    "scripts/run_phase1_tests.py",
     "scripts/run_smoke.py",
+    "verification/directed/tb_sync_fifo.sv",
+    "verification/directed/tb_arithmetic_datapath.sv",
+    "verification/directed/tb_dot_product_top.sv",
+    "verification/directed/tb_phase1_waveforms.sv",
 )
 
 AREA_READMES = (
@@ -45,6 +62,7 @@ IGNORED_DIRECTORY_NAMES = {
     ".mypy_cache",
     ".pytest_cache",
     ".ruff_cache",
+    ".tools",
     ".tox",
     ".venv",
     "__pycache__",
@@ -87,17 +105,6 @@ def validate() -> list[str]:
         if path.stat().st_size == 0:
             errors.append(f"empty file: {path.relative_to(ROOT).as_posix()}")
 
-    rtl_sources = sorted(
-        path.relative_to(ROOT).as_posix()
-        for path in (ROOT / "rtl").rglob("*")
-        if path.is_file() and path.suffix in {".v", ".sv", ".svh", ".vh"}
-    )
-    if rtl_sources:
-        errors.append(
-            "Phase 0 must not contain accelerator RTL yet: "
-            + ", ".join(rtl_sources)
-        )
-
     agent_sources = sorted(
         path.relative_to(ROOT).as_posix()
         for path in (ROOT / "agent").rglob("*.py")
@@ -121,10 +128,13 @@ def main() -> int:
         return 1
 
     print(
-        "Phase 0 repository checks passed: layout, nonempty documents, and "
-        "no accelerator RTL or agent code."
+        "Phase 1 repository checks passed: required RTL, tests, documents, "
+        "and evidence files are present and nonempty."
     )
-    print("This is repository hygiene only, not accelerator verification.")
+    print(
+        "This is repository hygiene only; it is not a substitute for "
+        "accelerator verification."
+    )
     return 0
 
 

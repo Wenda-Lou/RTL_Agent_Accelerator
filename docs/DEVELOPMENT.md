@@ -1,48 +1,48 @@
 # Development guide
 
-**Status:** Phase 0 infrastructure for review. No accelerator RTL exists, so
-all current checks are repository, Python, or trivial tool-operation checks.
+**Status:** Phase 1 RTL and directed bring-up are implemented and validated.
+The authoritative hardware behavior is [SPEC.md](SPEC.md); recorded results
+are in [PHASE1_REPORT.md](PHASE1_REPORT.md).
 
 **Last updated:** 2026-12-23
 
-## 1. Environment baseline and compatibility
+## 1. Environment baseline
 
-The project targets an open-source Linux/WSL-compatible workflow. Development
-may also use native Windows, but WSL2/Linux is recommended once RTL and cocotb
-simulation begin. This audit ran on native Windows; no WSL distribution was
-installed, and GitHub Actions was not executed.
+The project targets an open-source Linux/WSL-compatible workflow. This host
+runs native Windows x64; no WSL distribution or GitHub Actions run was
+available. The persistent Phase 1 Windows environment lives in the ignored
+`.tools/` directory and is reproducible from `toolchain.json`.
 
-| Component | Phase 0 evaluation | Result |
+| Component | Phase 1 observed version | Current use |
 | --- | --- | --- |
-| CPython | 3.12.14 on Windows x64; CI configured for 3.12 | Python and pinned test dependencies worked. Other Python versions were not evaluated. |
-| pytest | 9.2.0 | Installed, imported, and ran infrastructure tests. |
-| cocotb | 2.1.0 | Installed and imported; no accelerator simulation ran. |
-| GNU Make | 4.4.1 | Used locally with a portable binary; CI's Ubuntu runner supplies `make`. |
-| Verilator | 5.055 devel snapshot | Trivial register probe compiled and simulated after supplying a compatible C++ compiler and Make. |
-| Icarus Verilog | 14.0 devel snapshot | Trivial register probe compiled and simulated. |
-| Yosys | 0.72+113 snapshot | Synthesized the trivial probe and passed `check -assert`. |
-| SymbiYosys | v0.72, Z3 4.15.5 | Proved a one-property reset probe. |
-| OpenSTA | Not installed | `sta` was not found; no timing smoke test or constraint was evaluated. |
-| GitHub Actions | Workflow defined | Not run in this audit; no hosted result is claimed. |
+| CPython | 3.12.14 | Test runner, repository checks, pytest infrastructure |
+| pytest / cocotb | 9.2.0 / 2.1.0 | Repository tests / future cocotb work; Phase 1 RTL tests are SystemVerilog |
+| OSS CAD Suite | snapshot `2026-12-23`, Windows x64 | Pinned EDA environment in `.tools/oss-cad-suite` |
+| Verilator | 5.055 devel, rev `v5.054-687-gcb98c223d` | `--lint-only -Wall` at FIFO depths 1, 3, and 4 |
+| Icarus Verilog | 14.0 devel (`s20260301-1708-geb2f75a2a-dirty`) | Directed compile and simulation with `vvp` |
+| Yosys | 0.72+113, git `9e486d9dc` | Generic synthesis/elaboration check, not PPA signoff |
+| SymbiYosys / Z3 | v0.72 / 4.15.5 | Phase 0 smoke only; no accelerator properties yet |
+| GNU Make / w64devkit | GNU Make 4.4.1, w64devkit 2.12.1, GCC 16.2.0 | Native Windows Verilator host build and task runner |
+| OpenSTA | Not installed | Phase 5 timing work; D-08 is deferred |
 
-The EDA smoke tools came from the official **YosysHQ OSS CAD Suite snapshot
-dated 2026-12-23** on Windows x64 and a separate portable GNU toolchain for
-the host C++ build. That snapshot contains development builds, not a claim of
-stable production versions. CI pins the same snapshot date. Re-evaluate and
-record versions again before making performance or compatibility claims.
+The OSS CAD Suite and w64devkit archives are verified against the SHA-256
+digests in [toolchain.json](../toolchain.json). The suite contains
+development snapshots, not stable release versions. CI requests the same
+suite snapshot date. `scripts/run_phase1_tests.py` records observed tool
+versions on every run; a mismatch should be noticed and resolved, not ignored.
 
-On native Windows, the suite lacked `make` and OpenSTA, and the pre-existing
-MSYS2 GCC installation failed to link Verilator's generated C++ probe.
-Supplying portable w64devkit GCC 16.2.0 and GNU Make resolved the Verilator
-build. Prefer WSL/Linux for hardware work unless this native setup is
-deliberately maintained. Exact evidence and limits are in
-[PHASE0_REPORT.md](PHASE0_REPORT.md).
+Native Windows note: the OSS suite does not include GNU Make or OpenSTA, and
+the pre-existing MSYS2 GCC failed to link a Verilator C++ build during Phase
+0. The pinned w64devkit compiler and Make resolved that. The host setup is
+therefore persisted as two pinned components rather than relying on whatever
+compiler is on PATH.
 
-## 2. Python setup
+## 2. Setup
 
-Use a virtual environment and install the complete pinned dependency set.
-The project is not yet an installable Python package, so do not use an
-editable-install command.
+### 2.1 Python environment
+
+Use a virtual environment and install the pinned development dependencies.
+The project is not an installable Python package yet.
 
 Linux/WSL:
 
@@ -50,8 +50,6 @@ Linux/WSL:
 python3.12 -m venv .venv
 source .venv/bin/activate
 python -m pip install --requirement requirements-dev.txt
-python scripts/check_toolchain.py --require python
-make check
 ```
 
 Windows PowerShell:
@@ -59,101 +57,136 @@ Windows PowerShell:
 ```powershell
 py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install --requirement requirements-dev.txt
-.\.venv\Scripts\python.exe scripts\check_toolchain.py --require python
-.\.venv\Scripts\python.exe scripts\check_repository.py
-.\.venv\Scripts\python.exe -m pytest
 ```
 
-If `py` is unavailable, invoke a Python 3.12 interpreter directly. The
-harness runtime Python used for this audit is not a contributor prerequisite
-and should not be hard-coded in project files. Activate the environment for
-`make` targets, or set `PYTHON` to the environment's interpreter:
-`make check PYTHON=/path/to/.venv/bin/python`.
+### 2.2 Persistent local EDA environment (Windows x64)
 
-`requirements-dev.txt` pins direct and transitive packages used during the
-audit. It has no hashes. When changing a pin, install into a fresh
-environment, run `check_toolchain.py --require python`, rerun `make check`
-and the EDA smoke probes, and record the observed versions. Do not add a
-framework until a phase needs it.
+From the repository, run:
+
+```powershell
+.\.venv\Scripts\python.exe scripts\setup_eda.py
+.\.venv\Scripts\python.exe scripts\check_toolchain.py
+.\.venv\Scripts\python.exe scripts\run_smoke.py --require all
+```
+
+`setup_eda.py`:
+
+1. downloads the exact archives named in `toolchain.json` (or reuses a cached
+   archive whose SHA-256 still matches);
+2. checks byte size and SHA-256 before extraction;
+3. extracts into `.tools/oss-cad-suite` and `.tools/w64devkit`; and
+4. verifies required entry points, without modifying system `PATH` or global
+   tool installations.
+
+It is idempotent: existing valid installations are left in place. To rebuild,
+remove the specific component directory under `.tools/` and rerun. Without
+`--keep-archives`, downloaded archives are removed after extraction so they do
+not accumulate. `.tools/` is ignored by Git.
+
+`scripts/tool_environment.py` puts the suite's `bin`/`lib` and w64devkit's
+`bin` first on the subprocess `PATH`, sets the suite variables
+`YOSYSHQ_ROOT`, `PYTHON_EXECUTABLE`, `SSL_CERT_FILE`, and `VERILATOR_ROOT`
+when applicable, and falls back to ordinary `PATH` tools when `.tools/` is
+absent. The existing smoke and toolchain scripts use this helper, so
+`python scripts/run_smoke.py --require all` and
+`python scripts/run_phase1_tests.py` need no manual shell activation on this
+host.
+
+### 2.3 Linux/WSL and CI
+
+Use the official [OSS CAD Suite](https://github.com/YosysHQ/oss-cad-suite-build)
+snapshot dated `2026-12-23`, enter its environment so `verilator`, `iverilog`,
+`vvp`, `yosys`, and `sby` are on `PATH`, then run:
+
+```bash
+python scripts/check_toolchain.py --require simulation
+python scripts/run_phase1_tests.py
+```
+
+The Python runner detects tools on `PATH` when `.tools/` is not present. The
+Windows setup script intentionally rejects non-Windows hosts rather than
+silently installing a different layout. OpenSTA remains a separate Phase 5
+dependency; it is not required for Phase 1 directed checks.
 
 ## 3. Task runner
 
-The [Makefile](../Makefile) is the task entry point for Linux, WSL, and CI.
-Native Windows without `make` can run the same Python commands directly.
+[Makefile](../Makefile) is the Linux/WSL/CI entry point. On native Windows
+without GNU Make, use the Python commands directly.
 
-| Target | What it does | Hardware verification? |
-| --- | --- | --- |
-| `make help` | Lists Phase 0 targets. | No |
-| `make repository-check` | Validates required files, area READMEs, nonempty files, and Phase 0 boundary. | No |
-| `make test` | Runs pytest infrastructure tests. | No |
-| `make toolchain` | Reports tool/package discovery and versions; missing tools do not fail by default. | No |
-| `make toolchain-python` | Requires Python, pytest, and cocotb. | No |
-| `make check` | Repository check, pytest, and required Python tooling. | No |
-| `make smoke` | Runs whichever of the four EDA probes are installed; missing tools are skipped. | No — tool smoke only |
-| `make smoke-required` | Requires all four EDA probes and fails if one is missing or fails. | No — tool smoke only |
+| Target | Action |
+| --- | --- |
+| `make help` | List available targets. |
+| `make setup-eda` | Install/verify the pinned Windows `.tools` environment. |
+| `make check` | Repository check, pytest infrastructure tests, and Python tool profile. |
+| `make repository-check` | Required Phase 1 files, nonempty evidence, and no AI agent code. |
+| `make test` | Pytest infrastructure tests only (not RTL simulations). |
+| `make toolchain` | Discover/report tool versions; missing tools do not fail by default. |
+| `make toolchain-python` | Require Python, pytest, and cocotb. |
+| `make smoke` | Run whichever trivial EDA probes are available. |
+| `make smoke-required` | Require all four Phase 0 EDA probes. |
+| `make phase1-check` | Run lint, generic Yosys check, invalid-parameter checks, FIFO/top directed simulations, and waveform capture. |
 
-`make check` is the normal Phase 0 check. Python tests assert repository
-hygiene and tool-discovery behavior; they do not inspect accelerator signals.
-`make smoke` can pass with zero probes when no EDA tool is installed. Use
-`make smoke-required` when a pass must include tool execution.
+`make check` is the fast repository/Python gate. `make phase1-check` is the
+Phase 1 RTL gate and may take longer. It runs only directed bring-up, not the
+future randomized cocotb closure.
 
-Direct equivalents to the four EDA smoke probes, using the active Python:
-
-```bash
-python scripts/run_smoke.py
-python scripts/run_smoke.py --require all
-python scripts/check_toolchain.py
-python scripts/check_toolchain.py --json
-```
-
-The smoke script uses a temporary directory, executes a trivial 8-bit
-register transfer in Verilator and Icarus, synthesizes that probe in Yosys,
-and proves one reset property in SymbiYosys with Z3. It never synthesizes or
-simulates the planned accelerator. Its source files are in
-[verification/smoke](../verification/smoke).
-
-## 4. Installing EDA tools
-
-For repeatable local work, use a Linux/WSL2 environment and the official
-[OSS CAD Suite](https://github.com/YosysHQ/oss-cad-suite-build) release. The
-snapshot evaluated here is dated `2026-12-23`; the CI workflow asks
-`YosysHQ/setup-oss-cad-suite@v4` for that exact version. Extract it outside
-the repository, enter its environment so its `bin` directory is on `PATH`,
-then run:
+Direct commands:
 
 ```bash
-python scripts/check_toolchain.py
+python scripts/setup_eda.py          # Windows x64, optional if tools already on PATH
 python scripts/run_smoke.py --require all
+python scripts/run_phase1_tests.py
+python scripts/check_toolchain.py
 ```
 
-On Windows, the suite's `environment.ps1` may be blocked by PowerShell's
-script execution policy; use its provided environment launcher or adjust
-policy for that shell after reviewing it. Native Windows Verilator also needs
-a compatible C++ compiler and GNU Make. `scripts/check_toolchain.py` and
-`scripts/run_smoke.py` support the suite's `verilator_bin` executable on
-Windows and derive `VERILATOR_ROOT` when possible.
+`run_phase1_tests.py` writes per-check logs, `.vvp` build products, and a
+`summary.json` under ignored `reports/generated/phase1/`. It writes curated
+VCDs to `reports/phase1/waveforms/`, which are intentionally tracked.
 
-The suite did not contain OpenSTA. OpenSTA is a separate dependency for
-Phase 5 static timing analysis; install it in Linux/WSL when timing work
-starts and verify it with `check_toolchain.py --require synthesis`. No
-timing constraints, libraries, or scripts have been created yet because the
-technology target is not approved (D-08).
+## 4. What the Phase 1 runner checks
+
+1. **Verilator lint:** `--lint-only -Wall --top-module dot_product_top` with
+   `FIFO_DEPTH` 1, 3, and 4.
+2. **Generic synthesis/elaboration:** Yosys reads the four RTL files, checks
+   hierarchy, runs `proc`/`opt`/`check -assert`, runs `synth`, and checks the
+   result again. This proves generic synthesizability at the tool level only;
+   it is not a PPA or timing result.
+3. **Invalid parameters:** FIFO `DEPTH=0` and `DATA_WIDTH=0` wrappers must fail
+   elaboration and mention the named illegal-parameter guard.
+4. **FIFO directed simulations:** Icarus runs `tb_sync_fifo` at
+   `(depth, width)` = `(1,18)`, `(3,18)`, `(4,18)`, and `(3,7)`. The
+   scoreboard checks occupancy-driven ready/valid, full push/pop,
+   simultaneous full push/pop, empty-pop rejection, pointer wrap, stall
+   stability, reset discard, and transaction conservation.
+5. **Arithmetic datapath module check:** `tb_arithmetic_datapath` directly
+   checks all four 16-bit product values and the 18-bit adder-tree result over
+   75 directed/structured words (300 products).
+6. **Top-level directed simulations:** `tb_dot_product_top` runs at FIFO
+   depths 1, 3, and 4. It checks zero and mixed-sign arithmetic, all-`-128`
+   maximum (`65536`) and all-`-128`×`127` minimum (`-65024`) vectors,
+   continuous traffic, input bubbles, full-FIFO stall and release, fill/drain,
+   idle/active/stalled reset cases, transaction conservation, latency, and
+   initiation interval.
+7. **Waveforms:** `tb_phase1_waveforms` is compiled and run in normal and
+   `STALLED_WAVE` modes for depth 4, producing `normal.vcd` and `stalled.vcd`.
+
+Read [PHASE1_REPORT.md](PHASE1_REPORT.md) for the measured outcomes and
+[reports/phase1/README.md](../reports/phase1/README.md) for the evidence map.
 
 ## 5. CI
 
-[.github/workflows/ci.yml](../.github/workflows/ci.yml) defines two hosted
-jobs:
+[.github/workflows/ci.yml](../.github/workflows/ci.yml) defines two jobs:
 
-1. **Repository and Python checks** — checks out the repository, installs
-   Python 3.12 and `requirements-dev.txt`, runs the repository-guard script,
-   pytest, and the required Python tool profile.
-2. **EDA infrastructure smoke** — installs the date-pinned OSS CAD Suite and
-   runs the four trivial probes with `--require all`.
+1. **Repository and Python checks** — Python 3.12, pinned test dependencies,
+   `check_repository.py`, pytest, and the required Python tool profile.
+2. **EDA infrastructure smoke and Phase 1 RTL checks** — installs the
+   date-pinned OSS CAD Suite, runs the trivial EDA probes, then runs
+   `scripts/run_phase1_tests.py` (lint, generic synthesis, invalid-parameter
+   checks, directed simulations, and waveform generation).
 
-Both jobs use read-only repository permissions and do not upload or push
-artifacts. The workflow is intentionally minimal: it is not a hardware
-regression and does not install OpenSTA. It was syntax-checked and its local
-commands were exercised, but it has **not** run on GitHub Actions yet.
+Both use read-only repository permissions. The RTL job does not install
+OpenSTA. A hosted result is not claimed here; the workflow was modified after
+the last push, so its next run still needs to be observed.
 
 ## 6. Formatting and naming conventions
 
@@ -161,38 +194,38 @@ Rules are defined in [.editorconfig](../.editorconfig) and
 [.gitattributes](../.gitattributes):
 
 - UTF-8 text, LF line endings, final newline, no trailing whitespace except
-  where Markdown hard breaks require it;
+  Markdown hard breaks;
 - two-space indent for Markdown, YAML, TOML, and JSON;
 - four-space indent for Python, SystemVerilog, and `.sby` files;
 - tabs for Makefile recipes; and
-- no generated artifacts or virtual environments in version control.
+- generated build products and virtual environments stay ignored.
 
-Planned RTL conventions, to apply once hardware exists: one module per file,
-file and module names in `lower_snake_case`, signals in `lower_snake_case`,
-constants in `UPPER_SNAKE_CASE`, ANSI-style port declarations, and no
-inferred latches or unintended combinational loops. Reset names follow the
-approved polarity (`rst_n` only if active-low is approved). Test modules and
-test functions use descriptive names that state the behavior checked.
+RTL conventions: one module per file; file/module names `lower_snake_case`;
+signals `lower_snake_case`; constants `UPPER_SNAKE_CASE`; ANSI-style ports;
+explicit signed types and width extensions at arithmetic boundaries;
+registered datapath variables use a `_q` suffix where it helps distinguish
+state from combinational signals. Do not add a module solely to hide a
+one-line equation; keep control logic where its contract is visible.
 
-Python: modules, functions, and variables in `snake_case`; classes in
-`PascalCase`; tests named `test_*.py`; avoid wildcard imports. No formatting
-tool is mandated or installed in Phase 0, so `.editorconfig` and review are
-the formatting contract.
+Python: modules/functions/variables `snake_case`; classes `PascalCase`; tests
+`test_*.py`; standard library first. No formatting tool is mandated.
 
-## 7. What counts as evidence
+## 7. Evidence rules
 
-Every result must name its scope and command. Keep these categories separate:
+Keep these categories separate:
 
-- **Repository hygiene:** required documents exist; placeholders and Phase 0
-  boundary are enforced. This is not verification.
-- **Python tooling:** pinned packages import and the discovery script works.
-  This is not hardware verification.
-- **EDA infrastructure smoke:** a simulator or prover operates on a trivial
-  probe. This is not accelerator verification or synthesis analysis.
-- **Accelerator verification:** a future, named test or proof establishes a
-  property of the approved accelerator on a stated configuration.
+- **Repository hygiene:** required files exist and Phases 0/1 have the expected
+  artifacts. This is not hardware verification.
+- **Tool configuration/smoke:** tools start and solve trivial probes. This is
+  not accelerator verification.
+- **Phase 1 directed bring-up:** the testbenches check listed scenarios and
+  produce the results in [PHASE1_REPORT.md](PHASE1_REPORT.md). This is
+  evidence for those scenarios, not coverage closure.
+- **Phase 2 closure and later:** independent reference model, randomized
+  accepted-transaction thresholds, formal proofs, mutations, holdout, PPA and
+  timing remain future work as described in [ROADMAP.md](ROADMAP.md).
 
-Generated outputs belong under ignored `reports/generated/` or a temporary
-directory. Curated reports with commands, versions, seeds, and assumptions
-belong in `reports/`; never present planned, inferred, or fabricated numbers
-as measured results.
+Generated scratch output belongs under `reports/generated/` (ignored) or a
+temporary directory. Curated reports with commands, versions, transaction
+sizes/counts, seeds, and assumptions belong in `reports/`. Never present
+planned or inferred performance numbers as measured results.

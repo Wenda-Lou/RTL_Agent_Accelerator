@@ -1,6 +1,7 @@
 # Python environments and caches
 .venv/
 venv/
+.tools/
 __pycache__/
 *.py[cod]
 .pytest_cache/
@@ -32,3 +33,6 @@ sim_build/
 obj_dir/
 verification/**/results.xml
 reports/generated/
+
+# Curated Phase 1 waveform evidence is intentionally tracked.
+!reports/phase1/waveforms/*.vcd

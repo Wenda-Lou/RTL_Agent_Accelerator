@@ -2,16 +2,18 @@
 
 **A hardware-first RTL engineering project and hands-on learning platform.**
 
-SiliconPilot-V is rebuilding around a real, synthesizable digital accelerator:
-a four-lane signed INT8 streaming dot-product engine. RTL design, computer
+SiliconPilot-V is built around a real, synthesizable digital accelerator: a
+four-lane signed INT8 streaming dot-product engine. RTL design, computer
 architecture, functional and formal verification, synthesis, timing analysis,
 and reproducible experiments are the primary work. AI-assisted RTL diagnosis
 and repair are a later, secondary differentiator built on that foundation.
 
-> **Current status: Phase 0 — repository reinitialized for human review
-> (2026-12-23).** No accelerator RTL has been implemented. No reference model,
-> accelerator test suite, formal property, synthesis result, timing result,
-> mutation benchmark, or AI repair result exists yet.
+> **Current status: Phase 1 — approved RTL implemented and directed bring-up
+> passed (2026-12-23).** The Phase 1 tests cover arithmetic boundaries,
+> streaming and stall behavior, FIFO corner cases, reset cases, latency, and
+> initiation interval. Full Phase 2 verification, the Python reference model,
+> formal properties, mutations, AI repair, and timing analysis are still
+> future work.
 
 ## Project objective
 
@@ -27,41 +29,48 @@ The project should demonstrate strong conventional hardware engineering:
 The target MVP completion date is **March 2027**. The schedule is flexible and
 does not override engineering quality.
 
-## Proposed MVP scope — not yet approved
+## Approved and implemented Phase 1 design
 
-The initial hardware target is a single-clock streaming accelerator with:
+D-01 through D-07 were approved by the project owner on 2026-12-23. D-08
+(technology-specific synthesis target and timing constraints) remains
+deferred to Phase 5.
 
-- four pairs of signed INT8 operands and four signed multipliers;
-- a full-precision signed 18-bit dot-product result;
-- a pipelined datapath targeting one accepted transaction per cycle when
-  there is no backpressure;
-- ready/valid input and output handshakes;
-- synchronous FIFO buffering with correct backpressure and reset behavior; and
-- synthesizable SystemVerilog in one clock domain.
+- 64-bit packed input: four signed `x` bytes in `in_data[31:0]` followed by
+  four signed `w` bytes in `in_data[63:32]`, lane `i` at byte `8*i`.
+- Four signed INT8 multipliers and a two-stage compute pipeline:
+  registered signed 16-bit products, then a balanced adder tree with signed
+  17-bit pair sums and a registered signed 18-bit result.
+- Signed 18-bit full-precision output; no saturation, truncation, or `tlast`.
+- Ready/valid handshakes with global stall of the two compute stages and an
+  independent synchronous output FIFO, default depth 4.
+- Active-low synchronous reset that flushes all in-flight transactions.
+- Fixed four-lane architecture; the reusable FIFO has parameterized data
+  width and depth, supporting depth 1 and positive non-power-of-two depths.
+- Exact handshake latency of **3 clock cycles** and initiation interval **1
+  cycle** under continuous traffic with no output backpressure.
 
-Operand delivery, exact port widths, pipeline structure, FIFO placement and
-depth, reset polarity, and other microarchitecture choices remain open for
-human review. See [SPEC.md](docs/SPEC.md) for proposed requirements and
-[ARCHITECTURE.md](docs/ARCHITECTURE.md) for alternatives and decision points.
-
-Asynchronous FIFOs, multi-clock CDC, full AXI integration, systolic arrays,
-and complex multi-agent systems are outside the MVP.
+Exact ports, packing, timing behavior, and reset/FIFO contracts are in
+[SPEC.md](docs/SPEC.md); implementation rationale and module descriptions are
+in [ARCHITECTURE.md](docs/ARCHITECTURE.md). Asynchronous FIFOs, multi-clock
+CDC, full AXI integration, systolic arrays, and complex multi-agent systems
+remain outside the MVP.
 
 ## Status at a glance
 
-| Area | Phase 0 status | Evidence or next gate |
+| Area | Current status | Evidence or next gate |
 | --- | --- | --- |
-| Repository and docs | Reorganized and awaiting review | This README and [PHASE0_REPORT.md](docs/PHASE0_REPORT.md) |
-| Development infrastructure | Added and smoke-checked; CI defined but not yet executed on GitHub | [DEVELOPMENT.md](docs/DEVELOPMENT.md) |
-| Accelerator RTL | Not implemented | Phase 1, after design approval |
-| Reference model | Not implemented | Phase 2 |
-| Accelerator verification | Not implemented | Phase 2 |
+| Repository and documentation | Phase 0 complete; Phase 1 docs updated | [PHASE1_REPORT.md](docs/PHASE1_REPORT.md) |
+| Local EDA environment | Persistent pinned `.tools` environment restored on this host | [DEVELOPMENT.md](docs/DEVELOPMENT.md), [toolchain.json](toolchain.json) |
+| Accelerator RTL | Implemented; Verilator lint and generic Yosys synthesis/elaboration pass | `rtl/`, [PHASE1_REPORT.md](docs/PHASE1_REPORT.md) |
+| Directed accelerator verification | Passed for FIFO/top depths 1, 3, 4; boundary, stall, reset, latency and II checks | `verification/directed/`, [PHASE1_REPORT.md](docs/PHASE1_REPORT.md) |
+| Reference model and randomized closure | Not implemented | Phase 2 |
 | Formal properties and mutations | Not implemented | Phase 3 |
 | AI diagnosis and repair | Not implemented | Phase 4 |
-| Synthesis, timing, experiments, release | Not performed | Phase 5 |
+| Technology-specific synthesis, timing, experiments, release | Not performed; generic Yosys check only | Phase 5 |
 
-The trivial EDA probes in [verification/smoke](verification/smoke) only check
-that installed tools work. They are **not** accelerator verification.
+The trivial EDA probes in [verification/smoke](verification/smoke) check tool
+operation only. The directed tests in `verification/directed/` are bring-up
+checks, not full verification closure or signoff.
 
 ## Repository map
 
@@ -69,11 +78,12 @@ that installed tools work. They are **not** accelerator verification.
 .
 ├── README.md                  Project overview and current status
 ├── docs/                      Specification, architecture, roadmap, development guide
+│   ├── PHASE0_REPORT.md       Historical Phase 0 audit and review handoff
+│   ├── PHASE1_REPORT.md       Phase 1 implementation and verification evidence
 │   ├── learning/              Learning notes and the per-phase learning contract
-│   ├── archive/               Superseded proposal, retained for history
-│   └── PHASE0_REPORT.md       Audit, toolchain evidence, and review handoff
-├── rtl/                       Future synthesizable accelerator RTL
-├── verification/              Future accelerator verification; Phase 0 checks live here
+│   └── archive/               Superseded proposal, retained for history
+├── rtl/                       Four approved synthesizable RTL modules
+├── verification/              Directed tests, scoreboard infrastructure, smoke probes
 ├── reference/                 Future bit-accurate Python reference model
 ├── formal/                    Future formal properties and harnesses
 ├── synthesis/                 Future synthesis scripts and timing constraints
@@ -81,28 +91,30 @@ that installed tools work. They are **not** accelerator verification.
 ├── holdout/                   Future independent evaluation tests
 ├── agent/                     Future AI diagnosis and repair code
 ├── experiments/               Future reproducible experiment definitions
-├── reports/                   Curated and generated evidence; empty of DUT results
-├── scripts/                   Repository, toolchain-check, and smoke-test automation
-├── .github/workflows/ci.yml   Python checks and EDA tool smoke checks
+├── reports/                   Phase 1 evidence and future reports
+├── scripts/                   Setup, environment, RTL validation, and repository checks
+├── toolchain.json             Pinned Windows EDA archives and SHA-256 digests
+├── .github/workflows/ci.yml   Python checks, EDA smoke, and Phase 1 RTL checks
 ├── Makefile                   Task runner for Linux, WSL, and CI
 ├── pyproject.toml             Pytest configuration
 └── requirements-dev.txt       Pinned Python development dependencies
 ```
 
-Each future-work area has a README explaining its scope. There are no empty
-placeholder modules pretending to be implementations. No license file is
-committed because a license has not been selected.
+`.tools/` is the ignored persistent local toolchain directory. It is not
+committed. No license file is committed because a license has not been
+selected.
 
 ## Start with these documents
 
 | Document | Purpose |
 | --- | --- |
-| [docs/SPEC.md](docs/SPEC.md) | Proposed hardware requirements, open decisions, and future acceptance criteria |
-| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Hardware concepts, architectural alternatives, and the Phase 1 approval gate |
+| [docs/SPEC.md](docs/SPEC.md) | Approved hardware contract, exact ports, arithmetic, FIFO/reset rules, latency and II |
+| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Approved microarchitecture, module responsibilities, control signals, and design rationale |
 | [docs/ROADMAP.md](docs/ROADMAP.md) | Phase 0–5 sequence, evidence required at each gate, and target date |
-| [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) | Tool compatibility, setup, task runner, conventions, and CI scope |
+| [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) | Pinned toolchain setup, task runner, verification commands, conventions, and CI scope |
 | [docs/learning/README.md](docs/learning/README.md) | How concepts, tradeoffs, approvals, implementation, and reflection fit together |
-| [docs/PHASE0_REPORT.md](docs/PHASE0_REPORT.md) | Repository audit, toolchain smoke results, limitations, and review checklist |
+| [docs/PHASE1_REPORT.md](docs/PHASE1_REPORT.md) | Phase 1 results, test matrix, latency evidence, waveform references, and remaining limits |
+| [reports/phase1/README.md](reports/phase1/README.md) | Curated results and links to waveform files |
 
 The previous proposal is retained as a **non-authoritative** historical
 document at [docs/archive/proposal-v0.md](docs/archive/proposal-v0.md).
@@ -112,39 +124,47 @@ not govern.
 ## Quick development checks
 
 Create a Python 3.12 virtual environment, install the pinned dependencies, and
-run the infrastructure checks:
+run the infrastructure and Phase 1 checks.
+
+Linux/WSL with the pinned OSS CAD Suite tools on `PATH`:
 
 ```bash
 python3.12 -m venv .venv
 source .venv/bin/activate
 python -m pip install --requirement requirements-dev.txt
 make check
+make phase1-check
 ```
 
-On Windows PowerShell, invoke the virtual-environment interpreter directly if
-`make` is unavailable:
+Windows PowerShell, using the hash-pinned `.tools` environment:
 
 ```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install --requirement requirements-dev.txt
+.\.venv\Scripts\python.exe scripts\setup_eda.py
 .\.venv\Scripts\python.exe scripts\check_repository.py
 .\.venv\Scripts\python.exe -m pytest
-.\.venv\Scripts\python.exe scripts\check_toolchain.py --require python
+.\.venv\Scripts\python.exe scripts\run_phase1_tests.py
 ```
 
-If EDA tools are installed and on `PATH`, `make smoke-required` runs the four
-trivial Verilator, Icarus Verilog, Yosys, and SymbiYosys probes. The smoke run
-requires no accelerator RTL and produces no hardware verification claim.
+`scripts/run_phase1_tests.py` runs Verilator lint, a generic Yosys
+synthesis/elaboration check, invalid-parameter checks, FIFO tests at depths
+1, 3, and 4 (plus a width-7 parameter check), a module-level arithmetic
+datapath check, full top-level directed tests at depths 1, 3, and 4, and both
+waveform scenarios. Its results are directed bring-up evidence, not complete
+verification.
 
 ## Status language and working rules
 
 Documents distinguish **proposed** requirements, **approved** decisions,
 **implemented** functionality, **verified** functionality, and **future**
 work. A design is not approved until recorded in the specification or
-architecture decision log after human review. Passing a tool probe or a
-repository test is not hardware verification.
+architecture decision log after human review. Passing a tool probe, lint run,
+or directed test is not full hardware verification.
 
-Major microarchitecture decisions are not made silently. Phase 1 starts only
-after the decisions listed in [ARCHITECTURE.md](docs/ARCHITECTURE.md) are
-reviewed. The project stops at Phase 0 pending that review.
+D-01 through D-07 are approved and implemented in Phase 1. D-08 remains
+pending for Phase 5. Phase 2 should not begin until the Phase 1 results and
+next verification plan are reviewed.
 
 ## License
 

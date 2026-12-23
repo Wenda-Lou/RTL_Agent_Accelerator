@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "platform": "windows-x64",
+  "validated_date": "2026-12-23",
+  "install_root": ".tools",
+  "components": {
+    "oss-cad-suite": {
+      "version": "2026-12-23",
+      "url": "https://github.com/YosysHQ/oss-cad-suite-build/releases/download/2026-12-23/oss-cad-suite-windows-x64-20261223.tgz",
+      "filename": "oss-cad-suite-windows-x64-20261223.tgz",
+      "size_bytes": 566365518,
+      "sha256": "e9d9c744ffb9948672d383481159f2b16558187f4d0931f2f66c969244b4f6fe",
+      "extract": "tar-gzip",
+      "top_level": "oss-cad-suite",
+      "required_paths": [
+        "bin/yosys.exe",
+        "bin/verilator_bin.exe",
+        "bin/iverilog.exe",
+        "bin/vvp.exe",
+        "bin/sby.exe",
+        "bin/z3.exe",
+        "lib/python3.exe",
+        "share/verilator/include/verilated_std.sv"
+      ]
+    },
+    "w64devkit": {
+      "version": "2.12.1",
+      "url": "https://github.com/skeeto/w64devkit/releases/download/v2.12.1/w64devkit-x64-2.12.1.7z.exe",
+      "filename": "w64devkit-x64-2.12.1.7z.exe",
+      "size_bytes": 69548888,
+      "sha256": "4b83a2d99084cd47a63d7845cfcf6cb21423a2b941ef59f7b17d152d82e3333a",
+      "extract": "w64devkit-sfx",
+      "top_level": "w64devkit",
+      "required_paths": [
+        "bin/g++.exe",
+        "bin/make.exe"
+      ]
+    }
+  }
+}

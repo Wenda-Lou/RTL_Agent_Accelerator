@@ -9,16 +9,17 @@ overrides engineering quality.
 
 | Phase | Objective | Status |
 | --- | --- | --- |
-| **0. Repository reinitialization** | Audit, clean structure, documentation, development infrastructure, toolchain smoke tests | **Delivered for human review** |
-| **1. Specification and microarchitecture** | Approve the hardware contract and design, then implement it incrementally | Blocked on human approval |
+| **0. Repository reinitialization** | Audit, clean structure, documentation, development infrastructure, toolchain smoke tests | **Complete; reviewed before Phase 1** |
+| **1. Specification and microarchitecture** | Approve the hardware contract and design, then implement it incrementally | **Implemented; directed bring-up passed; awaiting Phase 2 review** |
 | **2. Reference model and functional verification** | Independent bit-accurate model, directed and randomized tests, scoreboard | Not started |
 | **3. Formal verification and mutation benchmarks** | Meaningful properties and controlled RTL mutations | Not started |
 | **4. AI-assisted diagnosis and repair** | Automated repair loop evaluated against baselines and a protected holdout | Not started |
 | **5. Synthesis, timing, experiments, release** | Reproducible PPA analysis, final experiments, documentation, release | Not started |
 
-Phase 0 evidence is summarized in [PHASE0_REPORT.md](PHASE0_REPORT.md).
-The workflow is defined in [.github/workflows/ci.yml](../.github/workflows/ci.yml),
-but no GitHub Actions run has been executed or claimed during Phase 0.
+Phase 0 evidence is summarized in [PHASE0_REPORT.md](PHASE0_REPORT.md); Phase 1
+evidence is in [PHASE1_REPORT.md](PHASE1_REPORT.md). The workflow is defined
+in [.github/workflows/ci.yml](../.github/workflows/ci.yml). Hosted CI results
+are not claimed here unless separately observed and recorded.
 
 ## How every subsequent phase works
 
@@ -33,8 +34,9 @@ Each phase follows the same learning-oriented sequence:
 5. **Verify** with tests, proofs, or analysis appropriate to the phase.
 6. **Document the result and lessons learned**, including failures and limits.
 
-The current approval queue is D-01 through D-08 in
-[ARCHITECTURE.md](ARCHITECTURE.md). No later phase starts automatically.
+Phase 1 decisions D-01 through D-07 were approved by the project owner on
+2026-12-23. D-08 remains deferred to Phase 5. No later phase starts
+automatically.
 
 ## Phase 0 — Repository reinitialization
 
@@ -66,31 +68,41 @@ implementation.
 
 ## Phase 1 — Hardware specification and RTL microarchitecture
 
-**Purpose:** Turn the proposed scope into an approved, precise, teachable
-design before writing the accelerator.
+**Purpose:** Turn the approved scope into a precise, teachable design and
+implement it incrementally.
 
 **Concepts:** signed arithmetic and bit growth; latency versus throughput and
 initiation interval; pipeline registers and clock enable; ready/valid
 handshakes; synchronous FIFO operation; reset semantics; combinational paths
 around ready signals.
 
-**Work:**
+**Delivered:**
 
-1. Review the draft in [SPEC.md](SPEC.md) and [ARCHITECTURE.md](ARCHITECTURE.md).
-2. Choose or revise D-01 through D-07, recording each approval, date, and
-   rationale. D-08 can remain deferred to Phase 5.
-3. Rewrite the chosen design as an approved specification: exact ports,
-   widths, lane/byte order, timing diagram, cycle latency, stall behavior,
-   FIFO rules, reset rules, and configuration parameters.
-4. Implement only that approved design in small pieces, starting with a
-   synchronous FIFO behavior check and arithmetic building blocks, then
-   integrating the pipeline and stream boundary.
-5. Run lint/elaboration and limited bring-up checks as each piece is added.
-   Full functional closure and randomized evidence belong to Phase 2.
+- recorded owner approval for D-01 through D-07 and rewrote [SPEC.md](SPEC.md)
+  and [ARCHITECTURE.md](ARCHITECTURE.md) with exact interface, arithmetic,
+  FIFO, reset, stall, latency, and initiation-interval contracts;
+- restored a persistent, hash-pinned local EDA environment under ignored
+  `.tools/`, with setup and environment helpers;
+- implemented `sync_fifo`, `int8_multiply_lanes`, `dot_product_add_tree`, and
+  `dot_product_top`;
+- added directed FIFO and top-level bring-up tests for arithmetic boundaries,
+  continuous streaming and bubbles, backpressure, fill/drain, simultaneous
+  full push/pop, pointer wraparound, reset in idle/active/stalled states, and
+  FIFO depths 1, 3, and 4 plus a width-7 FIFO parameter check;
+- passed Verilator lint at depths 1, 3, and 4 and a generic Yosys
+  synthesis/elaboration check;
+- passed directed simulations and produced tracked normal and stalled VCD
+  evidence; and
+- measured a 3-cycle handshake latency and 1-cycle initiation interval under
+  continuous traffic with no backpressure.
 
-**Exit evidence:** Approved decisions; RTL that matches the approved document;
-clean compile/lint for the chosen open-source toolchain; a minimal sanity
-simulation and a written latency/II observation. No closure claim is made yet.
+**Boundary:** This is directed bring-up, not Phase 2 verification closure.
+There is no independent Python reference model, randomized regression with
+accepted-transaction accounting, formal proof, or mutation result yet.
+
+**Exit evidence:** [PHASE1_REPORT.md](PHASE1_REPORT.md) and
+[reports/phase1/README.md](../reports/phase1/README.md). D-08 remains deferred
+to Phase 5.
 
 ## Phase 2 — Reference model and functional verification
 
@@ -201,16 +213,17 @@ silicon-signoff claim is made.
 
 | Future criterion | Main phase | Status now |
 | --- | --- | --- |
-| Synthesizable, functionally correct accelerator RTL | 1, 2, 5 | Not met |
+| Synthesizable, functionally correct accelerator RTL | 1, 2, 5 | Partially met — Phase 1 lint, generic synthesis, and directed bring-up pass; Phase 2 correctness closure pending |
 | Bit-accurate reference model | 2 | Not met |
 | At least 1,000 accepted randomized transactions across multiple seeds | 2 | Not met |
-| Directed arithmetic and protocol boundary tests | 2 | Not met |
+| Directed arithmetic and protocol boundary tests | 1, 2 | Partially met — Phase 1 boundary cases pass; Phase 2 full set pending |
 | At least six meaningful formal properties | 3 | Not met |
 | At least six meaningful RTL mutations | 3 | Not met |
 | Independent holdout verification | 2 and 4 | Not met |
 | Automated AI repair experiments | 4 | Not met |
 | Synthesis and timing reports with documented assumptions | 5 | Not met |
-| Reproducible CI and experiment results | All phases | Not met for accelerator work |
+| Reproducible CI and experiment results | All phases | Not met for accelerator work; local Phase 1 checks pass, hosted CI not yet observed |
 
-These are acceptance targets for the completed MVP, not achievements and not
-deliverables of Phase 0.
+These are acceptance targets for the completed MVP, not a claim that every
+row is complete. Partial Phase 1 evidence is scoped in
+[PHASE1_REPORT.md](PHASE1_REPORT.md).

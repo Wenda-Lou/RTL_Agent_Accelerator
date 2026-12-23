@@ -5,8 +5,12 @@ built. A working artifact is not enough: each phase should leave behind a
 clear explanation of the concept, the alternative not chosen, the evidence,
 and a reflection on what was learned.
 
-No hardware has been implemented yet. These are the learning contract and
-starting notes for Phase 0, not lessons claimed from completed RTL work.
+Phase 1 now implements the approved accelerator RTL and passes its listed
+directed bring-up checks. These notes distinguish conceptual explanations
+from the evidence recorded in [PHASE1_REPORT.md](../PHASE1_REPORT.md) and do
+not claim Phase 2 verification closure.
+
+Phase 1 worked notes: [phase-01-pipeline-and-flow-control.md](phase-01-pipeline-and-flow-control.md).
 
 ## Per-phase learning cycle
 
@@ -66,7 +70,7 @@ The proposed operand range is signed two's-complement INT8: `-128` through
 This is arithmetic analysis, not RTL. The complete proposal is in
 [SPEC.md](../SPEC.md).
 
-## Phase 1 preview: questions to be able to answer
+## Phase 1: questions to be able to answer
 
 Before approving the first design, try to explain:
 
@@ -83,8 +87,10 @@ Before approving the first design, try to explain:
 - Which parts of a ready/valid path are combinational, and how could that
   affect timing?
 
-The concrete alternatives are in [ARCHITECTURE.md](../ARCHITECTURE.md). No
-answer in that document is approved until human review.
+The approved answers are in the Phase 1 [SPEC.md](../SPEC.md) and
+[ARCHITECTURE.md](../ARCHITECTURE.md). The worked explanation, decisions,
+evidence, and reflection are in the
+[Phase 1 learning note](phase-01-pipeline-and-flow-control.md).
 
 ## Suggested note format for later phases
 

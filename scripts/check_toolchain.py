@@ -6,11 +6,11 @@ from __future__ import annotations
 import argparse
 import importlib.metadata
 import json
-import os
-import shutil
 import subprocess
 import sys
 from dataclasses import asdict, dataclass
+
+from tool_environment import find_tool, tool_environment
 
 
 @dataclass(frozen=True)
@@ -55,10 +55,7 @@ PROFILES = {
 
 
 def _find_executable(name: str) -> str | None:
-    if name == "verilator" and os.name == "nt":
-        # Native Windows snapshots ship a Perl wrapper plus this executable.
-        return shutil.which("verilator_bin") or shutil.which("verilator")
-    return shutil.which(name)
+    return find_tool(name)
 
 
 def _version_from_command(command: tuple[str, ...]) -> str | None:
@@ -70,6 +67,7 @@ def _version_from_command(command: tuple[str, ...]) -> str | None:
             errors="replace",
             timeout=10,
             check=False,
+            env=tool_environment(),
         )
     except (OSError, subprocess.TimeoutExpired):
         return None

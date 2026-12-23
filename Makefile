@@ -2,18 +2,19 @@ PYTHON ?= python3
 
 .DEFAULT_GOAL := help
 
-.PHONY: help check repository-check test toolchain toolchain-python smoke smoke-required
+.PHONY: help check repository-check test toolchain toolchain-python smoke smoke-required setup-eda phase1-check
 
 help:
-	@printf '%s\n' \
-		'SiliconPilot-V Phase 0 tasks' \
-		'  make check            Repository checks, infrastructure tests, Python tool check' \
-		'  make repository-check Validate layout, documents, and Phase 0 boundaries' \
-		'  make test             Run infrastructure tests with pytest' \
-		'  make toolchain        Report tool availability and versions' \
-		'  make toolchain-python Require Python, pytest, and cocotb' \
-		'  make smoke            Run EDA probes for whichever tools are installed' \
-		'  make smoke-required   Require Verilator, Icarus, Yosys, and SymbiYosys probes'
+	@echo SiliconPilot-V tasks
+	@echo   make check            Repository checks, infrastructure tests, Python tool check
+	@echo   make repository-check Validate layout, required RTL, docs, and evidence
+	@echo   make test             Run infrastructure tests with pytest
+	@echo   make toolchain        Report tool availability and versions
+	@echo   make toolchain-python Require Python, pytest, and cocotb
+	@echo   make smoke            Run EDA probes for whichever tools are installed
+	@echo   make smoke-required   Require Verilator, Icarus, Yosys, and SymbiYosys probes
+	@echo   make setup-eda        Install the hash-pinned Windows EDA toolchain in .tools
+	@echo   make phase1-check     Lint, synthesize-check, simulate, and capture phase 1 waveforms
 
 check: repository-check test toolchain-python
 
@@ -34,3 +35,9 @@ smoke:
 
 smoke-required:
 	$(PYTHON) scripts/run_smoke.py --require all
+
+setup-eda:
+	$(PYTHON) scripts/setup_eda.py
+
+phase1-check:
+	$(PYTHON) scripts/run_phase1_tests.py

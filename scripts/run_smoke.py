@@ -10,6 +10,8 @@ import subprocess
 import tempfile
 from pathlib import Path
 
+from tool_environment import find_tool, tool_environment
+
 ROOT = Path(__file__).resolve().parents[1]
 SMOKE = ROOT / "verification" / "smoke"
 PROBES = ("verilator", "iverilog", "yosys", "sby")
@@ -27,6 +29,7 @@ def _command_result(
         errors="replace",
         timeout=timeout,
         check=False,
+        env=tool_environment(),
     )
 
 
@@ -38,13 +41,11 @@ def _tail(completed: subprocess.CompletedProcess[str], lines: int = 25) -> str:
 
 
 def _verilator_executable() -> str | None:
-    if os.name == "nt":
-        return shutil.which("verilator_bin") or shutil.which("verilator")
-    return shutil.which("verilator")
+    return find_tool("verilator")
 
 
 def _verilator_environment(executable: str) -> dict[str, str]:
-    environment = os.environ.copy()
+    environment = tool_environment()
     if (
         os.name == "nt"
         and Path(executable).stem.lower() == "verilator_bin"
@@ -98,8 +99,8 @@ def smoke_verilator(work: Path) -> tuple[bool, str]:
 
 
 def smoke_iverilog(work: Path) -> tuple[bool, str]:
-    compiler = shutil.which("iverilog")
-    runtime = shutil.which("vvp")
+    compiler = find_tool("iverilog")
+    runtime = find_tool("vvp")
     if compiler is None or runtime is None:
         return False, "iverilog and/or vvp not found"
     image = work / "probe.vvp"
@@ -125,7 +126,7 @@ def smoke_iverilog(work: Path) -> tuple[bool, str]:
 
 
 def smoke_yosys(work: Path) -> tuple[bool, str]:
-    executable = shutil.which("yosys")
+    executable = find_tool("yosys")
     if executable is None:
         return False, "yosys not found"
     completed = _command_result(
@@ -144,7 +145,7 @@ def smoke_yosys(work: Path) -> tuple[bool, str]:
 
 
 def smoke_sby(work: Path) -> tuple[bool, str]:
-    executable = shutil.which("sby")
+    executable = find_tool("sby")
     if executable is None:
         return False, "sby not found"
     completed = _command_result(

@@ -37,7 +37,7 @@ jobs:
         run: python scripts/check_toolchain.py --require python
 
   eda-smoke:
-    name: EDA infrastructure smoke (not accelerator verification)
+    name: EDA infrastructure smoke and Phase 1 RTL checks
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -59,3 +59,6 @@ jobs:
 
       - name: Run tool probes on trivial sources
         run: python scripts/run_smoke.py --require all
+
+      - name: Run Phase 1 RTL lint and directed bring-up tests
+        run: python scripts/run_phase1_tests.py

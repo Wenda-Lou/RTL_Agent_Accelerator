@@ -1,6 +1,7 @@
-"""Phase 0 repository hygiene and tool-discovery checks.
+"""Phase 1 repository hygiene and tool-discovery checks.
 
-These tests do not verify accelerator hardware.
+These tests do not run or verify accelerator hardware; the RTL test runner is
+scripts/run_phase1_tests.py.
 """
 
 from __future__ import annotations
@@ -23,19 +24,22 @@ def _run_script(script: str, *arguments: str) -> subprocess.CompletedProcess[str
     )
 
 
-def test_repository_layout_and_phase0_boundaries() -> None:
+def test_repository_layout_and_phase1_artifacts() -> None:
     result = _run_script("check_repository.py")
     assert result.returncode == 0, result.stdout + result.stderr
-    assert "not accelerator verification" in result.stdout
+    assert "not a substitute for accelerator verification" in result.stdout
 
 
-def test_rtl_area_contains_no_accelerator_sources() -> None:
-    rtl_sources = [
-        path
-        for path in (ROOT / "rtl").rglob("*")
-        if path.is_file() and path.suffix in {".v", ".sv", ".svh", ".vh"}
-    ]
-    assert rtl_sources == []
+def test_rtl_area_contains_the_approved_phase1_modules() -> None:
+    modules = {
+        "sync_fifo.sv",
+        "int8_multiply_lanes.sv",
+        "dot_product_add_tree.sv",
+        "dot_product_top.sv",
+    }
+    actual = {path.name for path in (ROOT / "rtl").glob("*.sv")}
+    assert actual == modules
+    assert all((ROOT / "rtl" / name).stat().st_size > 0 for name in modules)
 
 
 def test_agent_area_contains_no_agent_code() -> None:
