@@ -1,0 +1,34 @@
+# Python environments and caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+build/
+dist/
+*.egg-info/
+
+# Editors and operating-system files
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
+
+# Generated simulation and synthesis artifacts
+*.vcd
+*.fst
+*.lxt
+*.lxt2
+*.ghw
+*.vvp
+*.vpi
+sim_build/
+obj_dir/
+verification/**/results.xml
+reports/generated/

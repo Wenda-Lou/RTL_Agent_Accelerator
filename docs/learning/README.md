@@ -1,0 +1,108 @@
+# Learning notes
+
+SiliconPilot-V is intended to teach digital hardware engineering as it is
+built. A working artifact is not enough: each phase should leave behind a
+clear explanation of the concept, the alternative not chosen, the evidence,
+and a reflection on what was learned.
+
+No hardware has been implemented yet. These are the learning contract and
+starting notes for Phase 0, not lessons claimed from completed RTL work.
+
+## Per-phase learning cycle
+
+For each development phase:
+
+1. **Explain the concept first.** Use a small diagram, a numerical example,
+   or a cycle-by-cycle table before looking at implementation details.
+2. **Show the alternatives and tradeoffs.** State what gets simpler, what
+   gets harder, and what evidence would distinguish the choices. Include an
+   option that is adequate but less sophisticated when one exists.
+3. **Request human approval for major design decisions.** Record the choice,
+   rationale, reviewer, and date. Do not treat silence as approval.
+4. **Implement incrementally.** Make the smallest coherent change that moves
+   toward the approved behavior. Keep the implementation faithful to the
+   written contract.
+5. **Verify.** Use the phase's tests, assertions, or analysis and state the
+   scope and assumptions. A simulation example is not a proof; a tool
+   starting successfully is not design verification.
+6. **Document results and lessons.** Include surprises, failed attempts,
+   remaining uncertainty, and what you would try next.
+
+## Phase 0: terms worth separating
+
+These distinctions matter for every later claim:
+
+| Term | Question it answers | Example in this project |
+| --- | --- | --- |
+| **Specification** | What behavior is required? | A signed dot product must be exact for every INT8 operand pair. |
+| **Microarchitecture** | How is that behavior organized in hardware? | Two arithmetic stages, a synchronous FIFO, and a stall policy. |
+| **RTL implementation** | What logic describes that organization? | SystemVerilog registers and combinational expressions. |
+| **Simulation** | Does selected input behavior match the model on tested cases? | A scoreboard compares RTL outputs with a Python model over seeded transactions. |
+| **Formal verification** | Under stated assumptions, do all allowed behaviors satisfy a property? | A proof that a full FIFO never accepts another write. |
+| **Synthesis** | What hardware can be inferred from the RTL for a target library? | Yosys maps the design to cells; this is not yet physical layout. |
+| **Static timing analysis** | Do paths meet a clock constraint for a specified library and assumptions? | OpenSTA reports slack for a chosen period. |
+| **Evidence scope** | Which configuration and properties were actually checked? | A bounded proof at depth N is not an unbounded proof. |
+
+Hardware correctness is the primary goal. AI assistance is useful only when
+its proposals are held to verification evidence and compared fairly with
+baselines.
+
+## A small arithmetic warm-up
+
+The proposed operand range is signed two's-complement INT8: `-128` through
+`127`.
+
+- What are the most negative and most positive possible products of two
+  such operands? The extremes are `-128 * 127 = -16256` and
+  `-128 * -128 = 16384`.
+- How many signed bits hold one product? Signed 16-bit covers `[-32768,
+  32767]`; signed 15-bit does not cover `16384`.
+- How many signed bits hold four such products with no overflow? The range is
+  `[-65024, 65536]`. Signed 17-bit tops out at `65535`, so 18 signed bits are
+  needed.
+- Why is INT16 saturation from the old plan different from an exact 18-bit
+  result? It clips valid sums outside `[-32768, 32767]`.
+
+This is arithmetic analysis, not RTL. The complete proposal is in
+[SPEC.md](../SPEC.md).
+
+## Phase 1 preview: questions to be able to answer
+
+Before approving the first design, try to explain:
+
+- Why can a pipeline accept a result every cycle while its latency is several
+  cycles? What is the difference between latency and initiation interval?
+- What exactly must a sender hold stable while `valid=1, ready=0`? What may
+  the receiver change?
+- If the output FIFO is full, where can data be lost if the pipeline does not
+  stall? Why is a shared clock enable simple, and when is it too conservative?
+- What are the failure modes of a synchronous FIFO at full, empty, and
+  simultaneous read/write?
+- What happens to already accepted but unfinished transactions when reset
+  asserts?
+- Which parts of a ready/valid path are combinational, and how could that
+  affect timing?
+
+The concrete alternatives are in [ARCHITECTURE.md](../ARCHITECTURE.md). No
+answer in that document is approved until human review.
+
+## Suggested note format for later phases
+
+When a phase begins, add short notes beside this file, for example
+`phase-01-pipeline-basics.md`. Prefer one concept per note:
+
+```text
+Concept:
+Everyday analogy or diagram:
+Where it appears in SiliconPilot-V:
+Alternatives and tradeoffs:
+Decision and reviewer/date:
+Prediction before building:
+What was implemented:
+Evidence (test/proof and scope):
+What surprised us or failed:
+Open questions:
+```
+
+Keep notes honest and specific. “Seen in simulation” is not “proved”; a
+planned lesson is not a completed one.

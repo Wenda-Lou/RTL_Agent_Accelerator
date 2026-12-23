@@ -1,0 +1,13 @@
+[options]
+mode prove
+depth 5
+
+[engines]
+smtbmc z3
+
+[script]
+read -formal -sv formal_probe.sv
+prep -top siliconpilot_formal_probe
+
+[files]
+formal_probe.sv

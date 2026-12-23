@@ -1,195 +1,152 @@
 # SiliconPilot-V
 
-**Verification-Grounded Agentic RTL Engineering Framework**
+**A hardware-first RTL engineering project and hands-on learning platform.**
 
-SiliconPilot-V is an RTL engineering and agent experimentation framework grounded in hardware verification. Built around a handwritten SystemVerilog streaming accelerator, the project aims to bring simulation, formal verification, fault injection, automated repair, and synthesis analysis into one workflow.
+SiliconPilot-V is rebuilding around a real, synthesizable digital accelerator:
+a four-lane signed INT8 streaming dot-product engine. RTL design, computer
+architecture, functional and formal verification, synthesis, timing analysis,
+and reproducible experiments are the primary work. AI-assisted RTL diagnosis
+and repair are a later, secondary differentiator built on that foundation.
 
-The central question: **Can an AI agent use real EDA feedback to locate and repair RTL defects while preserving functional correctness?**
+> **Current status: Phase 0 — repository reinitialized for human review
+> (2026-12-23).** No accelerator RTL has been implemented. No reference model,
+> accelerator test suite, formal property, synthesis result, timing result,
+> mutation benchmark, or AI repair result exists yet.
 
-> **Current status: repository scaffolding.** A minimal CI workflow checks the repository structure and the presence of nonempty project documents. Apart from that workflow, this README, and the project proposal, source files, configurations, tests, scripts, and other documents are empty placeholders. No accelerator, hardware verification workflow, or agent is runnable yet, and no experimental results are available.
+## Project objective
 
-See [proposal.md](proposal.md) for the full proposal and six-week implementation plan.
+The project should demonstrate strong conventional hardware engineering:
 
-## Project Objectives
+- synthesizable SystemVerilog and a clear digital microarchitecture;
+- signed fixed-point arithmetic and pipelining;
+- ready/valid streaming, synchronous FIFO behavior, and backpressure;
+- directed, randomized, formal, and independent holdout verification;
+- synthesis and static timing analysis with stated assumptions; and
+- reproducible engineering experiments, including measured AI repair work.
 
-- **Hardware design:** Implement a synthesizable four-lane signed INT8 dot-product accelerator with FIFOs, pipelining, and ready/valid flow control.
-- **Verification infrastructure:** Build a bit-accurate reference model, a self-checking scoreboard, directed and randomized tests, and selected formal properties.
-- **Agent engineering:** Use structured tool feedback to locate defects and propose RTL patches, with deterministic verification gates deciding whether to accept or reject each candidate.
-- **Experimental evaluation:** Compare baseline and feedback-driven methods using reproducible RTL mutation benchmarks, recording measured outcomes and costs.
+The target MVP completion date is **March 2027**. The schedule is flexible and
+does not override engineering quality.
 
-The initial release focuses on a single clock domain and a fixed workload. A full neural network accelerator, arbitrary RTL project support, multi-clock CDC verification, and silicon signoff are outside the initial scope.
+## Proposed MVP scope — not yet approved
 
-## Planned Hardware Architecture
+The initial hardware target is a single-clock streaming accelerator with:
 
-```text
-32-bit Input Stream
-        │
-    Input FIFO
-        │
-    Vector Unpack
-        │
-4 × Signed INT8 Multiplier
-        │
-  Adder / Accumulator
-        │
- INT16 Saturation + Pipeline
-        │
-    Output FIFO
-        │
-32-bit Output Stream
-```
+- four pairs of signed INT8 operands and four signed multipliers;
+- a full-precision signed 18-bit dot-product result;
+- a pipelined datapath targeting one accepted transaction per cycle when
+  there is no backpressure;
+- ready/valid input and output handshakes;
+- synchronous FIFO buffering with correct backpressure and reset behavior; and
+- synthesizable SystemVerilog in one clock domain.
 
-Each input transaction contains four signed INT8 elements. Four compile-time constant weights define the computation:
+Operand delivery, exact port widths, pipeline structure, FIFO placement and
+depth, reset polarity, and other microarchitecture choices remain open for
+human review. See [SPEC.md](docs/SPEC.md) for proposed requirements and
+[ARCHITECTURE.md](docs/ARCHITECTURE.md) for alternatives and decision points.
 
-```text
-y = x₀w₀ + x₁w₁ + x₂w₂ + x₃w₃
-```
+Asynchronous FIFOs, multi-clock CDC, full AXI integration, systolic arrays,
+and complex multi-agent systems are outside the MVP.
 
-| Item | Initial Design Requirement |
-| --- | --- |
-| Input / output width | 32 bits |
-| Multiplication | Four signed INT8 × INT8 lanes |
-| Accumulation | 18-bit signed accumulator |
-| Output processing | Saturate to signed INT16, then sign-extend to 32 bits |
-| Interface | AXI-Stream-style `tdata`, `tvalid`, `tready`, and `tlast` |
-| Clock and reset | Single clock; active-low synchronous reset `rst_n` |
-| Transaction semantics | One ordered output per accepted input, except transactions flushed by reset |
-| Backpressure behavior | Hold valid output data and `tlast` stable while the receiver is stalled |
+## Status at a glance
 
-Parameters, byte ordering, and timing conventions will be defined in [docs/specification.md](docs/specification.md), which is currently empty.
+| Area | Phase 0 status | Evidence or next gate |
+| --- | --- | --- |
+| Repository and docs | Reorganized and awaiting review | This README and [PHASE0_REPORT.md](docs/PHASE0_REPORT.md) |
+| Development infrastructure | Added and smoke-checked; CI defined but not yet executed on GitHub | [DEVELOPMENT.md](docs/DEVELOPMENT.md) |
+| Accelerator RTL | Not implemented | Phase 1, after design approval |
+| Reference model | Not implemented | Phase 2 |
+| Accelerator verification | Not implemented | Phase 2 |
+| Formal properties and mutations | Not implemented | Phase 3 |
+| AI diagnosis and repair | Not implemented | Phase 4 |
+| Synthesis, timing, experiments, release | Not performed | Phase 5 |
 
-## Repository Structure
+The trivial EDA probes in [verification/smoke](verification/smoke) only check
+that installed tools work. They are **not** accelerator verification.
 
-All files below have been created. Their descriptions indicate planned responsibilities; implementation will follow in later stages.
+## Repository map
 
 ```text
 .
-├── README.md                    # Project overview and current status
-├── proposal.md                  # Project proposal and implementation plan
-├── LICENSE                      # Placeholder; license has not been selected
-├── pyproject.toml               # Python packaging and dependency placeholder
-├── Makefile                     # Task entry point placeholder
-├── .editorconfig                # Editor configuration placeholder
-├── .gitignore                   # Git ignore rules placeholder
-├── .github/
-│   └── workflows/
-│       └── ci.yml               # Repository structure and document checks
-├── rtl/
-│   ├── fifo.sv                  # Parameterizable synchronous FIFO
-│   ├── stream_buffer.sv         # Streaming interface buffer
-│   ├── mac_lane.sv              # Signed multiplier lane
-│   ├── compute_array.sv         # Dot product and saturation
-│   ├── pipeline_ctrl.sv         # Pipeline validity and stall control
-│   └── top.sv                   # Top-level integration
-├── src/
-│   └── siliconpilot/
-│       ├── __init__.py
-│       ├── __main__.py          # Python module entry point
-│       ├── cli.py               # Command-line interface
-│       ├── model.py             # Bit-accurate reference model
-│       ├── records.py           # Structured results and logging
-│       ├── tools.py             # EDA tool wrappers
-│       ├── verification.py      # Verification scheduling and result checks
-│       ├── mutations.py         # Fault injection and tracking
-│       ├── patches.py           # Patch validation and isolated application
-│       ├── providers.py         # Model service and patch source adapters
-│       ├── agent.py             # Localization, repair, and verification loop
-│       └── experiments.py       # Baseline comparisons and experiment records
-├── tests/
-│   ├── unit/
-│   │   ├── test_model.py
-│   │   ├── test_tools.py
-│   │   ├── test_mutations.py
-│   │   ├── test_patches.py
-│   │   └── test_agent.py
-│   ├── cocotb/
-│   │   ├── runner.py            # RTL simulation entry point
-│   │   ├── test_fifo.py
-│   │   └── test_top.py
-│   └── holdout/
-│       └── test_top.py          # Independent evaluation tests
-├── formal/
-│   ├── fifo_harness.sv          # FIFO formal verification harness
-│   ├── fifo.sby
-│   ├── stream_harness.sv        # Top-level stream protocol formal harness
-│   └── stream.sby
-├── benchmarks/
-│   ├── README.md                # Benchmark definitions and usage
-│   ├── mutations.json           # Mutation manifest
-│   └── fixtures/
-│       └── repair_patch.json    # Repair workflow test fixture
-├── configs/
-│   ├── default.json             # Default runtime configuration
-│   ├── acceptance.json          # Candidate patch acceptance rules
-│   └── experiments.json         # Experiment budgets and parameters
-├── scripts/
-│   ├── bootstrap.ps1            # Windows environment setup
-│   ├── bootstrap.sh             # Linux environment setup
-│   ├── run_regression.py
-│   ├── run_benchmark.py
-│   ├── run_experiments.py
-│   └── run_synthesis.py
-├── docs/
-│   ├── architecture.md          # Hardware architecture
-│   ├── specification.md         # Interface and arithmetic specification
-│   ├── verification.md          # Verification strategy and formal assumptions
-│   ├── agent.md                 # Agent workflow and modification boundaries
-│   ├── experiments.md           # Experiment methodology and reproduction
-│   ├── setup.md                 # Tool installation and version requirements
-│   └── report.md                # Final technical report
-└── results/
-    └── README.md                # Measured results and artifact index
+├── README.md                  Project overview and current status
+├── docs/                      Specification, architecture, roadmap, development guide
+│   ├── learning/              Learning notes and the per-phase learning contract
+│   ├── archive/               Superseded proposal, retained for history
+│   └── PHASE0_REPORT.md       Audit, toolchain evidence, and review handoff
+├── rtl/                       Future synthesizable accelerator RTL
+├── verification/              Future accelerator verification; Phase 0 checks live here
+├── reference/                 Future bit-accurate Python reference model
+├── formal/                    Future formal properties and harnesses
+├── synthesis/                 Future synthesis scripts and timing constraints
+├── benchmarks/                Future RTL mutation benchmarks
+├── holdout/                   Future independent evaluation tests
+├── agent/                     Future AI diagnosis and repair code
+├── experiments/               Future reproducible experiment definitions
+├── reports/                   Curated and generated evidence; empty of DUT results
+├── scripts/                   Repository, toolchain-check, and smoke-test automation
+├── .github/workflows/ci.yml   Python checks and EDA tool smoke checks
+├── Makefile                   Task runner for Linux, WSL, and CI
+├── pyproject.toml             Pytest configuration
+└── requirements-dev.txt       Pinned Python development dependencies
 ```
 
-## Planned Verification and Repair Workflow
+Each future-work area has a README explaining its scope. There are no empty
+placeholder modules pretending to be implementations. No license file is
+committed because a license has not been selected.
 
-```text
-Specification + RTL → Compile / Check → Simulation + Formal Verification
-                                                   │
-                                        Structured Failure Feedback
-                                                   │
-                                      Agent Localization + Patch Proposal
-                                                   │
-                                     Isolated Execution + Verification Gates
-                                                   │
-                                         Accept / Reject Candidate
-                                                   │
-                                  Optional Synthesis and Implementation Analysis
-```
+## Start with these documents
 
-The implementation will follow these constraints:
-
-- Agent-proposed patches must pass verification. The agent cannot override tool failures.
-- Reference models, test oracles, and acceptance criteria remain independent of candidate RTL. Patches cannot modify them to obtain a passing result.
-- Debugging tests and independent evaluation tests are managed separately. Answers from the mutation manifest must not enter the agent's prompt context.
-- Random seeds, tool versions, model versions, attempt counts, and execution budgets are fixed and recorded.
-- Verification failures, unavailable tools, timeouts, and passing results are recorded separately.
-- Only measured results are reported, with the scope of formal properties and synthesis metrics stated explicitly.
-
-## Planned Toolchain
-
-| Layer | Tools |
+| Document | Purpose |
 | --- | --- |
-| RTL | SystemVerilog |
-| Reference model and orchestration | Python |
-| Simulation and testing | Verilator, cocotb, pytest |
-| Formal verification | SymbiYosys, supported assertions and solvers |
-| Synthesis | Yosys |
-| Optional implementation analysis | Vivado or OpenROAD |
-| Experiment infrastructure | Git, GitHub Actions, structured logs |
+| [docs/SPEC.md](docs/SPEC.md) | Proposed hardware requirements, open decisions, and future acceptance criteria |
+| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Hardware concepts, architectural alternatives, and the Phase 1 approval gate |
+| [docs/ROADMAP.md](docs/ROADMAP.md) | Phase 0–5 sequence, evidence required at each gate, and target date |
+| [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) | Tool compatibility, setup, task runner, conventions, and CI scope |
+| [docs/learning/README.md](docs/learning/README.md) | How concepts, tradeoffs, approvals, implementation, and reflection fit together |
+| [docs/PHASE0_REPORT.md](docs/PHASE0_REPORT.md) | Repository audit, toolchain smoke results, limitations, and review checklist |
 
-Tool versions, installation instructions, and dependency locking will be added during implementation. The `pyproject.toml` and setup scripts are currently empty, so installation, test, and execution commands are not yet available. The current CI workflow runs on pushes, pull requests, and manual dispatches; it checks repository directories and nonempty project documents. Hardware regression and Python test jobs will be added as their implementations become available.
+The previous proposal is retained as a **non-authoritative** historical
+document at [docs/archive/proposal-v0.md](docs/archive/proposal-v0.md).
+Where the old plan conflicts with the restarted scope, the archived plan does
+not govern.
 
-## Development Roadmap
+## Quick development checks
 
-| Stage | Focus | Target Acceptance Criteria |
-| --- | --- | --- |
-| Repository setup | Directories, placeholder files, and project README | Current stage |
-| Week 1 | RTL baseline, reference model, simulation regression | At least 1,000 accepted transactions checked across multiple seeds |
-| Week 2 | Formal properties and fault injection | At least six useful checked properties and 12 valid mutants; target 20 mutants |
-| Week 3 | Agent localization, patching, and isolated verification | Demonstrate candidate acceptance or rejection on at least three defect categories |
-| Week 4 | Frozen benchmark and method comparison | Complete MVP experiments under comparable budgets and document failures |
-| Week 5 | Synthesis analysis and configuration exploration | At least 20 valid candidate evaluations where resources permit |
-| Week 6 | Reproduction, CI, and final report | A new user can reproduce baseline verification and at least one repair attempt |
+Create a Python 3.12 virtual environment, install the pinned dependencies, and
+run the infrastructure checks:
 
-The next step is to define the hardware interface, arithmetic semantics, and verification boundaries, then implement the RTL and an independent reference model. See [proposal.md](proposal.md) for detailed tasks at each stage.
+```bash
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install --requirement requirements-dev.txt
+make check
+```
+
+On Windows PowerShell, invoke the virtual-environment interpreter directly if
+`make` is unavailable:
+
+```powershell
+.\.venv\Scripts\python.exe scripts\check_repository.py
+.\.venv\Scripts\python.exe -m pytest
+.\.venv\Scripts\python.exe scripts\check_toolchain.py --require python
+```
+
+If EDA tools are installed and on `PATH`, `make smoke-required` runs the four
+trivial Verilator, Icarus Verilog, Yosys, and SymbiYosys probes. The smoke run
+requires no accelerator RTL and produces no hardware verification claim.
+
+## Status language and working rules
+
+Documents distinguish **proposed** requirements, **approved** decisions,
+**implemented** functionality, **verified** functionality, and **future**
+work. A design is not approved until recorded in the specification or
+architecture decision log after human review. Passing a tool probe or a
+repository test is not hardware verification.
+
+Major microarchitecture decisions are not made silently. Phase 1 starts only
+after the decisions listed in [ARCHITECTURE.md](docs/ARCHITECTURE.md) are
+reviewed. The project stops at Phase 0 pending that review.
+
+## License
+
+A license has not been selected. No open-source license is granted by this
+repository yet. License selection is a human decision before public release.

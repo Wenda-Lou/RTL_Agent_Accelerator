@@ -1,0 +1,10 @@
+# Validated with CPython 3.12 on Windows x64 on 2026-12-23.
+# CI installs this same set on CPython 3.12 / Ubuntu.
+cocotb==2.1.0
+colorama==0.4.6
+find_libpython==0.5.1
+iniconfig==2.3.1
+packaging==26.4
+pluggy==1.7.0
+Pygments==2.21.1
+pytest==9.2.0

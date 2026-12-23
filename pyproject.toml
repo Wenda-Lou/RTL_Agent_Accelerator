@@ -1,0 +1,8 @@
+# Phase 0 contains no installable SiliconPilot-V package yet. This file
+# configures the development test runner; pinned dependencies live in
+# requirements-dev.txt until packaging is designed and approved.
+
+[tool.pytest.ini_options]
+minversion = "9.0"
+testpaths = ["verification"]
+addopts = ["-ra", "--strict-markers", "--strict-config"]
