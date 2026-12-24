@@ -1,5 +1,10 @@
 # Phase 1 report — RTL implementation and directed bring-up
 
+> **Historical Phase 1 handoff.** This report describes the state at the end
+> of Phase 1. Later Phase 2 verification evidence is in
+> [PHASE2_REPORT.md](PHASE2_REPORT.md); the normative hardware contract in
+> [SPEC.md](SPEC.md) is unchanged.
+
 **Date:** 2026-12-23
 
 **Status:** Phase 1 deliverables are implemented and the listed directed
@@ -278,4 +283,6 @@ standard library.
    custody, and the budget for at least 1,000 accepted randomized
    transactions across multiple seeds.
 
-Phase 2 is not started by this report. D-08 and Phase 3–5 remain future work.
+At the time of this Phase 1 handoff, Phase 2 had not started. Phase 2 status
+is now recorded in [PHASE2_REPORT.md](PHASE2_REPORT.md); D-08 and Phase 3–5
+remain future work.

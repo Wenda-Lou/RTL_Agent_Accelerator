@@ -10,16 +10,19 @@ overrides engineering quality.
 | Phase | Objective | Status |
 | --- | --- | --- |
 | **0. Repository reinitialization** | Audit, clean structure, documentation, development infrastructure, toolchain smoke tests | **Complete; reviewed before Phase 1** |
-| **1. Specification and microarchitecture** | Approve the hardware contract and design, then implement it incrementally | **Implemented; directed bring-up passed; awaiting Phase 2 review** |
-| **2. Reference model and functional verification** | Independent bit-accurate model, directed and randomized tests, scoreboard | Not started |
+| **1. Specification and microarchitecture** | Approve the hardware contract and design, then implement it incrementally | **Complete; tested and reviewed before Phase 2** |
+| **2. Reference model and functional verification** | Independent bit-accurate model, directed and randomized tests, scoreboard | **Independent review CONDITIONAL PASS; DV-01–DV-04 corrected and locally revalidated PASS; awaiting human approval** |
 | **3. Formal verification and mutation benchmarks** | Meaningful properties and controlled RTL mutations | Not started |
 | **4. AI-assisted diagnosis and repair** | Automated repair loop evaluated against baselines and a protected holdout | Not started |
 | **5. Synthesis, timing, experiments, release** | Reproducible PPA analysis, final experiments, documentation, release | Not started |
 
 Phase 0 evidence is summarized in [PHASE0_REPORT.md](PHASE0_REPORT.md); Phase 1
-evidence is in [PHASE1_REPORT.md](PHASE1_REPORT.md). The workflow is defined
-in [.github/workflows/ci.yml](../.github/workflows/ci.yml). Hosted CI results
-are not claimed here unless separately observed and recorded.
+evidence is in [PHASE1_REPORT.md](PHASE1_REPORT.md); Phase 2 local acceptance
+evidence is in [PHASE2_REPORT.md](PHASE2_REPORT.md) and
+[PHASE2_REVIEW.md](PHASE2_REVIEW.md), and
+[reports/phase2/](../reports/phase2/README.md). The workflow is defined in
+[.github/workflows/ci.yml](../.github/workflows/ci.yml). Hosted CI results are
+not claimed here unless separately observed and recorded.
 
 ## How every subsequent phase works
 
@@ -35,8 +38,10 @@ Each phase follows the same learning-oriented sequence:
 6. **Document the result and lessons learned**, including failures and limits.
 
 Phase 1 decisions D-01 through D-07 were approved by the project owner on
-2026-12-23. D-08 remains deferred to Phase 5. No later phase starts
-automatically.
+2026-12-23. D-08 remains deferred to Phase 5. Phase 2's independent review
+returned CONDITIONAL PASS; its DV-01–DV-04 corrections were applied and
+locally revalidated. The work has not been committed, pushed, or hosted-CI
+validated; Phase 3 does not start automatically.
 
 ## Phase 0 — Repository reinitialization
 
@@ -96,9 +101,10 @@ around ready signals.
 - measured a 3-cycle handshake latency and 1-cycle initiation interval under
   continuous traffic with no backpressure.
 
-**Boundary:** This is directed bring-up, not Phase 2 verification closure.
-There is no independent Python reference model, randomized regression with
-accepted-transaction accounting, formal proof, or mutation result yet.
+**Boundary at Phase 1 exit:** This was directed bring-up, not Phase 2
+verification closure. At that gate there was no independent Python reference
+model, randomized regression with accepted-transaction accounting, formal
+proof, or mutation result yet; Phase 2 now adds the first two (see below).
 
 **Exit evidence:** [PHASE1_REPORT.md](PHASE1_REPORT.md) and
 [reports/phase1/README.md](../reports/phase1/README.md). D-08 remains deferred
@@ -113,23 +119,42 @@ the implementation thoroughly.
 and scoreboards; transaction constraints; deterministic seeding; coverage
 goals versus coverage achieved; reset and backpressure corner cases.
 
-**Work:**
+**Delivered:**
 
-- implement the Python reference model solely from the approved arithmetic
-  specification, without sharing the DUT's arithmetic implementation;
-- build directed tests for signed extrema, all multiplier sign combinations,
-  maximum/minimum sums, reset, FIFO full/empty, stalls, and ordering;
-- build cocotb randomized tests with a scoreboard and reproducible seeds;
-- record at least 1,000 accepted randomized transactions, with accepted
-  counts reported per seed rather than just stimulus cycles;
-- add protocol-boundary and backpressure patterns; and
-- create independent holdout tests with custody separate from agent-visible
-  debugging tests.
+- independent pure-Python golden model and 49 passing unit tests, including an
+  exhaustive 256 x 256 single-lane INT8 arithmetic sweep;
+- reusable cocotb clock/reset, driver, ready controller, monitors, queue
+  scoreboard, protocol checker, seeded stimulus, coverage collector,
+  transaction accounting, white-box invariants, and structured reporting;
+- explicit black-box-only harness mode (six representative pin-only runs,
+  zero white-box checks) and fail-closed runner validation of JUnit XML,
+  custom JSON, runner return path, test identity/count, and run metadata;
+- directed cocotb scenarios for arithmetic boundaries, streaming and
+  backpressure, fill/drain, full-FIFO simultaneous push/pop, pointer wrap,
+  idle/active/stalled/full resets, short reset pulses, and performance;
+- 15,000 accepted and completed reset-free randomized transactions across
+  FIFO depths 1, 3, and 4, with five deterministic seeds and 1,000 accepted
+  per depth/seed, plus six extra randomized reset runs;
+- 73/73 corrected required functional coverage bins hit, with no required bin
+  uncovered; sampled-valid/ready input-event semantics and symmetric pair-sum
+  coverage corrected under the independent review;
+- verified 2-cycle first-valid presentation, 3-cycle handshake latency,
+  1-cycle continuous II, bounded-stall behavior, and recovery at all three
+  required depths;
+- 49 golden-model, 10 scoreboard, 8 coverage-semantics, and 34 runner-validation
+  tests passing, plus structured JSON results/failure records and a report of
+  the independent review closure ([PHASE2_REVIEW.md](PHASE2_REVIEW.md)); and
+- a documented future independent-holdout custody policy.
 
-**Exit evidence:** Bit-accurate model, directed checks, per-seed accepted
-counts summing to at least 1,000, reproducible failure artifacts, and a
-documented holdout boundary. Passing the tests demonstrates only the tested
-scope, not universal correctness.
+**Boundary:** Formal properties, RTL mutation benchmarks, independent holdout
+evaluation, AI repair, and timing/PPA analysis were not performed. The frozen
+Phase 1 RTL and tag were not modified.
+
+**Exit evidence:** [PHASE2_REPORT.md](PHASE2_REPORT.md),
+[PHASE2_REVIEW.md](PHASE2_REVIEW.md), [PHASE1_REVIEW.md](PHASE1_REVIEW.md),
+[reports/phase2/README.md](../reports/phase2/README.md), and
+`reports/phase2/regression_results.json`. Passing these tests demonstrates
+only the tested scope, not universal correctness.
 
 ## Phase 3 — Formal verification and mutation benchmarks
 
@@ -213,17 +238,19 @@ silicon-signoff claim is made.
 
 | Future criterion | Main phase | Status now |
 | --- | --- | --- |
-| Synthesizable, functionally correct accelerator RTL | 1, 2, 5 | Partially met — Phase 1 lint, generic synthesis, and directed bring-up pass; Phase 2 correctness closure pending |
-| Bit-accurate reference model | 2 | Not met |
-| At least 1,000 accepted randomized transactions across multiple seeds | 2 | Not met |
-| Directed arithmetic and protocol boundary tests | 1, 2 | Partially met — Phase 1 boundary cases pass; Phase 2 full set pending |
+| Synthesizable, functionally correct accelerator RTL | 1, 2, 5 | Partially met — Phase 1 lint/generic synthesis; Phase 2 directed/random regression pass; formal and STA pending |
+| Bit-accurate reference model | 2 | **Met for Phase 2** — independent Python model, 49 unit tests |
+| At least 1,000 accepted randomized transactions across multiple seeds | 2 | **Met** — 15,000 accepted and completed (3 depths x 5 seeds x 1,000) |
+| Directed arithmetic and protocol boundary tests | 1, 2 | **Met** — Phase 1 26 checks and Phase 2 directed cocotb scenarios |
 | At least six meaningful formal properties | 3 | Not met |
 | At least six meaningful RTL mutations | 3 | Not met |
-| Independent holdout verification | 2 and 4 | Not met |
+| Independent holdout verification | 4 | Not met — reserved for the later AI repair benchmark |
 | Automated AI repair experiments | 4 | Not met |
 | Synthesis and timing reports with documented assumptions | 5 | Not met |
-| Reproducible CI and experiment results | All phases | Not met for accelerator work; local Phase 1 checks pass, hosted CI not yet observed |
+| Reproducible CI and experiment results | All phases | Partially met — local Phase 1 and Phase 2 gates pass; modified workflow hosted CI not yet observed |
 
 These are acceptance targets for the completed MVP, not a claim that every
-row is complete. Partial Phase 1 evidence is scoped in
-[PHASE1_REPORT.md](PHASE1_REPORT.md).
+row is complete. Phase 1 evidence is scoped in
+[PHASE1_REPORT.md](PHASE1_REPORT.md) and Phase 2 local evidence in
+[PHASE2_REPORT.md](PHASE2_REPORT.md). Formal, mutation, holdout, AI repair,
+and timing work remain future phases.

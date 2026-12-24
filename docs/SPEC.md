@@ -2,7 +2,8 @@
 
 **Status:** D-01 through D-07 are approved by the project owner for Phase 1
 implementation. D-08 remains deferred. Implementation and directed bring-up
-evidence are recorded in [PHASE1_REPORT.md](PHASE1_REPORT.md).
+evidence are recorded in [PHASE1_REPORT.md](PHASE1_REPORT.md); the Phase 2
+functional verification gate is recorded in [PHASE2_REPORT.md](PHASE2_REPORT.md).
 
 **Approval date:** 2026-12-23
 
@@ -239,14 +240,25 @@ reorder transactions.
 ## 8. Verification and implementation status
 
 Phase 1 implementation and directed bring-up evidence are recorded in
-[PHASE1_REPORT.md](PHASE1_REPORT.md). Phase 1 tests include arithmetic
-boundaries, continuous traffic, bubbles, backpressure, FIFO fill/drain,
-simultaneous full push/pop, wraparound, reset in idle/active/stalled states,
-FIFO depths 1, 3, and 4, and waveform captures.
+[PHASE1_REPORT.md](PHASE1_REPORT.md). Phase 2 adds the independent pure-Python
+golden model under `reference/siliconpilot_ref`, the reusable cocotb
+verification framework under `verification/cocotb`, an independent scoreboard
+and protocol checker, white-box cycle invariants, explicit functional
+coverage, and seeded constrained-random regressions. The independent review
+returned CONDITIONAL PASS; [PHASE2_REVIEW.md](PHASE2_REVIEW.md) records its
+findings DV-01–DV-04 and the locally revalidated corrections. The corrected
+local evidence in [PHASE2_REPORT.md](PHASE2_REPORT.md): 49 golden-model tests,
+10 scoreboard self-tests, 8 coverage-semantics tests, 34 runner-validation
+tests, 26 Phase 1 checks, 15 white-box directed cocotb runs, 15,000 accepted
+reset-free randomized transactions (3 FIFO depths x 5 seeds x 1,000), extra
+randomized reset runs, six black-box-only portability runs, 73/73 corrected
+required functional coverage bins, and the 3-cycle handshake latency /
+2-cycle first-valid presentation / 1-cycle II performance contract at depths
+1, 3, and 4.
 
-These checks are **not** Phase 2 closure: an independent Python reference
-model, randomized scoreboards, independent holdout tests, formal properties,
-mutation benchmarks, and synthesis/timing signoff are still future work.
+These simulation results are **not** formal proof, RTL code coverage,
+independent holdout evaluation, mutation benchmarks, or synthesis/timing
+signoff. Those remain later work or outside the approved Phase 2 scope.
 
 ## 9. Approved decisions
 

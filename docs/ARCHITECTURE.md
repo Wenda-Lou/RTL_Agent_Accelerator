@@ -257,21 +257,28 @@ claimed without D-08.
 
 ## 9. Verification hooks and future work
 
-Phase 1 includes directed testbenches and a stable test driver under
-`verification/directed/`. They check the arithmetic boundaries, streaming and
-stall control, FIFO corner cases across depths 1, 3, and 4, reset cases, and
-rising-edge latency/II measurements. The implementation also passes lint and
-generic Yosys synthesis/elaboration checks. The evidence is summarized in
-[PHASE1_REPORT.md](PHASE1_REPORT.md).
+Phase 1 includes directed SystemVerilog testbenches and a stable test driver
+under `verification/directed/`. They check the arithmetic boundaries,
+streaming and stall control, FIFO corner cases across depths 1, 3, and 4,
+reset cases, and rising-edge latency/II measurements. The implementation also
+passes lint and generic Yosys synthesis/elaboration checks. The evidence is
+summarized in [PHASE1_REPORT.md](PHASE1_REPORT.md).
+
+Phase 2 adds an independent Python golden model and a cocotb framework that
+drives and samples the same frozen RTL only through its documented pins for
+the black-box checks, with optional white-box invariants kept separate. Its
+local 15,000-transaction random regression, directed scenarios, and coverage
+results are recorded in [PHASE2_REPORT.md](PHASE2_REPORT.md). That work does
+not change the architecture or timing behavior in this document. The
+independent review's DV-01–DV-04 verification-infrastructure corrections and
+local closure evidence are in [PHASE2_REVIEW.md](PHASE2_REVIEW.md).
 
 Still future:
 
-- Phase 2: independent bit-accurate reference model, cocotb randomized
-  scoreboard (at least 1,000 accepted transactions across seeds), protocol
-  assertions/coverage, and independent holdout tests.
 - Phase 3: at least six meaningful formal properties and six meaningful
   mutations.
-- Phase 4: AI-assisted diagnosis and repair experiments.
+- Phase 4: AI-assisted diagnosis and repair experiments; independent holdout
+  evaluation is reserved for this later repair benchmark.
 - Phase 5: selected synthesis library, constraints, Yosys synthesis analysis,
   OpenSTA timing analysis, final experiments, and release.
 

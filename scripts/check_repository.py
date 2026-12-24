@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check Phase 1 repository hygiene without running accelerator simulations."""
+"""Check Phase 2 repository hygiene without running accelerator simulations."""
 
 from __future__ import annotations
 
@@ -24,8 +24,16 @@ REQUIRED_FILES = (
     "docs/DEVELOPMENT.md",
     "docs/PHASE0_REPORT.md",
     "docs/PHASE1_REPORT.md",
+    "docs/PHASE1_REVIEW.md",
+    "docs/PHASE2_REPORT.md",
+    "docs/PHASE2_REVIEW.md",
     "docs/learning/README.md",
+    "docs/learning/phase-01-pipeline-and-flow-control.md",
+    "docs/learning/phase-02-functional-verification.md",
     "docs/archive/proposal-v0.md",
+    "reports/phase2/README.md",
+    "reports/phase2/regression_results.json",
+    "reports/phase2/coverage.json",
     "reports/phase1/README.md",
     "reports/phase1/waveforms/README.md",
     "reports/phase1/waveforms/normal.vcd",
@@ -37,11 +45,41 @@ REQUIRED_FILES = (
     "scripts/setup_eda.py",
     "scripts/tool_environment.py",
     "scripts/run_phase1_tests.py",
+    "scripts/run_phase2_tests.py",
     "scripts/run_smoke.py",
+    "reference/__init__.py",
+    "reference/siliconpilot_ref/__init__.py",
+    "reference/siliconpilot_ref/model.py",
     "verification/directed/tb_sync_fifo.sv",
     "verification/directed/tb_arithmetic_datapath.sv",
     "verification/directed/tb_dot_product_top.sv",
     "verification/directed/tb_phase1_waveforms.sv",
+    "verification/cocotb/__init__.py",
+    "verification/cocotb/accounting.py",
+    "verification/cocotb/clock_reset.py",
+    "verification/cocotb/coverage.py",
+    "verification/cocotb/errors.py",
+    "verification/cocotb/harness.py",
+    "verification/cocotb/input_driver.py",
+    "verification/cocotb/invariants.py",
+    "verification/cocotb/metadata.py",
+    "verification/cocotb/monitors.py",
+    "verification/cocotb/output_ready.py",
+    "verification/cocotb/protocol.py",
+    "verification/cocotb/reporting.py",
+    "verification/cocotb/result_validation.py",
+    "verification/cocotb/sampling.py",
+    "verification/cocotb/scoreboard.py",
+    "verification/cocotb/stimulus.py",
+    "verification/cocotb/test_helpers.py",
+    "verification/cocotb/tests/test_directed.py",
+    "verification/cocotb/tests/test_blackbox.py",
+    "verification/cocotb/tests/test_random.py",
+    "verification/infrastructure/test_repository.py",
+    "verification/infrastructure/test_runner_validation.py",
+    "verification/unit/test_coverage.py",
+    "verification/unit/test_golden_model.py",
+    "verification/unit/test_scoreboard.py",
 )
 
 AREA_READMES = (
@@ -112,7 +150,7 @@ def validate() -> list[str]:
     )
     if agent_sources:
         errors.append(
-            "Phase 0 must not contain AI agent code yet: "
+            "Phase 2 must not contain AI agent code yet: "
             + ", ".join(agent_sources)
         )
 
@@ -122,14 +160,15 @@ def validate() -> list[str]:
 def main() -> int:
     errors = validate()
     if errors:
-        print("Phase 0 repository checks failed:")
+        print("Phase 2 repository checks failed:")
         for error in errors:
             print(f"  - {error}")
         return 1
 
     print(
-        "Phase 1 repository checks passed: required RTL, tests, documents, "
-        "and evidence files are present and nonempty."
+        "Phase 2 repository checks passed: required RTL, reference model, "
+        "cocotb framework, tests, documents, and evidence files are present "
+        "and nonempty."
     )
     print(
         "This is repository hygiene only; it is not a substitute for "

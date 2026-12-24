@@ -5,12 +5,16 @@ built. A working artifact is not enough: each phase should leave behind a
 clear explanation of the concept, the alternative not chosen, the evidence,
 and a reflection on what was learned.
 
-Phase 1 now implements the approved accelerator RTL and passes its listed
-directed bring-up checks. These notes distinguish conceptual explanations
-from the evidence recorded in [PHASE1_REPORT.md](../PHASE1_REPORT.md) and do
-not claim Phase 2 verification closure.
+Phase 1 implements the approved accelerator RTL; Phase 2 adds the independent
+golden model and cocotb verification framework local acceptance gate. These
+notes distinguish conceptual explanations from the evidence recorded in
+[PHASE1_REPORT.md](../PHASE1_REPORT.md) and
+[PHASE2_REPORT.md](../PHASE2_REPORT.md). Formal proof, mutation benchmarks,
+and AI repair are still future work.
 
 Phase 1 worked notes: [phase-01-pipeline-and-flow-control.md](phase-01-pipeline-and-flow-control.md).
+
+Phase 2 worked notes: [phase-02-functional-verification.md](phase-02-functional-verification.md).
 
 ## Per-phase learning cycle
 

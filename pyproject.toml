@@ -1,8 +1,9 @@
-# Phase 0 contains no installable SiliconPilot-V package yet. This file
-# configures the development test runner; pinned dependencies live in
-# requirements-dev.txt until packaging is designed and approved.
+# The repository has no installable SiliconPilot-V package yet. This file
+# configures pytest for the unit, infrastructure, and golden-model tests;
+# cocotb simulator tests are driven through scripts/run_phase2_tests.py.
 
 [tool.pytest.ini_options]
 minversion = "9.0"
-testpaths = ["verification"]
+testpaths = ["verification/infrastructure", "verification/unit"]
+pythonpath = ["."]
 addopts = ["-ra", "--strict-markers", "--strict-config"]

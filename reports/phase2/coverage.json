@@ -1,0 +1,480 @@
+{
+  "bins": {
+    "arithmetic.boundary_-1": {
+      "description": "Operand value -1 observed",
+      "group": "arithmetic",
+      "hits": 8620,
+      "required": true
+    },
+    "arithmetic.boundary_-127": {
+      "description": "Operand value -127 observed",
+      "group": "arithmetic",
+      "hits": 8169,
+      "required": true
+    },
+    "arithmetic.boundary_-128": {
+      "description": "Operand value -128 observed",
+      "group": "arithmetic",
+      "hits": 12561,
+      "required": true
+    },
+    "arithmetic.boundary_0": {
+      "description": "Operand value 0 observed",
+      "group": "arithmetic",
+      "hits": 10925,
+      "required": true
+    },
+    "arithmetic.boundary_1": {
+      "description": "Operand value 1 observed",
+      "group": "arithmetic",
+      "hits": 9865,
+      "required": true
+    },
+    "arithmetic.boundary_126": {
+      "description": "Operand value 126 observed",
+      "group": "arithmetic",
+      "hits": 8129,
+      "required": true
+    },
+    "arithmetic.boundary_127": {
+      "description": "Operand value 127 observed",
+      "group": "arithmetic",
+      "hits": 11284,
+      "required": true
+    },
+    "arithmetic.lane0_nonzero_pair": {
+      "description": "Lane 0 has nonzero x and w in an accepted input",
+      "group": "arithmetic",
+      "hits": 14934,
+      "required": true
+    },
+    "arithmetic.lane1_nonzero_pair": {
+      "description": "Lane 1 has nonzero x and w in an accepted input",
+      "group": "arithmetic",
+      "hits": 14742,
+      "required": true
+    },
+    "arithmetic.lane2_nonzero_pair": {
+      "description": "Lane 2 has nonzero x and w in an accepted input",
+      "group": "arithmetic",
+      "hits": 14634,
+      "required": true
+    },
+    "arithmetic.lane3_nonzero_pair": {
+      "description": "Lane 3 has nonzero x and w in an accepted input",
+      "group": "arithmetic",
+      "hits": 14758,
+      "required": true
+    },
+    "arithmetic.operand_negative": {
+      "description": "At least one operand is negative",
+      "group": "arithmetic",
+      "hits": 63436,
+      "required": true
+    },
+    "arithmetic.operand_positive": {
+      "description": "At least one operand is positive",
+      "group": "arithmetic",
+      "hits": 62463,
+      "required": true
+    },
+    "arithmetic.operand_zero": {
+      "description": "At least one operand is zero",
+      "group": "arithmetic",
+      "hits": 10925,
+      "required": true
+    },
+    "arithmetic.pair_sum_max_32768": {
+      "description": "Either lane pair (0+1 or 2+3) reaches the maximum pair sum 32768",
+      "group": "arithmetic",
+      "hits": 465,
+      "required": true
+    },
+    "arithmetic.pair_sum_min_-32512": {
+      "description": "Either lane pair (0+1 or 2+3) reaches the minimum pair sum -32512",
+      "group": "arithmetic",
+      "hits": 447,
+      "required": true
+    },
+    "arithmetic.result_cancellation_nonzero_products": {
+      "description": "Zero result from nonzero lane products",
+      "group": "arithmetic",
+      "hits": 207,
+      "required": true
+    },
+    "arithmetic.result_max_65536": {
+      "description": "Completed result == 65536",
+      "group": "arithmetic",
+      "hits": 267,
+      "required": true
+    },
+    "arithmetic.result_min_-65024": {
+      "description": "Completed result == -65024",
+      "group": "arithmetic",
+      "hits": 246,
+      "required": true
+    },
+    "arithmetic.result_negative": {
+      "description": "Completed result < 0",
+      "group": "arithmetic",
+      "hits": 8029,
+      "required": true
+    },
+    "arithmetic.result_positive": {
+      "description": "Completed result > 0",
+      "group": "arithmetic",
+      "hits": 8588,
+      "required": true
+    },
+    "arithmetic.result_zero": {
+      "description": "Completed result == 0",
+      "group": "arithmetic",
+      "hits": 428,
+      "required": true
+    },
+    "arithmetic.sign_negative_negative": {
+      "description": "x negative, w negative pairing",
+      "group": "arithmetic",
+      "hits": 15276,
+      "required": true
+    },
+    "arithmetic.sign_negative_positive": {
+      "description": "x negative, w positive pairing",
+      "group": "arithmetic",
+      "hits": 15700,
+      "required": true
+    },
+    "arithmetic.sign_negative_zero": {
+      "description": "x negative, w zero pairing",
+      "group": "arithmetic",
+      "hits": 1962,
+      "required": true
+    },
+    "arithmetic.sign_positive_negative": {
+      "description": "x positive, w negative pairing",
+      "group": "arithmetic",
+      "hits": 13329,
+      "required": true
+    },
+    "arithmetic.sign_positive_positive": {
+      "description": "x positive, w positive pairing",
+      "group": "arithmetic",
+      "hits": 14763,
+      "required": true
+    },
+    "arithmetic.sign_positive_zero": {
+      "description": "x positive, w zero pairing",
+      "group": "arithmetic",
+      "hits": 1973,
+      "required": true
+    },
+    "arithmetic.sign_zero_negative": {
+      "description": "x zero, w negative pairing",
+      "group": "arithmetic",
+      "hits": 1893,
+      "required": true
+    },
+    "arithmetic.sign_zero_positive": {
+      "description": "x zero, w positive pairing",
+      "group": "arithmetic",
+      "hits": 1935,
+      "required": true
+    },
+    "arithmetic.sign_zero_zero": {
+      "description": "x zero, w zero pairing",
+      "group": "arithmetic",
+      "hits": 1581,
+      "required": true
+    },
+    "config.fifo_depth_1": {
+      "description": "FIFO depth 1 configuration exercised",
+      "group": "config",
+      "hits": 12,
+      "required": true
+    },
+    "config.fifo_depth_3": {
+      "description": "FIFO depth 3 configuration exercised",
+      "group": "config",
+      "hits": 12,
+      "required": true
+    },
+    "config.fifo_depth_4": {
+      "description": "FIFO depth 4 configuration exercised",
+      "group": "config",
+      "hits": 12,
+      "required": true
+    },
+    "cross.depth_1.extended_backpressure": {
+      "description": "Depth 1 x extended backpressure",
+      "group": "cross",
+      "hits": 1175,
+      "required": true
+    },
+    "cross.depth_1.full_simultaneous_push_pop": {
+      "description": "Depth 1 x full simultaneous push/pop",
+      "group": "cross",
+      "hits": 4077,
+      "required": true
+    },
+    "cross.depth_1.pointer_wraparound": {
+      "description": "Depth 1 x pointer wraparound",
+      "group": "cross",
+      "hits": 7284,
+      "required": true
+    },
+    "cross.depth_1.reset_while_stalled": {
+      "description": "Depth 1 x reset while output stalled",
+      "group": "cross",
+      "hits": 3,
+      "required": true
+    },
+    "cross.depth_3.extended_backpressure": {
+      "description": "Depth 3 x extended backpressure",
+      "group": "cross",
+      "hits": 1172,
+      "required": true
+    },
+    "cross.depth_3.full_simultaneous_push_pop": {
+      "description": "Depth 3 x full simultaneous push/pop",
+      "group": "cross",
+      "hits": 1605,
+      "required": true
+    },
+    "cross.depth_3.pointer_wraparound": {
+      "description": "Depth 3 x pointer wraparound",
+      "group": "cross",
+      "hits": 3245,
+      "required": true
+    },
+    "cross.depth_3.reset_while_stalled": {
+      "description": "Depth 3 x reset while output stalled",
+      "group": "cross",
+      "hits": 3,
+      "required": true
+    },
+    "cross.depth_4.extended_backpressure": {
+      "description": "Depth 4 x extended backpressure",
+      "group": "cross",
+      "hits": 1217,
+      "required": true
+    },
+    "cross.depth_4.full_simultaneous_push_pop": {
+      "description": "Depth 4 x full simultaneous push/pop",
+      "group": "cross",
+      "hits": 1538,
+      "required": true
+    },
+    "cross.depth_4.pointer_wraparound": {
+      "description": "Depth 4 x pointer wraparound",
+      "group": "cross",
+      "hits": 2454,
+      "required": true
+    },
+    "cross.depth_4.reset_while_stalled": {
+      "description": "Depth 4 x reset while output stalled",
+      "group": "cross",
+      "hits": 3,
+      "required": true
+    },
+    "protocol.blackbox.continuous_input": {
+      "description": "Consecutive accepted inputs on adjacent non-reset cycles (sampled in_valid and in_ready both 1)",
+      "group": "protocol_blackbox",
+      "hits": 10075,
+      "required": true
+    },
+    "protocol.blackbox.continuous_output": {
+      "description": "Consecutive output handshakes one cycle apart",
+      "group": "protocol_blackbox",
+      "hits": 11010,
+      "required": true
+    },
+    "protocol.blackbox.input_accepted": {
+      "description": "Accepted input transaction: in_valid=1 and in_ready=1 on a non-reset cycle",
+      "group": "protocol_blackbox",
+      "hits": 17103,
+      "required": true
+    },
+    "protocol.blackbox.input_blocked_by_dut": {
+      "description": "DUT input backpressure: sampled in_valid=1 and in_ready=0",
+      "group": "protocol_blackbox",
+      "hits": 5717,
+      "required": true
+    },
+    "protocol.blackbox.long_backpressure": {
+      "description": "At least eight contiguous output stall cycles",
+      "group": "protocol_blackbox",
+      "hits": 3564,
+      "required": true
+    },
+    "protocol.blackbox.output_backpressure": {
+      "description": "out_valid=1 and out_ready=0 observed",
+      "group": "protocol_blackbox",
+      "hits": 10772,
+      "required": true
+    },
+    "protocol.blackbox.post_stall_recovery": {
+      "description": "Output accepted after a stall episode",
+      "group": "protocol_blackbox",
+      "hits": 2759,
+      "required": true
+    },
+    "protocol.blackbox.short_backpressure": {
+      "description": "A completed output stall run of 1..3 cycles",
+      "group": "protocol_blackbox",
+      "hits": 2194,
+      "required": true
+    },
+    "protocol.blackbox.source_bubble": {
+      "description": "Source bubble: a non-reset cycle with sampled in_valid=0",
+      "group": "protocol_blackbox",
+      "hits": 21861,
+      "required": true
+    },
+    "protocol.whitebox.fifo_empty": {
+      "description": "FIFO occupancy was zero pre-edge",
+      "group": "protocol_whitebox",
+      "hits": 16864,
+      "required": true
+    },
+    "protocol.whitebox.fifo_full": {
+      "description": "FIFO occupancy was FIFO_DEPTH pre-edge",
+      "group": "protocol_whitebox",
+      "hits": 16709,
+      "required": true
+    },
+    "protocol.whitebox.fifo_pop": {
+      "description": "Internal FIFO pop occurred",
+      "group": "protocol_whitebox",
+      "hits": 17045,
+      "required": true
+    },
+    "protocol.whitebox.fifo_push": {
+      "description": "Internal FIFO push occurred",
+      "group": "protocol_whitebox",
+      "hits": 17070,
+      "required": true
+    },
+    "protocol.whitebox.full_simultaneous_push_pop": {
+      "description": "Push and pop at full FIFO on one edge",
+      "group": "protocol_whitebox",
+      "hits": 7220,
+      "required": true
+    },
+    "protocol.whitebox.pipeline_stall": {
+      "description": "Global advance was zero while stage 2 was valid",
+      "group": "protocol_whitebox",
+      "hits": 6374,
+      "required": true
+    },
+    "protocol.whitebox.pointer_wraparound": {
+      "description": "A read/write pointer wrapped from last to zero",
+      "group": "protocol_whitebox",
+      "hits": 12983,
+      "required": true
+    },
+    "protocol.whitebox.simultaneous_push_pop": {
+      "description": "Internal FIFO push and pop on one edge",
+      "group": "protocol_whitebox",
+      "hits": 11808,
+      "required": true
+    },
+    "protocol.whitebox.stage1_valid": {
+      "description": "Stage-1 valid observed",
+      "group": "protocol_whitebox",
+      "hits": 20821,
+      "required": true
+    },
+    "protocol.whitebox.stage2_valid": {
+      "description": "Stage-2 valid observed",
+      "group": "protocol_whitebox",
+      "hits": 23444,
+      "required": true
+    },
+    "reset.fifo_occupied": {
+      "description": "Reset edge with FIFO occupancy > 0",
+      "group": "reset",
+      "hits": 15,
+      "required": true
+    },
+    "reset.full_capacity": {
+      "description": "Reset edge at FIFO_DEPTH + 2 outstanding",
+      "group": "reset",
+      "hits": 4,
+      "required": true
+    },
+    "reset.idle": {
+      "description": "Reset edge with no outstanding work",
+      "group": "reset",
+      "hits": 78,
+      "required": true
+    },
+    "reset.output_stall": {
+      "description": "Reset edge while output was stalled",
+      "group": "reset",
+      "hits": 9,
+      "required": true
+    },
+    "reset.pipeline_activity": {
+      "description": "Reset edge with a valid compute-stage bit",
+      "group": "reset",
+      "hits": 27,
+      "required": true
+    },
+    "reset.post_reset_recovery": {
+      "description": "A new transaction completed after reset",
+      "group": "reset",
+      "hits": 69,
+      "required": true
+    },
+    "reset.repeated": {
+      "description": "At least two reset episodes in one test",
+      "group": "reset",
+      "hits": 36,
+      "required": true
+    },
+    "reset.short_pulse_mask_only": {
+      "description": "Sub-cycle reset pulse masked pins without a flush edge",
+      "group": "reset",
+      "hits": 3,
+      "required": true
+    }
+  },
+  "code_coverage_collected": false,
+  "groups": {
+    "arithmetic": {
+      "bins": 31,
+      "hit_bins": 31,
+      "hits": 352534
+    },
+    "config": {
+      "bins": 3,
+      "hit_bins": 3,
+      "hits": 36
+    },
+    "cross": {
+      "bins": 12,
+      "hit_bins": 12,
+      "hits": 23776
+    },
+    "protocol_blackbox": {
+      "bins": 9,
+      "hit_bins": 9,
+      "hits": 85055
+    },
+    "protocol_whitebox": {
+      "bins": 10,
+      "hit_bins": 10,
+      "hits": 150338
+    },
+    "reset": {
+      "bins": 8,
+      "hit_bins": 8,
+      "hits": 241
+    }
+  },
+  "required_bins_hit": 73,
+  "required_bins_total": 73,
+  "schema": 1,
+  "scope": "Functional coverage bins for Phase 2; not RTL code coverage",
+  "uncovered_required_bins": []
+}

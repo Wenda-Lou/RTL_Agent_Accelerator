@@ -1,8 +1,11 @@
 PYTHON ?= python3
+DEPTH ?= 4
+SEED ?= 1103
+SCENARIO ?= random-regression
 
 .DEFAULT_GOAL := help
 
-.PHONY: help check repository-check test toolchain toolchain-python smoke smoke-required setup-eda phase1-check
+.PHONY: help check repository-check test toolchain toolchain-python smoke smoke-required setup-eda phase1-check phase2-smoke phase2-check phase2-repro
 
 help:
 	@echo SiliconPilot-V tasks
@@ -15,6 +18,9 @@ help:
 	@echo   make smoke-required   Require Verilator, Icarus, Yosys, and SymbiYosys probes
 	@echo   make setup-eda        Install the hash-pinned Windows EDA toolchain in .tools
 	@echo   make phase1-check     Lint, synthesize-check, simulate, and capture phase 1 waveforms
+	@echo   make phase2-smoke     Golden/self-test gate plus a short cocotb random smoke
+	@echo   make phase2-check     Full Phase 2 directed, 15,000-transaction random, coverage gate
+	@echo   make phase2-repro     One cocotb case: SCENARIO/DEPTH[/SEED]; includes blackbox-only scenarios
 
 check: repository-check test toolchain-python
 
@@ -41,3 +47,12 @@ setup-eda:
 
 phase1-check:
 	$(PYTHON) scripts/run_phase1_tests.py
+
+phase2-smoke:
+	$(PYTHON) scripts/run_phase2_tests.py --quick
+
+phase2-check:
+	$(PYTHON) scripts/run_phase2_tests.py --full
+
+phase2-repro:
+	$(PYTHON) scripts/run_phase2_tests.py --only $(SCENARIO) --depth $(DEPTH) $(if $(filter random-regression random-reset,$(SCENARIO)),--seed $(SEED))

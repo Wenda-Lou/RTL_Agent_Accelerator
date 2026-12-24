@@ -1,48 +1,63 @@
 # Development guide
 
-**Status:** Phase 1 RTL and directed bring-up are implemented and validated.
-The authoritative hardware behavior is [SPEC.md](SPEC.md); recorded results
-are in [PHASE1_REPORT.md](PHASE1_REPORT.md).
+**Status:** Phase 2 review corrections DV-01–DV-04 are applied and the local
+revalidation gate passes; human approval is pending. Phase 1 RTL remains
+frozen. The normative hardware contract is [SPEC.md](SPEC.md); results are in
+[PHASE2_REPORT.md](PHASE2_REPORT.md) and
+[PHASE2_REVIEW.md](PHASE2_REVIEW.md).
 
 **Last updated:** 2026-12-23
 
 ## 1. Environment baseline
 
 The project targets an open-source Linux/WSL-compatible workflow. This host
-runs native Windows x64; no WSL distribution or GitHub Actions run was
-available. The persistent Phase 1 Windows environment lives in the ignored
-`.tools/` directory and is reproducible from `toolchain.json`.
+runs native Windows x64; no WSL distribution was available. The persistent
+Phase 1/2 Windows environment lives in ignored `.tools/` and is reproducible
+from `toolchain.json`.
 
-| Component | Phase 1 observed version | Current use |
+| Component | Observed version | Role |
 | --- | --- | --- |
-| CPython | 3.12.14 | Test runner, repository checks, pytest infrastructure |
-| pytest / cocotb | 9.2.0 / 2.1.0 | Repository tests / future cocotb work; Phase 1 RTL tests are SystemVerilog |
-| OSS CAD Suite | snapshot `2026-12-23`, Windows x64 | Pinned EDA environment in `.tools/oss-cad-suite` |
-| Verilator | 5.055 devel, rev `v5.054-687-gcb98c223d` | `--lint-only -Wall` at FIFO depths 1, 3, and 4 |
-| Icarus Verilog | 14.0 devel (`s20260301-1708-geb2f75a2a-dirty`) | Directed compile and simulation with `vvp` |
-| Yosys | 0.72+113, git `9e486d9dc` | Generic synthesis/elaboration check, not PPA signoff |
+| CPython | 3.12.14 | Cocotb, golden model, pytest, runners |
+| pytest / cocotb | 9.2.0 / 2.1.0 | Unit/self-tests / cocotb RTL simulation |
+| OSS CAD Suite | snapshot `2026-12-23`, Windows x64 | Pinned tools in `.tools/oss-cad-suite` |
+| Verilator | 5.055 devel, rev `v5.054-687-gcb98c223d` | Lint/elaboration; **not** cocotb on native Windows |
+| Icarus Verilog | 14.0 devel (`s20260301-1708-geb2f75a2a-dirty`) | Cocotb RTL simulator and Phase 1 simulation |
+| Yosys | 0.72+113, git `9e486d9dc` | Phase 1 generic synthesis/elaboration check; not PPA |
 | SymbiYosys / Z3 | v0.72 / 4.15.5 | Phase 0 smoke only; no accelerator properties yet |
-| GNU Make / w64devkit | GNU Make 4.4.1, w64devkit 2.12.1, GCC 16.2.0 | Native Windows Verilator host build and task runner |
-| OpenSTA | Not installed | Phase 5 timing work; D-08 is deferred |
+| GNU Make / w64devkit | 4.4.1 / 2.12.1, GCC 16.2.0 | Windows task runner and Verilator host build |
+| OpenSTA | Not installed | Phase 5 timing work; D-08 deferred |
 
 The OSS CAD Suite and w64devkit archives are verified against the SHA-256
 digests in [toolchain.json](../toolchain.json). The suite contains
-development snapshots, not stable release versions. CI requests the same
-suite snapshot date. `scripts/run_phase1_tests.py` records observed tool
-versions on every run; a mismatch should be noticed and resolved, not ignored.
+development snapshots, not stable release versions. CI requests the same suite
+snapshot date.
 
-Native Windows note: the OSS suite does not include GNU Make or OpenSTA, and
-the pre-existing MSYS2 GCC failed to link a Verilator C++ build during Phase
-0. The pinned w64devkit compiler and Make resolved that. The host setup is
-therefore persisted as two pinned components rather than relying on whatever
-compiler is on PATH.
+### Native Windows cocotb simulator decision
+
+Verilator remains the preferred lint/elaboration tool and Phase 1 simulation
+cross-check tool, but **native Windows cocotb + Verilator is not supported in
+this pinned environment**:
+
+- the suite exposes `verilator_bin.exe` and a Perl wrapper, not the
+  `verilator.exe` name looked up by the cocotb runner;
+- with a temporary executable shim, the cocotb runner passed Windows
+  backslash paths unescaped to GCC and the C++ build failed;
+- the installed cocotb 2.1.0 distribution has no `cocotbvpi_verilator.dll` on
+  Windows, and the runner uses Unix-only `-Wl,-rpath,...` link flags.
+
+Icarus Verilog 14.0 with cocotb 2.1.0 was verified to load and run tests on
+this host. Phase 2 therefore uses **Icarus as the cocotb simulator** and
+records the exact blocker in [PHASE1_REVIEW.md](PHASE1_REVIEW.md). No pinned
+tool version was changed. Phase 1's SystemVerilog tests remain an independent
+Icarus cross-check of the same frozen RTL. A future Linux environment can add
+a second cocotb simulator separately; it is not claimed now.
 
 ## 2. Setup
 
 ### 2.1 Python environment
 
-Use a virtual environment and install the pinned development dependencies.
-The project is not an installable Python package yet.
+Use a virtual environment and install the pinned development dependencies. The
+project is not an installable Python package.
 
 Linux/WSL:
 
@@ -59,9 +74,13 @@ py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install --requirement requirements-dev.txt
 ```
 
+`requirements-dev.txt` contains the complete pinned set used for Phase 0–2.
+No dependency was added for Phase 2: the golden model uses the Python standard
+library, and cocotb/pytest were already pinned.
+
 ### 2.2 Persistent local EDA environment (Windows x64)
 
-From the repository, run:
+From the repository:
 
 ```powershell
 .\.venv\Scripts\python.exe scripts\setup_eda.py
@@ -69,44 +88,35 @@ From the repository, run:
 .\.venv\Scripts\python.exe scripts\run_smoke.py --require all
 ```
 
-`setup_eda.py`:
-
-1. downloads the exact archives named in `toolchain.json` (or reuses a cached
-   archive whose SHA-256 still matches);
-2. checks byte size and SHA-256 before extraction;
-3. extracts into `.tools/oss-cad-suite` and `.tools/w64devkit`; and
-4. verifies required entry points, without modifying system `PATH` or global
-   tool installations.
-
-It is idempotent: existing valid installations are left in place. To rebuild,
-remove the specific component directory under `.tools/` and rerun. Without
-`--keep-archives`, downloaded archives are removed after extraction so they do
-not accumulate. `.tools/` is ignored by Git.
+`setup_eda.py` downloads the exact archives in `toolchain.json` (or reuses a
+cached archive with a matching SHA-256), verifies byte size and hash before
+extraction, extracts into `.tools/oss-cad-suite` and `.tools/w64devkit`, and
+checks required entry points. It is idempotent and does not modify global
+PATH or system tool installations. `.tools/` is ignored by Git.
 
 `scripts/tool_environment.py` puts the suite's `bin`/`lib` and w64devkit's
-`bin` first on the subprocess `PATH`, sets the suite variables
+`bin` ahead of PATH for subprocesses, sets the suite variables
 `YOSYSHQ_ROOT`, `PYTHON_EXECUTABLE`, `SSL_CERT_FILE`, and `VERILATOR_ROOT`
-when applicable, and falls back to ordinary `PATH` tools when `.tools/` is
-absent. The existing smoke and toolchain scripts use this helper, so
-`python scripts/run_smoke.py --require all` and
-`python scripts/run_phase1_tests.py` need no manual shell activation on this
-host.
+when applicable, and falls back to tools already on PATH when `.tools/` is
+absent. The smoke,
+toolchain, Phase 1, and Phase 2 runners use this helper.
 
 ### 2.3 Linux/WSL and CI
 
 Use the official [OSS CAD Suite](https://github.com/YosysHQ/oss-cad-suite-build)
-snapshot dated `2026-12-23`, enter its environment so `verilator`, `iverilog`,
-`vvp`, `yosys`, and `sby` are on `PATH`, then run:
+snapshot dated `2026-12-23`, enter its environment, and confirm `iverilog`,
+`vvp`, `verilator`, and `yosys` are on PATH:
 
 ```bash
 python scripts/check_toolchain.py --require simulation
 python scripts/run_phase1_tests.py
+python scripts/run_phase2_tests.py --full
 ```
 
-The Python runner detects tools on `PATH` when `.tools/` is not present. The
-Windows setup script intentionally rejects non-Windows hosts rather than
-silently installing a different layout. OpenSTA remains a separate Phase 5
-dependency; it is not required for Phase 1 directed checks.
+The Python runners detect tools on PATH when `.tools/` is absent. The Windows
+setup script intentionally rejects non-Windows hosts. OpenSTA remains a
+separate Phase 5 dependency. In CI the `setup-oss-cad-suite` action and Python
+setup action provide these tools.
 
 ## 3. Task runner
 
@@ -115,80 +125,164 @@ without GNU Make, use the Python commands directly.
 
 | Target | Action |
 | --- | --- |
-| `make help` | List available targets. |
+| `make help` | List targets. |
 | `make setup-eda` | Install/verify the pinned Windows `.tools` environment. |
-| `make check` | Repository check, pytest infrastructure tests, and Python tool profile. |
-| `make repository-check` | Required Phase 1 files, nonempty evidence, and no AI agent code. |
-| `make test` | Pytest infrastructure tests only (not RTL simulations). |
-| `make toolchain` | Discover/report tool versions; missing tools do not fail by default. |
+| `make check` | Repository check, pinned-dependency pytest suite, and Python tool profile. |
+| `make repository-check` | Required files, nonempty evidence, and no AI-agent code. |
+| `make test` | Pytest: golden model, scoreboard, coverage-semantics, runner-validation, repository/infrastructure tests (108 tests in the final revalidation run). |
+| `make toolchain` | Discover/report tool/package versions. |
 | `make toolchain-python` | Require Python, pytest, and cocotb. |
-| `make smoke` | Run whichever trivial EDA probes are available. |
-| `make smoke-required` | Require all four Phase 0 EDA probes. |
-| `make phase1-check` | Run lint, generic Yosys check, invalid-parameter checks, FIFO/top directed simulations, and waveform capture. |
-
-`make check` is the fast repository/Python gate. `make phase1-check` is the
-Phase 1 RTL gate and may take longer. It runs only directed bring-up, not the
-future randomized cocotb closure.
+| `make smoke` / `make smoke-required` | Optional / required trivial EDA probes. |
+| `make phase1-check` | Verilator lint, generic Yosys, invalid-parameter checks, SV directed simulations, curated VCDs. |
+| `make phase2-smoke` | Unit gates plus a 64-transaction cocotb random smoke at depth 4. |
+| `make phase2-check` | Full local revalidation: unit/validation gates, Phase 1, directed, 15,000 random, six random-reset, six black-box-only runs, 73-bin coverage gate. |
+| `make phase2-repro` | One cocotb case using `SCENARIO`, `DEPTH`, optional `SEED` (default `random-regression`, depth 4, seed 1103; seed is passed only for random scenarios). |
 
 Direct commands:
 
 ```bash
-python scripts/setup_eda.py          # Windows x64, optional if tools already on PATH
+python scripts/setup_eda.py                       # Windows x64, optional if tools already on PATH
 python scripts/run_smoke.py --require all
 python scripts/run_phase1_tests.py
+python scripts/run_phase2_tests.py --quick
+python scripts/run_phase2_tests.py --full
+python scripts/run_phase2_tests.py --only random-regression --depth 4 --seed 5519 --accepted 1000
+python scripts/run_phase2_tests.py --only directed-reset --depth 3 --waves
+python scripts/run_phase2_tests.py --only blackbox-arithmetic --depth 4
+python scripts/run_phase2_tests.py --only blackbox-streaming --depth 4
 python scripts/check_toolchain.py
 ```
 
-`run_phase1_tests.py` writes per-check logs, `.vvp` build products, and a
-`summary.json` under ignored `reports/generated/phase1/`. It writes curated
-VCDs to `reports/phase1/waveforms/`, which are intentionally tracked.
+`make phase2-check` and `--full` run the complete local gate. They do not
+commit, push, or invoke hosted CI. `--quick` is only a smoke check and does
+not satisfy the acceptance gate. `--only` reproduces one cocotb test at one
+configuration; its result goes to ignored generated output. Add `--waves` to
+produce an FST waveform from cocotb/Icarus for that single case.
 
-## 4. What the Phase 1 runner checks
+Generated output layout:
 
-1. **Verilator lint:** `--lint-only -Wall --top-module dot_product_top` with
-   `FIFO_DEPTH` 1, 3, and 4.
-2. **Generic synthesis/elaboration:** Yosys reads the four RTL files, checks
-   hierarchy, runs `proc`/`opt`/`check -assert`, runs `synth`, and checks the
-   result again. This proves generic synthesizability at the tool level only;
-   it is not a PPA or timing result.
-3. **Invalid parameters:** FIFO `DEPTH=0` and `DATA_WIDTH=0` wrappers must fail
-   elaboration and mention the named illegal-parameter guard.
-4. **FIFO directed simulations:** Icarus runs `tb_sync_fifo` at
-   `(depth, width)` = `(1,18)`, `(3,18)`, `(4,18)`, and `(3,7)`. The
-   scoreboard checks occupancy-driven ready/valid, full push/pop,
-   simultaneous full push/pop, empty-pop rejection, pointer wrap, stall
-   stability, reset discard, and transaction conservation.
-5. **Arithmetic datapath module check:** `tb_arithmetic_datapath` directly
-   checks all four 16-bit product values and the 18-bit adder-tree result over
-   75 directed/structured words (300 products).
-6. **Top-level directed simulations:** `tb_dot_product_top` runs at FIFO
-   depths 1, 3, and 4. It checks zero and mixed-sign arithmetic, all-`-128`
-   maximum (`65536`) and all-`-128`×`127` minimum (`-65024`) vectors,
-   continuous traffic, input bubbles, full-FIFO stall and release, fill/drain,
-   idle/active/stalled reset cases, transaction conservation, latency, and
-   initiation interval.
-7. **Waveforms:** `tb_phase1_waveforms` is compiled and run in normal and
-   `STALLED_WAVE` modes for depth 4, producing `normal.vcd` and `stalled.vcd`.
+- `reports/generated/phase2/full/` — logs, simulator builds, per-case JSON,
+  and failure artifacts from the last full run (ignored);
+- `reports/generated/phase2/quick/` and `.../single/` — smoke/reproduction
+  outputs (ignored);
+- `reports/phase2/README.md`, `regression_results.json`, and `coverage.json` —
+  curated evidence written by a full run and intended to be reviewed/versioned;
+- `reports/generated/phase1/` — Phase 1 logs/build products (ignored);
+- `reports/phase1/waveforms/*.vcd` — curated Phase 1 waveforms (tracked).
 
-Read [PHASE1_REPORT.md](PHASE1_REPORT.md) for the measured outcomes and
-[reports/phase1/README.md](../reports/phase1/README.md) for the evidence map.
+## 4. What each verification layer checks
 
-## 5. CI
+### 4.1 Phase 1 runner (`scripts/run_phase1_tests.py`)
 
-[.github/workflows/ci.yml](../.github/workflows/ci.yml) defines two jobs:
+1. Verilator `--lint-only -Wall --top-module dot_product_top` for FIFO depths
+   1, 3, and 4.
+2. Yosys hierarchy/proc/opt/synth/check for the generic default depth.
+3. Invalid FIFO `DEPTH=0` and `DATA_WIDTH=0` wrappers must fail elaboration.
+4. `tb_sync_fifo` at four depth/width configurations.
+5. Module-level arithmetic datapath check (75 words; 300 product values).
+6. Full top-level directed SystemVerilog tests at FIFO depths 1, 3, and 4.
+7. Normal/stalled waveform scenario and curated VCD refresh.
 
-1. **Repository and Python checks** — Python 3.12, pinned test dependencies,
-   `check_repository.py`, pytest, and the required Python tool profile.
-2. **EDA infrastructure smoke and Phase 1 RTL checks** — installs the
-   date-pinned OSS CAD Suite, runs the trivial EDA probes, then runs
-   `scripts/run_phase1_tests.py` (lint, generic synthesis, invalid-parameter
-   checks, directed simulations, and waveform generation).
+### 4.2 Phase 2 runner (`scripts/run_phase2_tests.py`)
 
-Both use read-only repository permissions. The RTL job does not install
-OpenSTA. A hosted result is not claimed here; the workflow was modified after
-the last push, so its next run still needs to be observed.
+1. **Frozen baseline check:** SHA-256 hashes of all four RTL files must match
+   the Phase 1 baseline. Unit tests confirm this too.
+2. **Golden-model tests:** `pytest verification/unit/test_golden_model.py`
+   (49 tests), including exhaustive 256 x 256 single-lane INT8 arithmetic.
+3. **Scoreboard self-tests:** `pytest verification/unit/test_scoreboard.py`
+   (10 tests), using synthetic Python streams to prove the scoreboard detects
+   wrong, unexpected, missing, reordered, duplicate, reset-accounting, and
+   outstanding-overflow failures.
+4. **Coverage-semantics tests:** `pytest verification/unit/test_coverage.py`
+   (8 tests) directly verify sampled-valid/ready input-event classification
+   and symmetric pair-sum extrema.
+5. **Runner fail-closed tests:** `pytest verification/infrastructure/test_runner_validation.py`
+   (34 tests) validate synthetic JUnit XML/custom JSON identities, counts,
+   statuses, metadata, failures/errors/skips, and actual runner integration.
+6. **Phase 1 gate:** reruns all 26 Phase 1 checks locally and requires the
+   exact check count.
+7. **White-box directed cocotb scenarios:** at depths 1, 3, and 4—arithmetic
+   (24 named vectors), streaming/backpressure, reset contexts, short reset
+   pulse, and performance contract. (15 runs; every run must report
+   `harness_mode=whitebox` and positive `whitebox_checks`.)
+8. **Constrained random:** every depth × seeds `1103, 2207, 3301, 4409, 5519`
+   × 1,000 accepted reset-free transactions = 15,000. (15 runs.)
+9. **Random reset:** every depth × seeds `9103, 9209` × 300 accepted with three
+   randomized reset episodes; extra, not counted toward 15,000. (6 runs.)
+10. **Black-box-only portability:** `blackbox-arithmetic` and
+    `blackbox-streaming` at depths 1, 3, and 4 (6 extra runs), using
+    `PHASE2_HARNESS_MODE=blackbox`; they must report zero white-box checks and
+    are excluded from required coverage.
+11. **Coverage gate:** aggregate required bins from the 36 white-box
+    acceptance runs; any uncovered required bin fails. Final run hit 73/73.
+12. **Fail-closed per-run validation:** every case must pass runner-return,
+    JUnit identity/count/status, custom JSON schema/metadata, and XML/JSON
+    consistency checks before `PASS`.
+13. **Outputs:** runs and coverage JSON are under `reports/generated/phase2/full/`
+    and copied as curated `reports/phase2/*.json`; logs and build products stay
+    generated-only.
 
-## 6. Formatting and naming conventions
+## 5. Cocotb scheduling and verification structure
+
+The executable architecture is documented for learning in
+[phase-02-functional-verification.md](learning/phase-02-functional-verification.md).
+The critical rules are:
+
+- Drive inputs at `FallingEdge(clk)`; await `ReadOnly()` before sampling the
+  upcoming pre-edge handshake. A transfer occurs only when
+  `rst_n && valid && ready` at the rising edge.
+- After `RisingEdge(clk)`, await `ReadOnly()` before sampling post-edge
+  pipeline/FIFO state for white-box invariants.
+- Input driver holds `in_valid` and `in_data` until actual acceptance or reset.
+  Protocol checker verifies this and output stability under stalls.
+- The scoreboard uses actual accepted inputs and actual accepted outputs, not
+  driver attempts. Verification-only transaction IDs never enter the RTL.
+- `accepted - completed - flushed = outstanding` is checked explicitly; at
+  drained end `accepted = completed + flushed`, `outstanding = 0`, and accepted
+  outstanding never exceeds `FIFO_DEPTH + 2`.
+- Black-box checks use only pins and golden outputs. The explicit
+  `blackbox` harness mode never samples internal signals and reports
+  `whitebox_checks=0`. The default/acceptance `whitebox` mode uses observed
+  internals at post-edge `ReadOnly()` points and reports required checks.
+  They are simulation invariants, not formal proofs.
+- The runner revalidates runner return path, JUnit XML, custom JSON, expected
+  test identity/count, absence of failed/errored/skipped tests, and scenario,
+  depth, seed, accepted-target, harness-mode metadata. Missing, malformed,
+  contradictory, skipped, or incomplete results produce FAIL.
+
+Failure artifacts are written when a cocotb test raises: baseline commit/tag,
+tool versions, scenario, seed, FIFO depth, cycle, last handshake/internal
+snapshots, reset history, accepted history, exception category/details, and a
+reproduction command. See `verification/cocotb/reporting.py` and the failure
+section of the Phase 2 report.
+
+Validation failures also write a `*.validation.json` record with the exact
+validation errors and runner/return-path state; a validation failure is never
+treated as PASS.
+
+## 6. CI
+
+[.github/workflows/ci.yml](../.github/workflows/ci.yml) defines two hosted
+jobs:
+
+1. **Repository and Python checks** — Python 3.12, pinned requirements,
+   `check_repository.py`, pytest (repository, golden model, self-tests), and
+   the Python tool profile.
+2. **EDA smoke, Phase 1, and Phase 2 functional checks** — installs the
+   date-pinned OSS CAD Suite, Python 3.12, and `requirements-dev.txt`; runs
+   trivial EDA probes, `run_phase1_tests.py`, then
+   `run_phase2_tests.py --full` (which repeats Phase 1 as an internal gate).
+
+Both use read-only repository permissions. The workflow is configured but the
+modified Phase 2 workflow has **not run on GitHub Actions** because no commit
+or push was made. The previously observed hosted CI success is for the frozen
+Phase 1 commit `6f0c747...`, not for this local branch. OpenSTA is not installed
+and no timing analysis is part of CI.
+
+Local workflow validation (YAML/actionlint) is distinct from a hosted run and
+is reported separately in [PHASE2_REPORT.md](PHASE2_REPORT.md).
+
+## 7. Formatting and naming conventions
 
 Rules are defined in [.editorconfig](../.editorconfig) and
 [.gitattributes](../.gitattributes):
@@ -200,32 +294,32 @@ Rules are defined in [.editorconfig](../.editorconfig) and
 - tabs for Makefile recipes; and
 - generated build products and virtual environments stay ignored.
 
-RTL conventions: one module per file; file/module names `lower_snake_case`;
-signals `lower_snake_case`; constants `UPPER_SNAKE_CASE`; ANSI-style ports;
-explicit signed types and width extensions at arithmetic boundaries;
-registered datapath variables use a `_q` suffix where it helps distinguish
-state from combinational signals. Do not add a module solely to hide a
-one-line equation; keep control logic where its contract is visible.
+RTL conventions: one module per file; file/module names and signals
+`lower_snake_case`; constants `UPPER_SNAKE_CASE`; ANSI-style ports; explicit
+signed types and width extensions; registered datapath variables use `_q`
+where it helps distinguish state. Do not add a module solely to hide a
+one-line equation.
 
 Python: modules/functions/variables `snake_case`; classes `PascalCase`; tests
-`test_*.py`; standard library first. No formatting tool is mandated.
+`test_*.py`; standard library first. The Phase 2 model deliberately contains
+no RTL imports or bit-width duplication of the pipeline/adder-tree.
 
-## 7. Evidence rules
+## 8. Evidence rules
 
 Keep these categories separate:
 
-- **Repository hygiene:** required files exist and Phases 0/1 have the expected
-  artifacts. This is not hardware verification.
-- **Tool configuration/smoke:** tools start and solve trivial probes. This is
-  not accelerator verification.
-- **Phase 1 directed bring-up:** the testbenches check listed scenarios and
-  produce the results in [PHASE1_REPORT.md](PHASE1_REPORT.md). This is
-  evidence for those scenarios, not coverage closure.
-- **Phase 2 closure and later:** independent reference model, randomized
-  accepted-transaction thresholds, formal proofs, mutations, holdout, PPA and
-  timing remain future work as described in [ROADMAP.md](ROADMAP.md).
+- **Repository hygiene:** required files exist and phases have the expected
+  artifacts. Not hardware verification.
+- **Tool configuration/smoke:** tools start and solve trivial probes. Not
+  accelerator verification.
+- **Phase 1 directed bring-up:** SystemVerilog testbench results in
+  [PHASE1_REPORT.md](PHASE1_REPORT.md). Not coverage closure.
+- **Phase 2 functional verification:** independent golden model, cocotb
+  directed/constrained-random results, coverage, performance, and accounting
+  in [PHASE2_REPORT.md](PHASE2_REPORT.md) and `reports/phase2/`.
+- **Future formal/mutation/holdout/PPA/timing:** not claimed yet.
 
 Generated scratch output belongs under `reports/generated/` (ignored) or a
-temporary directory. Curated reports with commands, versions, transaction
-sizes/counts, seeds, and assumptions belong in `reports/`. Never present
-planned or inferred performance numbers as measured results.
+temporary directory. Curated reports with commands, versions, seeds, and
+assumptions belong in `reports/`. Never present planned or inferred performance
+numbers as measured results. Functional coverage is not RTL code coverage.

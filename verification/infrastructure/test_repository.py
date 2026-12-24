@@ -1,7 +1,8 @@
-"""Phase 1 repository hygiene and tool-discovery checks.
+"""Phase 2 repository hygiene and tool-discovery checks.
 
-These tests do not run or verify accelerator hardware; the RTL test runner is
-scripts/run_phase1_tests.py.
+These tests do not run or verify accelerator hardware; the RTL cocotb runner is
+scripts/run_phase2_tests.py, and scripts/run_phase1_tests.py remains the
+independent SystemVerilog bring-up regression.
 """
 
 from __future__ import annotations
@@ -24,10 +25,16 @@ def _run_script(script: str, *arguments: str) -> subprocess.CompletedProcess[str
     )
 
 
-def test_repository_layout_and_phase1_artifacts() -> None:
+def test_repository_layout_and_phase2_artifacts() -> None:
     result = _run_script("check_repository.py")
     assert result.returncode == 0, result.stdout + result.stderr
     assert "not a substitute for accelerator verification" in result.stdout
+
+
+def test_frozen_rtl_matches_the_approved_phase1_baseline() -> None:
+    from verification.cocotb.metadata import verify_frozen_rtl_hashes
+
+    assert verify_frozen_rtl_hashes() == []
 
 
 def test_rtl_area_contains_the_approved_phase1_modules() -> None:
