@@ -4,3 +4,6 @@
 *.jpg binary
 *.jpeg binary
 *.pdf binary
+
+# Reviewed Phase 3A.1 VCD witnesses are exact byte evidence; do not normalize.
+reports/phase3a/fifo/witnesses/*.vcd binary -eol

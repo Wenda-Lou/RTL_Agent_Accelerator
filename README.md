@@ -8,20 +8,23 @@ architecture, functional and formal verification, synthesis, timing analysis,
 and reproducible experiments are the primary work. AI-assisted RTL diagnosis
 and repair are a later, secondary differentiator built on that foundation.
 
-> **Current status: Phase 2 — review corrections applied; local revalidation
-> PASS, awaiting human approval (2026-12-23).** The independent review
-> returned CONDITIONAL PASS with findings DV-01–DV-04. The corrections are
-> recorded in [docs/PHASE2_REVIEW.md](docs/PHASE2_REVIEW.md). The Phase 1 RTL
-> remains frozen. Phase 2 has a pure-Python golden model, reusable cocotb
-> framework, directed and constrained-random regressions, 15,000 accepted
-> randomized transactions, six black-box-only portability runs, and 73/73
-> corrected required functional coverage bins. Formal verification, mutation
-> benchmarks, AI repair, independent holdout, and timing analysis remain
-> future work.
+> **Current status: Phase 2 is approved and frozen as
+> `v0.2.0-functional-dv`; the Phase 3A.1 independent review returned
+> CONDITIONAL PASS and corrections FV-01–FV-03 are applied with corrected
+> local formal revalidation PASS, awaiting re-review (2026-12-25).** The
+> Phase 1 RTL remains frozen and unchanged. Phase 3A.1 adds a FIFO-only
+> formal environment for
+> the actual `rtl/sync_fifo.sv`: F01–F08 safety properties and strengthening
+> invariants were proven for depths 1, 3, and 4 at data width 18; all 17 cover
+> labels (51 configuration-specific goals) were reached. The environment also
+> has 40 preserved VCD witnesses, 29 formal-automation tests, and a fail-closed
+> structured result validator. It does not prove top-level behavior or full
+> FIFO data ordering. Top-level formal verification, mutations, AI repair,
+> independent holdout, and timing analysis remain future work.
 
-The Phase 2 work is on local branch `phase2-functional-verification` and has
-not been committed or pushed. Hosted CI has not been run for this modified
-workflow.
+Phase 3A.1 is on local branch `phase3a-fifo-formal`; no commit or push has
+been made. Its CI job is prepared but has not been executed on hosted
+infrastructure.
 
 ## Project objective
 
@@ -68,13 +71,14 @@ remain outside the MVP.
 
 | Area | Current status | Evidence or next gate |
 | --- | --- | --- |
-| Repository and documentation | Phases 0–2 documented; Phase 2 review corrections awaiting human approval | [PHASE2_REPORT.md](docs/PHASE2_REPORT.md), [PHASE2_REVIEW.md](docs/PHASE2_REVIEW.md), [PHASE1_REVIEW.md](docs/PHASE1_REVIEW.md) |
+| Repository and documentation | Phases 0–2 finalized; Phase 3A.1 review corrections applied, awaiting independent re-review | [PHASE3A_FIFO_REVIEW.md](docs/PHASE3A_FIFO_REVIEW.md), [PHASE3A_FIFO_REPORT.md](docs/PHASE3A_FIFO_REPORT.md), [PHASE2_REPORT.md](docs/PHASE2_REPORT.md) |
 | Local EDA environment | Persistent hash-pinned `.tools` environment on this host | [DEVELOPMENT.md](docs/DEVELOPMENT.md), [toolchain.json](toolchain.json) |
-| Accelerator RTL | Frozen at baseline; unchanged by Phase 2 | [PHASE2_REPORT.md](docs/PHASE2_REPORT.md) |
+| Accelerator RTL | Frozen at baseline; unchanged by Phases 2 and 3A.1 | [PHASE3A_FIFO_REPORT.md](docs/PHASE3A_FIFO_REPORT.md) |
 | Phase 1 directed verification | 26/26 checks pass | [PHASE1_REPORT.md](docs/PHASE1_REPORT.md) |
 | Independent golden model | Implemented; 49 unit tests pass | [reference/README.md](reference/README.md) |
-| Phase 2 functional verification | **Local PASS after review corrections:** 15,000 randomized accepted/completed transactions, 73/73 corrected coverage bins, directed/performance/reset and 6 black-box-only runs pass | [reports/phase2/README.md](reports/phase2/README.md), [regression_results.json](reports/phase2/regression_results.json), [PHASE2_REVIEW.md](docs/PHASE2_REVIEW.md) |
-| Formal properties and mutations | Not implemented | Phase 3 |
+| Phase 2 functional verification | **Approved and frozen:** local PASS with 15,000 randomized accepted/completed transactions, 73/73 corrected coverage bins, directed/performance/reset and 6 black-box-only runs pass | [reports/phase2/README.md](reports/phase2/README.md), [regression_results.json](reports/phase2/regression_results.json), [PHASE2_REVIEW.md](docs/PHASE2_REVIEW.md) |
+| Phase 3A.1 FIFO formal verification | **Corrected local revalidation PASS, awaiting re-review:** F01–F08 plus S01–S12 proven at depths 1/3/4 (width 18); all 51 cover goals reached; 40 VCD witnesses | [PHASE3A_FIFO_REVIEW.md](docs/PHASE3A_FIFO_REVIEW.md), [PHASE3A_FIFO_REPORT.md](docs/PHASE3A_FIFO_REPORT.md), [results.json](reports/phase3a/fifo/results.json) |
+| Top-level formal properties, mutations, and other Phase 3 work | Not implemented | Later Phase 3 |
 | AI diagnosis, repair, and independent holdout | Not implemented; holdout policy reserved | Phase 4 |
 | Technology-specific synthesis, timing, release | Not performed; generic Yosys check only | Phase 5 |
 
@@ -95,21 +99,23 @@ in the pinned environment (see [PHASE1_REVIEW.md](docs/PHASE1_REVIEW.md)).
 │   ├── PHASE1_REVIEW.md       Independent review and preflight audit
 │   ├── PHASE2_REPORT.md       Phase 2 implementation, results, and limitations
 │   ├── PHASE2_REVIEW.md       Review findings DV-01–DV-04, corrections, revalidation
-│   ├── learning/              Worked learning notes, including Phase 2
+│   ├── PHASE3A_FIFO_REPORT.md FIFO formal environment, proof/cover results and limits
+│   ├── PHASE3A_FIFO_REVIEW.md Review FV-01–FV-03 disposition and corrected revalidation
+│   ├── learning/              Worked learning notes, including Phase 3A.1
 │   └── archive/               Superseded proposal, retained for history
 ├── rtl/                       Frozen approved synthesizable RTL
 ├── reference/                 Independent Python golden model and package
 ├── verification/              Cocotb framework, unit tests, Phase 1 tests, smoke
-├── formal/                    Future formal properties and harnesses
+├── formal/fifo/               Phase 3A.1 FIFO formal wrapper, sby tasks, docs
 ├── synthesis/                 Future synthesis scripts and timing constraints
 ├── benchmarks/                Future RTL mutation benchmarks
 ├── holdout/                   Reserved independent holdout policy
 ├── agent/                     Future AI diagnosis and repair code
 ├── experiments/               Future reproducible experiment definitions
-├── reports/                   Phase 1 and Phase 2 curated evidence plus generated output
+├── reports/                   Phase 1, Phase 2, Phase 3A.1 curated evidence plus generated output
 ├── scripts/                   Setup, environment, RTL validation, runners, checks
 ├── toolchain.json             Pinned Windows EDA archives and SHA-256 digests
-├── .github/workflows/ci.yml   Python checks, EDA smoke, Phase 1 and Phase 2 checks
+├── .github/workflows/ci.yml   Python checks, EDA smoke, Phase 1/2 and prepared FIFO formal job
 ├── Makefile                   Task runner for Linux, WSL, and CI
 ├── pyproject.toml             Pytest configuration
 └── requirements-dev.txt       Pinned Python development dependencies
@@ -129,8 +135,12 @@ is committed because a license has not been selected.
 | [docs/PHASE1_REVIEW.md](docs/PHASE1_REVIEW.md) | Independent static-review dispositions R-01–R-07 and testbench source audit |
 | [docs/PHASE2_REPORT.md](docs/PHASE2_REPORT.md) | Phase 2 verdict, architecture, results, accounting, coverage, limitations, review checklist |
 | [docs/PHASE2_REVIEW.md](docs/PHASE2_REVIEW.md) | Independent review findings, DV-01–DV-04 correction evidence, coverage delta, final local verdict |
+| [docs/PHASE3A_FIFO_REPORT.md](docs/PHASE3A_FIFO_REPORT.md) | Phase 3A.1 FIFO formal verdict, assumptions, F01–F08/S01–S12 proof results, covers, witnesses, validation and limits |
+| [docs/PHASE3A_FIFO_REVIEW.md](docs/PHASE3A_FIFO_REVIEW.md) | Phase 3A.1 review findings FV-01–FV-03, correction details, and corrected local revalidation results |
 | [docs/learning/phase-02-functional-verification.md](docs/learning/phase-02-functional-verification.md) | Worked explanation of golden model, cocotb scheduling, driver/monitor/scoreboard, coverage, and failure reproduction |
+| [docs/learning/phase-03a-fifo-formal.md](docs/learning/phase-03a-fifo-formal.md) | Worked explanation of assertions/assumptions/covers, BMC, k-induction, strengthening invariants, vacuity and solver limits |
 | [reports/phase2/README.md](reports/phase2/README.md) | Phase 2 evidence tables, per-seed results, coverage, performance, and reproduction commands |
+| [reports/phase3a/fifo/README.md](reports/phase3a/fifo/README.md) | Phase 3A.1 formal task table, runtime, cover steps, witness index and reproduced commands |
 | [docs/learning/README.md](docs/learning/README.md) | Learning contract and index of worked notes |
 
 The previous proposal is retained as a **non-authoritative** historical
@@ -148,6 +158,7 @@ make check
 make phase1-check
 make phase2-smoke
 make phase2-check
+make formal-fifo-check
 ```
 
 Windows PowerShell, using the hash-pinned `.tools` environment:
@@ -160,6 +171,7 @@ py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe scripts\run_phase1_tests.py
 .\.venv\Scripts\python.exe scripts\run_phase2_tests.py --quick
 .\.venv\Scripts\python.exe scripts\run_phase2_tests.py --full
+.\.venv\Scripts\python.exe scripts\run_phase3a_fifo_formal.py --mode all
 ```
 
 `run_phase2_tests.py --quick` runs the unit gates and a short cocotb random
@@ -169,6 +181,11 @@ Phase 1 26 checks, 15 white-box directed cocotb runs, 15 reset-free
 randomized runs (3 depths × 5 seeds × 1,000 accepted), six extra randomized
 reset runs, six black-box-only portability runs, and the corrected 73-bin
 coverage gate.
+
+`run_phase3a_fifo_formal.py --mode {bmc,prove,cover,all}` runs the FIFO
+formal task matrix through `sby` and emits structured, fail-closed evidence;
+`all` is the Phase 3A.1 formal closure command. Its 29 synthetic validation
+tests also run as part of `python -m pytest`.
 
 Single-case reproduction, for example:
 
@@ -194,9 +211,11 @@ verification closure.
 
 D-01 through D-07 are approved and implemented in Phase 1. D-08 remains
 pending for Phase 5. Phase 2 passed its local functional-verification gate,
-addressed review findings DV-01–DV-04 locally, and did not modify the
-hardware contract or frozen RTL. Phase 3 must not begin until the Phase 2
-report and [PHASE2_REVIEW.md](docs/PHASE2_REVIEW.md) are accepted.
+addressed review findings DV-01–DV-04 locally, is approved and frozen as
+`v0.2.0-functional-dv`, and did not modify the hardware contract or frozen
+RTL. Phase 3A.1 is a reviewed FIFO-only formal subset; its report, learning
+note, and JSON evidence are local and pending independent review. Top-level
+formal properties and mutations are not started.
 
 ## License
 

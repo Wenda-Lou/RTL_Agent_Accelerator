@@ -3,7 +3,11 @@
 This area contains the Phase 2 independent functional verification framework.
 The approved hardware contract is [SPEC.md](../docs/SPEC.md); the Phase 2
 results and limits are in [PHASE2_REPORT.md](../docs/PHASE2_REPORT.md), with
-review corrections in [PHASE2_REVIEW.md](../docs/PHASE2_REVIEW.md).
+review corrections in [PHASE2_REVIEW.md](../docs/PHASE2_REVIEW.md). The
+separate Phase 3A.1 FIFO formal environment and evidence are in
+[formal/fifo/](../formal/fifo/README.md) and
+[PHASE3A_FIFO_REPORT.md](../docs/PHASE3A_FIFO_REPORT.md), with review
+corrections in [PHASE3A_FIFO_REVIEW.md](../docs/PHASE3A_FIFO_REVIEW.md).
 
 ## Structure
 
@@ -15,7 +19,8 @@ verification/
 │   └── test_coverage.py       Coverage-semantics and pair-sum-symmetry tests
 ├── infrastructure/
 │   ├── test_repository.py     Required-file/hygiene checks
-│   └── test_runner_validation.py  Synthetic XML/JSON fail-closed tests
+│   ├── test_runner_validation.py  Synthetic XML/JSON fail-closed tests
+│   └── test_fifo_formal_automation.py  Synthetic FIFO formal-summary fail-closed tests
 ├── cocotb/
 │   ├── harness.py             Cycle orchestration and result/failure capture
 │   ├── clock_reset.py         Clock/reset setup helpers
@@ -75,6 +80,13 @@ verification/
   metadata before PASS.
 - **Random:** seeded constrained plans randomize operands (boundary-biased),
   input bubbles, output ready/burst behavior and continuous periods.
+- **Formal automation validation:** 29 synthetic tests exercise the separate
+  Phase 3A.1 FIFO formal result validator (missing/incomplete/contradictory
+  evidence, truncated/partially missing BMC and basecase steps, missing success
+  markers, wrong basecase depth, invalid induction step, engine evidence
+  contradictions, covers, witnesses, instrumentation and vacuity).
+  They are infrastructure tests, not solver evidence; the solver evidence is
+  the nine tasks recorded in `reports/phase3a/fifo/results.json`.
 - **Failure artifacts:** each failed cocotb test writes structured context
   (including last handshake samples, reset history, accepted history, expected/
   actual where available, tool versions, and a reproduction command) to
@@ -98,6 +110,9 @@ GNU Make equivalents: `make phase2-smoke`, `make phase2-check`, and
 `make phase2-repro DEPTH=3 SEED=2207 SCENARIO=random-regression`.
 `make phase1-check` remains the independent SystemVerilog bring-up
 regression, and the full Phase 2 runner invokes it as a gate.
+Phase 3A.1 formal equivalents are `make formal-fifo-bmc`,
+`make formal-fifo-prove`, `make formal-fifo-cover`, and
+`make formal-fifo-check`.
 
 ## Scope limits
 
@@ -106,3 +121,7 @@ Python golden model. It is not formal proof, exhaustive verification, RTL
 code coverage, holdout evaluation, or timing/PPA analysis. Independent
 holdout remains reserved for later AI repair evaluation; see
 [`holdout/README.md`](../holdout/README.md).
+
+Phase 3A.1 adds FIFO-only formal safety/cover evidence for width 18 and
+depths 1/3/4. It is not a top-level proof, full FIFO data-order proof,
+mutation benchmark, or timing/PPA signoff.

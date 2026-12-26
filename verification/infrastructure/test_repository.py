@@ -1,4 +1,4 @@
-"""Phase 2 repository hygiene and tool-discovery checks.
+"""Phase 3A.1 repository hygiene and tool-discovery checks.
 
 These tests do not run or verify accelerator hardware; the RTL cocotb runner is
 scripts/run_phase2_tests.py, and scripts/run_phase1_tests.py remains the

@@ -5,7 +5,7 @@ SCENARIO ?= random-regression
 
 .DEFAULT_GOAL := help
 
-.PHONY: help check repository-check test toolchain toolchain-python smoke smoke-required setup-eda phase1-check phase2-smoke phase2-check phase2-repro
+.PHONY: help check repository-check test toolchain toolchain-python smoke smoke-required setup-eda phase1-check phase2-smoke phase2-check phase2-repro formal-fifo-bmc formal-fifo-prove formal-fifo-cover formal-fifo-check
 
 help:
 	@echo SiliconPilot-V tasks
@@ -21,6 +21,10 @@ help:
 	@echo   make phase2-smoke     Golden/self-test gate plus a short cocotb random smoke
 	@echo   make phase2-check     Full Phase 2 directed, 15,000-transaction random, coverage gate
 	@echo   make phase2-repro     One cocotb case: SCENARIO/DEPTH[/SEED]; includes blackbox-only scenarios
+	@echo   make formal-fifo-bmc  Bounded model checking of sync_fifo at depths 1, 3, 4
+	@echo   make formal-fifo-prove Unbounded k-induction safety proof for sync_fifo at depths 1, 3, 4
+	@echo   make formal-fifo-cover Reachability covers and witness traces for sync_fifo
+	@echo   make formal-fifo-check Complete Phase 3A.1 FIFO formal task matrix + fail-closed validation
 
 check: repository-check test toolchain-python
 
@@ -56,3 +60,15 @@ phase2-check:
 
 phase2-repro:
 	$(PYTHON) scripts/run_phase2_tests.py --only $(SCENARIO) --depth $(DEPTH) $(if $(filter random-regression random-reset,$(SCENARIO)),--seed $(SEED))
+
+formal-fifo-bmc:
+	$(PYTHON) scripts/run_phase3a_fifo_formal.py --mode bmc
+
+formal-fifo-prove:
+	$(PYTHON) scripts/run_phase3a_fifo_formal.py --mode prove
+
+formal-fifo-cover:
+	$(PYTHON) scripts/run_phase3a_fifo_formal.py --mode cover
+
+formal-fifo-check:
+	$(PYTHON) scripts/run_phase3a_fifo_formal.py --mode all

@@ -36,3 +36,9 @@ reports/generated/
 
 # Curated Phase 1 waveform evidence is intentionally tracked.
 !reports/phase1/waveforms/*.vcd
+
+# Curated Phase 3A.1 FIFO formal witness evidence is intentionally tracked.
+!reports/phase3a/fifo/witnesses/*.vcd
+
+# Original v1 witness evidence is preserved as historical review material.
+!reports/phase3a/fifo/history/phase3a1_v1/witnesses/*.vcd

@@ -6,15 +6,21 @@ clear explanation of the concept, the alternative not chosen, the evidence,
 and a reflection on what was learned.
 
 Phase 1 implements the approved accelerator RTL; Phase 2 adds the independent
-golden model and cocotb verification framework local acceptance gate. These
-notes distinguish conceptual explanations from the evidence recorded in
-[PHASE1_REPORT.md](../PHASE1_REPORT.md) and
-[PHASE2_REPORT.md](../PHASE2_REPORT.md). Formal proof, mutation benchmarks,
-and AI repair are still future work.
+golden model and cocotb verification framework local acceptance gate.
+Phase 3A.1 adds the first formal environment, for the frozen synchronous
+FIFO. These notes distinguish conceptual explanations from the evidence
+recorded in [PHASE1_REPORT.md](../PHASE1_REPORT.md),
+[PHASE2_REPORT.md](../PHASE2_REPORT.md), and
+[PHASE3A_FIFO_REPORT.md](../PHASE3A_FIFO_REPORT.md); review corrections
+FV-01–FV-03 are recorded in
+[PHASE3A_FIFO_REVIEW.md](../PHASE3A_FIFO_REVIEW.md). Top-level formal proof,
+mutation benchmarks, and AI repair are still future work.
 
 Phase 1 worked notes: [phase-01-pipeline-and-flow-control.md](phase-01-pipeline-and-flow-control.md).
 
 Phase 2 worked notes: [phase-02-functional-verification.md](phase-02-functional-verification.md).
+
+Phase 3A.1 worked notes: [phase-03a-fifo-formal.md](phase-03a-fifo-formal.md).
 
 ## Per-phase learning cycle
 

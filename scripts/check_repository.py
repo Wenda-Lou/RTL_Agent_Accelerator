@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check Phase 2 repository hygiene without running accelerator simulations."""
+"""Check Phase 3A.1 repository hygiene without running accelerator simulations."""
 
 from __future__ import annotations
 
@@ -27,13 +27,18 @@ REQUIRED_FILES = (
     "docs/PHASE1_REVIEW.md",
     "docs/PHASE2_REPORT.md",
     "docs/PHASE2_REVIEW.md",
+    "docs/PHASE3A_FIFO_REPORT.md",
+    "docs/PHASE3A_FIFO_REVIEW.md",
     "docs/learning/README.md",
     "docs/learning/phase-01-pipeline-and-flow-control.md",
     "docs/learning/phase-02-functional-verification.md",
+    "docs/learning/phase-03a-fifo-formal.md",
     "docs/archive/proposal-v0.md",
     "reports/phase2/README.md",
     "reports/phase2/regression_results.json",
     "reports/phase2/coverage.json",
+    "reports/phase3a/fifo/README.md",
+    "reports/phase3a/fifo/results.json",
     "reports/phase1/README.md",
     "reports/phase1/waveforms/README.md",
     "reports/phase1/waveforms/normal.vcd",
@@ -46,10 +51,15 @@ REQUIRED_FILES = (
     "scripts/tool_environment.py",
     "scripts/run_phase1_tests.py",
     "scripts/run_phase2_tests.py",
+    "scripts/run_phase3a_fifo_formal.py",
     "scripts/run_smoke.py",
     "reference/__init__.py",
     "reference/siliconpilot_ref/__init__.py",
     "reference/siliconpilot_ref/model.py",
+    "formal/fifo/README.md",
+    "formal/fifo/fifo.sby",
+    "formal/fifo/fifo_formal.sv",
+    "formal/fifo/fifo_results.py",
     "verification/directed/tb_sync_fifo.sv",
     "verification/directed/tb_arithmetic_datapath.sv",
     "verification/directed/tb_dot_product_top.sv",
@@ -77,6 +87,7 @@ REQUIRED_FILES = (
     "verification/cocotb/tests/test_random.py",
     "verification/infrastructure/test_repository.py",
     "verification/infrastructure/test_runner_validation.py",
+    "verification/infrastructure/test_fifo_formal_automation.py",
     "verification/unit/test_coverage.py",
     "verification/unit/test_golden_model.py",
     "verification/unit/test_scoreboard.py",
@@ -143,6 +154,10 @@ def validate() -> list[str]:
         if path.stat().st_size == 0:
             errors.append(f"empty file: {path.relative_to(ROOT).as_posix()}")
 
+    witnesses = list((ROOT / "reports" / "phase3a" / "fifo" / "witnesses").glob("*.vcd"))
+    if not witnesses:
+        errors.append("missing curated FIFO formal witness traces")
+
     agent_sources = sorted(
         path.relative_to(ROOT).as_posix()
         for path in (ROOT / "agent").rglob("*.py")
@@ -150,7 +165,7 @@ def validate() -> list[str]:
     )
     if agent_sources:
         errors.append(
-            "Phase 2 must not contain AI agent code yet: "
+            "Phase 3A.1 must not contain AI agent code yet: "
             + ", ".join(agent_sources)
         )
 
@@ -160,15 +175,15 @@ def validate() -> list[str]:
 def main() -> int:
     errors = validate()
     if errors:
-        print("Phase 2 repository checks failed:")
+        print("Phase 3A.1 repository checks failed:")
         for error in errors:
             print(f"  - {error}")
         return 1
 
     print(
-        "Phase 2 repository checks passed: required RTL, reference model, "
-        "cocotb framework, tests, documents, and evidence files are present "
-        "and nonempty."
+        "Phase 3A.1 repository checks passed: required RTL, reference model, "
+        "cocotb framework, formal FIFO environment, tests, documents, and "
+        "evidence files are present and nonempty."
     )
     print(
         "This is repository hygiene only; it is not a substitute for "

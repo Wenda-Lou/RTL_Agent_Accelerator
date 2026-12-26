@@ -1,0 +1,1933 @@
+{
+  "assumptions": [
+    "A_initial_reset",
+    "A_source_holds_valid",
+    "A_source_holds_data"
+  ],
+  "baseline": {
+    "branch": "phase3a-fifo-formal",
+    "commit": "ec04fafbc98006e872ac620d6e71b259bbe251b6",
+    "current_head": "ec04fafbc98006e872ac620d6e71b259bbe251b6",
+    "dut_source": "rtl/sync_fifo.sv",
+    "dut_source_sha256": "7fc3aa925b8f9aae5139d28cc7fc1f417f8c100bedbd1baa9dfb3153882c864b",
+    "formal_harness_sha256": "60c99c2426fe7626513fa8396c72c55d85bbe8a7c8037b99a9621fdd4287e1b4",
+    "formal_sby_sha256": "5ef6adcc5f43990d8f29f9cf8f870b3fb1a5cba39241fcbd4226d52525bf36ae",
+    "observed_tag_object_sha": "4a4ce95c29c7189c10a89664d78be3bc877f98fd",
+    "observed_tag_target_commit": "ec04fafbc98006e872ac620d6e71b259bbe251b6",
+    "rtl_sha256": {
+      "rtl/dot_product_add_tree.sv": "14434e66d9a3601786664fe1eda31205f1e9dc85667b084d75b750b6fa6f6b72",
+      "rtl/dot_product_top.sv": "d3bf7d6c1652e2837aa695d98754a485753895c6f117d989d46f3b24f34d760c",
+      "rtl/int8_multiply_lanes.sv": "d8328f100eb48b146b6b6543e82a2c266d371782936e41c5bc8e41553a11c620",
+      "rtl/sync_fifo.sv": "7fc3aa925b8f9aae5139d28cc7fc1f417f8c100bedbd1baa9dfb3153882c864b"
+    },
+    "tag": "v0.2.0-functional-dv",
+    "tag_object_sha": "4a4ce95c29c7189c10a89664d78be3bc877f98fd",
+    "tag_object_type": "tag",
+    "tag_target_commit": "ec04fafbc98006e872ac620d6e71b259bbe251b6"
+  },
+  "closure_scope": "full",
+  "configurations": {
+    "A": {
+      "data_width": 18,
+      "depth": 1
+    },
+    "B": {
+      "data_width": 18,
+      "depth": 3
+    },
+    "C": {
+      "data_width": 18,
+      "depth": 4
+    }
+  },
+  "cover_catalog": {
+    "C01_fifo_becomes_full": "Reach full FIFO occupancy.",
+    "C02_fifo_drains_from_full_to_empty": "Reach empty occupancy after having reached full.",
+    "C03_simultaneous_push_pop": "Reach an external input acceptance and output acceptance on one edge.",
+    "C04_simultaneous_push_pop_full": "Reach simultaneous accepted input/output while full.",
+    "C05_read_pointer_wraparound": "After an active accepted pop at read_ptr == LAST_ADDR, observe post-operation read_ptr == 0; depth 1 is the zero-distance wrap-to-self case.",
+    "C06_write_pointer_wraparound": "After an active accepted push at write_ptr == LAST_ADDR, observe post-operation write_ptr == 0; depth 1 is the zero-distance wrap-to-self case.",
+    "C07_extended_output_stall_3plus": "Reach out_valid && !out_ready for the third consecutive cycle.",
+    "C08_recovery_after_output_stall": "Reach out_valid && out_ready after at least one stalled cycle.",
+    "C09_reset_while_fifo_occupied": "Reach rst_n low while count > 0.",
+    "C10_successful_post_reset_transaction": "Reach an accepted output after an input accepted following reset.",
+    "C11_recovery_after_occupied_reset": "Reach reset while occupied after a pre-reset accepted input, then the released post-reset accepted input and its successful output acceptance without an intervening reset."
+  },
+  "cover_ids": [
+    "C01_fifo_becomes_full",
+    "C02_fifo_drains_from_full_to_empty",
+    "C03_simultaneous_push_pop",
+    "C04_simultaneous_push_pop_full",
+    "C05_read_pointer_wraparound",
+    "C06_write_pointer_wraparound",
+    "C07_extended_output_stall_3plus",
+    "C08_recovery_after_output_stall",
+    "C09_reset_while_fifo_occupied",
+    "C10_successful_post_reset_transaction",
+    "C11_recovery_after_occupied_reset"
+  ],
+  "full_phase3a1_formal_pass": true,
+  "generated_utc": "2026-12-26T00:48:40+00:00",
+  "instrumentation": {
+    "alias_connections": {
+      "dut.count": "dut_count",
+      "dut.pop": "dut_pop",
+      "dut.push": "dut_push",
+      "dut.read_ptr": "dut_read_ptr",
+      "dut.write_ptr": "dut_write_ptr"
+    },
+    "all_checked_signals_connected": true,
+    "auxiliary_history_initialized_zero": true,
+    "depths": {
+      "1": {
+        "alias_connections_found": [
+          "$11->dut.out_data",
+          "$1y->dut.out_valid",
+          "$3y->dut.pop",
+          "$46y->read_plus_count",
+          "$51y->reduced_write_ptr",
+          "$55y->write_ptr_inc",
+          "$59y->read_ptr_inc",
+          "$61y->ext_push",
+          "$63y->ext_pop",
+          "$7y->dut.in_ready",
+          "$9y->dut.push",
+          "dut.count->dut_count",
+          "dut.in_ready->in_ready",
+          "dut.out_data->out_data",
+          "dut.out_valid->out_valid",
+          "dut.pop->dut_pop",
+          "dut.push->dut_push",
+          "dut.read_ptr->dut_read_ptr",
+          "dut.write_ptr->dut_write_ptr",
+          "in_data->dut.in_data",
+          "in_valid->dut.in_valid",
+          "out_ready->dut.out_ready",
+          "rst_n->dut.rst_n"
+        ],
+        "all_aliases_connected": true,
+        "artifact": "reports/generated/phase3a/fifo/instrumentation_d1.il",
+        "auxiliary_history_init_evidence": {
+          "f_active_seen": true,
+          "f_full_seen": true,
+          "f_past_valid": true,
+          "f_post_reset_input": true,
+          "f_recovery_stage": true,
+          "f_reset_seen": true,
+          "f_stall_run": true
+        },
+        "auxiliary_history_initialized_zero": true,
+        "data_width": 18,
+        "depth": 1,
+        "errors": [],
+        "expected_internal_widths": {
+          "count": 1,
+          "read_ptr": 1,
+          "write_ptr": 1
+        },
+        "history_guard_initialized_zero": true,
+        "internal_widths": {
+          "count": 1,
+          "read_ptr": 1,
+          "write_ptr": 1
+        },
+        "memory_size": 1,
+        "memory_width": 18,
+        "missing_alias_connections": [],
+        "read_slang_exit_code": 0
+      },
+      "3": {
+        "alias_connections_found": [
+          "$11->dut.out_data",
+          "$1y->dut.out_valid",
+          "$3y->dut.pop",
+          "$46y->read_plus_count",
+          "$51y->reduced_write_ptr",
+          "$55y->write_ptr_inc",
+          "$59y->read_ptr_inc",
+          "$61y->ext_push",
+          "$63y->ext_pop",
+          "$7y->dut.in_ready",
+          "$9y->dut.push",
+          "dut.count->dut_count",
+          "dut.in_ready->in_ready",
+          "dut.out_data->out_data",
+          "dut.out_valid->out_valid",
+          "dut.pop->dut_pop",
+          "dut.push->dut_push",
+          "dut.read_ptr->dut_read_ptr",
+          "dut.write_ptr->dut_write_ptr",
+          "in_data->dut.in_data",
+          "in_valid->dut.in_valid",
+          "out_ready->dut.out_ready",
+          "rst_n->dut.rst_n"
+        ],
+        "all_aliases_connected": true,
+        "artifact": "reports/generated/phase3a/fifo/instrumentation_d3.il",
+        "auxiliary_history_init_evidence": {
+          "f_active_seen": true,
+          "f_full_seen": true,
+          "f_past_valid": true,
+          "f_post_reset_input": true,
+          "f_recovery_stage": true,
+          "f_reset_seen": true,
+          "f_stall_run": true
+        },
+        "auxiliary_history_initialized_zero": true,
+        "data_width": 18,
+        "depth": 3,
+        "errors": [],
+        "expected_internal_widths": {
+          "count": 2,
+          "read_ptr": 2,
+          "write_ptr": 2
+        },
+        "history_guard_initialized_zero": true,
+        "internal_widths": {
+          "count": 2,
+          "read_ptr": 2,
+          "write_ptr": 2
+        },
+        "memory_size": 3,
+        "memory_width": 18,
+        "missing_alias_connections": [],
+        "read_slang_exit_code": 0
+      },
+      "4": {
+        "alias_connections_found": [
+          "$11->dut.out_data",
+          "$1y->dut.out_valid",
+          "$3y->dut.pop",
+          "$46y->read_plus_count",
+          "$51y->reduced_write_ptr",
+          "$55y->write_ptr_inc",
+          "$59y->read_ptr_inc",
+          "$61y->ext_push",
+          "$63y->ext_pop",
+          "$7y->dut.in_ready",
+          "$9y->dut.push",
+          "dut.count->dut_count",
+          "dut.in_ready->in_ready",
+          "dut.out_data->out_data",
+          "dut.out_valid->out_valid",
+          "dut.pop->dut_pop",
+          "dut.push->dut_push",
+          "dut.read_ptr->dut_read_ptr",
+          "dut.write_ptr->dut_write_ptr",
+          "in_data->dut.in_data",
+          "in_valid->dut.in_valid",
+          "out_ready->dut.out_ready",
+          "rst_n->dut.rst_n"
+        ],
+        "all_aliases_connected": true,
+        "artifact": "reports/generated/phase3a/fifo/instrumentation_d4.il",
+        "auxiliary_history_init_evidence": {
+          "f_active_seen": true,
+          "f_full_seen": true,
+          "f_past_valid": true,
+          "f_post_reset_input": true,
+          "f_recovery_stage": true,
+          "f_reset_seen": true,
+          "f_stall_run": true
+        },
+        "auxiliary_history_initialized_zero": true,
+        "data_width": 18,
+        "depth": 4,
+        "errors": [],
+        "expected_internal_widths": {
+          "count": 3,
+          "read_ptr": 2,
+          "write_ptr": 2
+        },
+        "history_guard_initialized_zero": true,
+        "internal_widths": {
+          "count": 3,
+          "read_ptr": 2,
+          "write_ptr": 2
+        },
+        "memory_size": 4,
+        "memory_width": 18,
+        "missing_alias_connections": [],
+        "read_slang_exit_code": 0
+      }
+    },
+    "errors": [],
+    "frontend": "Yosys read_slang --formal with slang hierarchical references",
+    "history_guard_initialized_zero": true,
+    "status": "PASS"
+  },
+  "known_limitations": [
+    "Only DATA_WIDTH=18 and DEPTH=1,3,4 are proved; no claim is made for arbitrary parameters.",
+    "FIFO data ordering / full data-integrity proof is out of scope for Phase 3A.1.",
+    "BMC tasks are bounded checks, not unbounded proofs; only prove tasks carry unbounded safety claims.",
+    "Cover tasks demonstrate reachability, not safety.",
+    "Proof results are simulation-free but solver- and bounds-specific to the recorded pinned tools."
+  ],
+  "phase": "3A.1",
+  "property_catalog": {
+    "F01": {
+      "assertions": [
+        "F01_occupancy_bounds"
+      ],
+      "description": "Occupancy bounds: count <= DEPTH after initialization"
+    },
+    "F02": {
+      "assertions": [
+        "F02_no_underflow"
+      ],
+      "description": "No underflow: an empty FIFO never pops"
+    },
+    "F03": {
+      "assertions": [
+        "F03_no_overflow"
+      ],
+      "description": "No overflow: a full FIFO never pushes unless it also pops"
+    },
+    "F04": {
+      "assertions": [
+        "F04_read_pointer_bounds"
+      ],
+      "description": "Read pointer stays within legal addresses"
+    },
+    "F05": {
+      "assertions": [
+        "F05_write_pointer_bounds"
+      ],
+      "description": "Write pointer stays within legal addresses"
+    },
+    "F06": {
+      "assertions": [
+        "F06_push_only_increments",
+        "F06_pop_only_decrements",
+        "F06_simultaneous_holds",
+        "F06_idle_holds"
+      ],
+      "description": "Next occupancy follows all four external handshake cases; reset has priority"
+    },
+    "F07": {
+      "assertions": [
+        "F07_handshakes_masked_in_reset",
+        "F07_reset_clears_control",
+        "F07_reset_invalidates_output"
+      ],
+      "description": "Synchronous reset clears occupancy/pointers and handshake masking holds"
+    },
+    "F08": {
+      "assertions": [
+        "F08_stall_valid_stable",
+        "F08_stall_data_stable"
+      ],
+      "description": "Stalled valid output remains valid and data-stable until acceptance or reset"
+    }
+  },
+  "property_ids": [
+    "F01",
+    "F02",
+    "F03",
+    "F04",
+    "F05",
+    "F06",
+    "F07",
+    "F08"
+  ],
+  "schema": 1,
+  "scope": "FIFO formal verification of actual rtl/sync_fifo.sv; safety and cover only",
+  "status": "PASS",
+  "strengthening_catalog": {
+    "S01": {
+      "assertions": [
+        "S01_pointer_count_relation"
+      ],
+      "description": "write_ptr equals (read_ptr + count) modulo DEPTH"
+    },
+    "S02": {
+      "assertions": [
+        "S02_ready_equation"
+      ],
+      "description": "in_ready agrees with reset masking and the full-plus-pop rule"
+    },
+    "S03": {
+      "assertions": [
+        "S03_valid_equation"
+      ],
+      "description": "out_valid agrees with reset masking and nonempty occupancy"
+    },
+    "S04": {
+      "assertions": [
+        "S04_internal_push_matches_external"
+      ],
+      "description": "Internal push equals externally observed accepted input"
+    },
+    "S05": {
+      "assertions": [
+        "S05_internal_pop_matches_external"
+      ],
+      "description": "Internal pop equals externally observed accepted output"
+    },
+    "S06": {
+      "assertions": [
+        "S06_partial_occupancy_pointers_differ"
+      ],
+      "description": "Partial occupancy implies distinct read/write pointers"
+    },
+    "S07": {
+      "assertions": [
+        "S07_empty_or_full_pointers_equal"
+      ],
+      "description": "Empty or full occupancy implies equal read/write pointers"
+    },
+    "S08": {
+      "assertions": [
+        "S08_out_data_is_head"
+      ],
+      "description": "Out_data equals the stored word at the actual read pointer"
+    },
+    "S09": {
+      "assertions": [
+        "S09_write_ptr_advances"
+      ],
+      "description": "Write pointer advances (with explicit wrap) after an accepted input"
+    },
+    "S10": {
+      "assertions": [
+        "S10_write_ptr_holds"
+      ],
+      "description": "Write pointer holds when no input is accepted"
+    },
+    "S11": {
+      "assertions": [
+        "S11_read_ptr_advances"
+      ],
+      "description": "Read pointer advances (with explicit wrap) after an accepted output"
+    },
+    "S12": {
+      "assertions": [
+        "S12_read_ptr_holds"
+      ],
+      "description": "Read pointer holds when no output is accepted"
+    }
+  },
+  "strengthening_ids": [
+    "S01",
+    "S02",
+    "S03",
+    "S04",
+    "S05",
+    "S06",
+    "S07",
+    "S08",
+    "S09",
+    "S10",
+    "S11",
+    "S12"
+  ],
+  "target_modes": [
+    "bmc",
+    "prove",
+    "cover"
+  ],
+  "tasks": {
+    "bmc_d1": {
+      "assertion_ids": [
+        "F01_occupancy_bounds",
+        "F02_no_underflow",
+        "F03_no_overflow",
+        "F04_read_pointer_bounds",
+        "F05_write_pointer_bounds",
+        "F06_idle_holds",
+        "F06_pop_only_decrements",
+        "F06_push_only_increments",
+        "F06_simultaneous_holds",
+        "F07_handshakes_masked_in_reset",
+        "F07_reset_clears_control",
+        "F07_reset_invalidates_output",
+        "F08_stall_data_stable",
+        "F08_stall_valid_stable",
+        "S01_pointer_count_relation",
+        "S02_ready_equation",
+        "S03_valid_equation",
+        "S04_internal_push_matches_external",
+        "S05_internal_pop_matches_external",
+        "S06_partial_occupancy_pointers_differ",
+        "S07_empty_or_full_pointers_equal",
+        "S08_out_data_is_head",
+        "S09_write_ptr_advances",
+        "S10_write_ptr_holds",
+        "S11_read_ptr_advances",
+        "S12_read_ptr_holds"
+      ],
+      "basecase_checked_through_step": null,
+      "basecase_depth": null,
+      "bound": 32,
+      "checked_through_step": 31,
+      "counterexample_paths": [],
+      "cover_ids": [
+        "C01_fifo_becomes_full",
+        "C02_fifo_drains_from_full_to_empty",
+        "C03_simultaneous_push_pop",
+        "C04_simultaneous_push_pop_full",
+        "C05_read_pointer_wraparound",
+        "C06_write_pointer_wraparound",
+        "C07_extended_output_stall_3plus",
+        "C08_recovery_after_output_stall",
+        "C09_reset_while_fifo_occupied",
+        "C10_successful_post_reset_transaction",
+        "C11_recovery_after_occupied_reset",
+        "V01_accepted_input",
+        "V02_accepted_output",
+        "V03_empty_after_traffic",
+        "V04_output_backpressure",
+        "V05_input_backpressure",
+        "V06_later_arbitrary_reset"
+      ],
+      "covers": {},
+      "data_width": 18,
+      "depth": 1,
+      "engine": "smtbmc",
+      "engine_evidence": {
+        "bmc": {
+          "assertion_steps": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31
+          ],
+          "log_file": "reports/generated/phase3a/fifo/bmc_d1/engine_0/logfile.txt",
+          "log_sha256": "d5bc72f984093497b9ef035821abde7b00704fc099743b177f2ceb0df6db7c85",
+          "status_lines": [
+            "passed"
+          ],
+          "success_marker_present": true
+        }
+      },
+      "errors": [],
+      "induction_depth": null,
+      "induction_succeeded": null,
+      "log_file": "reports/generated/phase3a/fifo/bmc_d1/logfile.txt",
+      "mode": "bmc",
+      "proof_scope": "bounded_bmc",
+      "properties": {
+        "F01": "PASS",
+        "F02": "PASS",
+        "F03": "PASS",
+        "F04": "PASS",
+        "F05": "PASS",
+        "F06": "PASS",
+        "F07": "PASS",
+        "F08": "PASS"
+      },
+      "runner_log_file": "reports/generated/phase3a/fifo/runner_logs/bmc_d1.log",
+      "runtime_seconds": 1.104,
+      "sby_exit_code": 0,
+      "sby_log_sha256": "2a3c2007329b55d469924f45fbf8ecfff209da3b94338b47f1cad1533584861a",
+      "sby_status": "PASS",
+      "sby_xml_sha256": "7f3861d0d2594fb5c1ccd8c752ea4043211e56fc7d2586e1b45dba350a2b7c55",
+      "solver": "z3",
+      "status": "PASS",
+      "strengthening": {
+        "S01": "PASS",
+        "S02": "PASS",
+        "S03": "PASS",
+        "S04": "PASS",
+        "S05": "PASS",
+        "S06": "PASS",
+        "S07": "PASS",
+        "S08": "PASS",
+        "S09": "PASS",
+        "S10": "PASS",
+        "S11": "PASS",
+        "S12": "PASS"
+      },
+      "task": "bmc_d1",
+      "witness_paths": [],
+      "xml_file": "reports/generated/phase3a/fifo/bmc_d1/fifo_bmc_d1.xml"
+    },
+    "bmc_d3": {
+      "assertion_ids": [
+        "F01_occupancy_bounds",
+        "F02_no_underflow",
+        "F03_no_overflow",
+        "F04_read_pointer_bounds",
+        "F05_write_pointer_bounds",
+        "F06_idle_holds",
+        "F06_pop_only_decrements",
+        "F06_push_only_increments",
+        "F06_simultaneous_holds",
+        "F07_handshakes_masked_in_reset",
+        "F07_reset_clears_control",
+        "F07_reset_invalidates_output",
+        "F08_stall_data_stable",
+        "F08_stall_valid_stable",
+        "S01_pointer_count_relation",
+        "S02_ready_equation",
+        "S03_valid_equation",
+        "S04_internal_push_matches_external",
+        "S05_internal_pop_matches_external",
+        "S06_partial_occupancy_pointers_differ",
+        "S07_empty_or_full_pointers_equal",
+        "S08_out_data_is_head",
+        "S09_write_ptr_advances",
+        "S10_write_ptr_holds",
+        "S11_read_ptr_advances",
+        "S12_read_ptr_holds"
+      ],
+      "basecase_checked_through_step": null,
+      "basecase_depth": null,
+      "bound": 32,
+      "checked_through_step": 31,
+      "counterexample_paths": [],
+      "cover_ids": [
+        "C01_fifo_becomes_full",
+        "C02_fifo_drains_from_full_to_empty",
+        "C03_simultaneous_push_pop",
+        "C04_simultaneous_push_pop_full",
+        "C05_read_pointer_wraparound",
+        "C06_write_pointer_wraparound",
+        "C07_extended_output_stall_3plus",
+        "C08_recovery_after_output_stall",
+        "C09_reset_while_fifo_occupied",
+        "C10_successful_post_reset_transaction",
+        "C11_recovery_after_occupied_reset",
+        "V01_accepted_input",
+        "V02_accepted_output",
+        "V03_empty_after_traffic",
+        "V04_output_backpressure",
+        "V05_input_backpressure",
+        "V06_later_arbitrary_reset"
+      ],
+      "covers": {},
+      "data_width": 18,
+      "depth": 3,
+      "engine": "smtbmc",
+      "engine_evidence": {
+        "bmc": {
+          "assertion_steps": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31
+          ],
+          "log_file": "reports/generated/phase3a/fifo/bmc_d3/engine_0/logfile.txt",
+          "log_sha256": "25bb596bd5f97abd3355a0324e4a24a5cb08624af32bb0cb3da72bf545d7a085",
+          "status_lines": [
+            "passed"
+          ],
+          "success_marker_present": true
+        }
+      },
+      "errors": [],
+      "induction_depth": null,
+      "induction_succeeded": null,
+      "log_file": "reports/generated/phase3a/fifo/bmc_d3/logfile.txt",
+      "mode": "bmc",
+      "proof_scope": "bounded_bmc",
+      "properties": {
+        "F01": "PASS",
+        "F02": "PASS",
+        "F03": "PASS",
+        "F04": "PASS",
+        "F05": "PASS",
+        "F06": "PASS",
+        "F07": "PASS",
+        "F08": "PASS"
+      },
+      "runner_log_file": "reports/generated/phase3a/fifo/runner_logs/bmc_d3.log",
+      "runtime_seconds": 16.756,
+      "sby_exit_code": 0,
+      "sby_log_sha256": "d2d2a87c8a09bb3d5dff3e197bf2b1d4634400f772ff52bae6aa8a67956848eb",
+      "sby_status": "PASS",
+      "sby_xml_sha256": "351e01b9ff7db535548f57a083b07c9f581d9881ac0f0eab9f723ef28d0363c1",
+      "solver": "z3",
+      "status": "PASS",
+      "strengthening": {
+        "S01": "PASS",
+        "S02": "PASS",
+        "S03": "PASS",
+        "S04": "PASS",
+        "S05": "PASS",
+        "S06": "PASS",
+        "S07": "PASS",
+        "S08": "PASS",
+        "S09": "PASS",
+        "S10": "PASS",
+        "S11": "PASS",
+        "S12": "PASS"
+      },
+      "task": "bmc_d3",
+      "witness_paths": [],
+      "xml_file": "reports/generated/phase3a/fifo/bmc_d3/fifo_bmc_d3.xml"
+    },
+    "bmc_d4": {
+      "assertion_ids": [
+        "F01_occupancy_bounds",
+        "F02_no_underflow",
+        "F03_no_overflow",
+        "F04_read_pointer_bounds",
+        "F05_write_pointer_bounds",
+        "F06_idle_holds",
+        "F06_pop_only_decrements",
+        "F06_push_only_increments",
+        "F06_simultaneous_holds",
+        "F07_handshakes_masked_in_reset",
+        "F07_reset_clears_control",
+        "F07_reset_invalidates_output",
+        "F08_stall_data_stable",
+        "F08_stall_valid_stable",
+        "S01_pointer_count_relation",
+        "S02_ready_equation",
+        "S03_valid_equation",
+        "S04_internal_push_matches_external",
+        "S05_internal_pop_matches_external",
+        "S06_partial_occupancy_pointers_differ",
+        "S07_empty_or_full_pointers_equal",
+        "S08_out_data_is_head",
+        "S09_write_ptr_advances",
+        "S10_write_ptr_holds",
+        "S11_read_ptr_advances",
+        "S12_read_ptr_holds"
+      ],
+      "basecase_checked_through_step": null,
+      "basecase_depth": null,
+      "bound": 32,
+      "checked_through_step": 31,
+      "counterexample_paths": [],
+      "cover_ids": [
+        "C01_fifo_becomes_full",
+        "C02_fifo_drains_from_full_to_empty",
+        "C03_simultaneous_push_pop",
+        "C04_simultaneous_push_pop_full",
+        "C05_read_pointer_wraparound",
+        "C06_write_pointer_wraparound",
+        "C07_extended_output_stall_3plus",
+        "C08_recovery_after_output_stall",
+        "C09_reset_while_fifo_occupied",
+        "C10_successful_post_reset_transaction",
+        "C11_recovery_after_occupied_reset",
+        "V01_accepted_input",
+        "V02_accepted_output",
+        "V03_empty_after_traffic",
+        "V04_output_backpressure",
+        "V05_input_backpressure",
+        "V06_later_arbitrary_reset"
+      ],
+      "covers": {},
+      "data_width": 18,
+      "depth": 4,
+      "engine": "smtbmc",
+      "engine_evidence": {
+        "bmc": {
+          "assertion_steps": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31
+          ],
+          "log_file": "reports/generated/phase3a/fifo/bmc_d4/engine_0/logfile.txt",
+          "log_sha256": "880f7fcab7d23e135ff205af493ae82102ec907eec2938acb8a5b8db9d6725ed",
+          "status_lines": [
+            "passed"
+          ],
+          "success_marker_present": true
+        }
+      },
+      "errors": [],
+      "induction_depth": null,
+      "induction_succeeded": null,
+      "log_file": "reports/generated/phase3a/fifo/bmc_d4/logfile.txt",
+      "mode": "bmc",
+      "proof_scope": "bounded_bmc",
+      "properties": {
+        "F01": "PASS",
+        "F02": "PASS",
+        "F03": "PASS",
+        "F04": "PASS",
+        "F05": "PASS",
+        "F06": "PASS",
+        "F07": "PASS",
+        "F08": "PASS"
+      },
+      "runner_log_file": "reports/generated/phase3a/fifo/runner_logs/bmc_d4.log",
+      "runtime_seconds": 6.554,
+      "sby_exit_code": 0,
+      "sby_log_sha256": "c3644e5aebebc33df80b09a9d169c768b5a9b777b4550f910ef231c5a8ebc7b8",
+      "sby_status": "PASS",
+      "sby_xml_sha256": "1802540cde24d3e50800ed588daacc3e5b5ca7ae5fd10edb698fe7dcdc5bb8e8",
+      "solver": "z3",
+      "status": "PASS",
+      "strengthening": {
+        "S01": "PASS",
+        "S02": "PASS",
+        "S03": "PASS",
+        "S04": "PASS",
+        "S05": "PASS",
+        "S06": "PASS",
+        "S07": "PASS",
+        "S08": "PASS",
+        "S09": "PASS",
+        "S10": "PASS",
+        "S11": "PASS",
+        "S12": "PASS"
+      },
+      "task": "bmc_d4",
+      "witness_paths": [],
+      "xml_file": "reports/generated/phase3a/fifo/bmc_d4/fifo_bmc_d4.xml"
+    },
+    "cover_d1": {
+      "assertion_ids": [
+        "F01_occupancy_bounds",
+        "F02_no_underflow",
+        "F03_no_overflow",
+        "F04_read_pointer_bounds",
+        "F05_write_pointer_bounds",
+        "F06_idle_holds",
+        "F06_pop_only_decrements",
+        "F06_push_only_increments",
+        "F06_simultaneous_holds",
+        "F07_handshakes_masked_in_reset",
+        "F07_reset_clears_control",
+        "F07_reset_invalidates_output",
+        "F08_stall_data_stable",
+        "F08_stall_valid_stable",
+        "S01_pointer_count_relation",
+        "S02_ready_equation",
+        "S03_valid_equation",
+        "S04_internal_push_matches_external",
+        "S05_internal_pop_matches_external",
+        "S06_partial_occupancy_pointers_differ",
+        "S07_empty_or_full_pointers_equal",
+        "S08_out_data_is_head",
+        "S09_write_ptr_advances",
+        "S10_write_ptr_holds",
+        "S11_read_ptr_advances",
+        "S12_read_ptr_holds"
+      ],
+      "basecase_checked_through_step": null,
+      "basecase_depth": null,
+      "bound": null,
+      "checked_through_step": null,
+      "counterexample_paths": [],
+      "cover_ids": [
+        "C01_fifo_becomes_full",
+        "C02_fifo_drains_from_full_to_empty",
+        "C03_simultaneous_push_pop",
+        "C04_simultaneous_push_pop_full",
+        "C05_read_pointer_wraparound",
+        "C06_write_pointer_wraparound",
+        "C07_extended_output_stall_3plus",
+        "C08_recovery_after_output_stall",
+        "C09_reset_while_fifo_occupied",
+        "C10_successful_post_reset_transaction",
+        "C11_recovery_after_occupied_reset",
+        "V01_accepted_input",
+        "V02_accepted_output",
+        "V03_empty_after_traffic",
+        "V04_output_backpressure",
+        "V05_input_backpressure",
+        "V06_later_arbitrary_reset"
+      ],
+      "covers": {
+        "C01_fifo_becomes_full": {
+          "reached": true,
+          "step": 3,
+          "witness": "reports/phase3a/fifo/witnesses/depth1_trace2.vcd",
+          "witness_size_bytes": 4482
+        },
+        "C02_fifo_drains_from_full_to_empty": {
+          "reached": true,
+          "step": 4,
+          "witness": "reports/phase3a/fifo/witnesses/depth1_trace8.vcd",
+          "witness_size_bytes": 5071
+        },
+        "C03_simultaneous_push_pop": {
+          "reached": true,
+          "step": 3,
+          "witness": "reports/phase3a/fifo/witnesses/depth1_trace4.vcd",
+          "witness_size_bytes": 4482
+        },
+        "C04_simultaneous_push_pop_full": {
+          "reached": true,
+          "step": 3,
+          "witness": "reports/phase3a/fifo/witnesses/depth1_trace4.vcd",
+          "witness_size_bytes": 4482
+        },
+        "C05_read_pointer_wraparound": {
+          "reached": true,
+          "step": 4,
+          "witness": "reports/phase3a/fifo/witnesses/depth1_trace7.vcd",
+          "witness_size_bytes": 5071
+        },
+        "C06_write_pointer_wraparound": {
+          "reached": true,
+          "step": 3,
+          "witness": "reports/phase3a/fifo/witnesses/depth1_trace2.vcd",
+          "witness_size_bytes": 4482
+        },
+        "C07_extended_output_stall_3plus": {
+          "reached": true,
+          "step": 5,
+          "witness": "reports/phase3a/fifo/witnesses/depth1_trace10.vcd",
+          "witness_size_bytes": 5660
+        },
+        "C08_recovery_after_output_stall": {
+          "reached": true,
+          "step": 4,
+          "witness": "reports/phase3a/fifo/witnesses/depth1_trace6.vcd",
+          "witness_size_bytes": 5071
+        },
+        "C09_reset_while_fifo_occupied": {
+          "reached": true,
+          "step": 3,
+          "witness": "reports/phase3a/fifo/witnesses/depth1_trace5.vcd",
+          "witness_size_bytes": 4482
+        },
+        "C10_successful_post_reset_transaction": {
+          "reached": true,
+          "step": 3,
+          "witness": "reports/phase3a/fifo/witnesses/depth1_trace3.vcd",
+          "witness_size_bytes": 4482
+        },
+        "C11_recovery_after_occupied_reset": {
+          "reached": true,
+          "step": 5,
+          "witness": "reports/phase3a/fifo/witnesses/depth1_trace9.vcd",
+          "witness_size_bytes": 5660
+        },
+        "V01_accepted_input": {
+          "reached": true,
+          "step": 2,
+          "witness": "reports/phase3a/fifo/witnesses/depth1_trace0.vcd",
+          "witness_size_bytes": 3893
+        },
+        "V02_accepted_output": {
+          "reached": true,
+          "step": 3,
+          "witness": "reports/phase3a/fifo/witnesses/depth1_trace3.vcd",
+          "witness_size_bytes": 4482
+        },
+        "V03_empty_after_traffic": {
+          "reached": true,
+          "step": 4,
+          "witness": "reports/phase3a/fifo/witnesses/depth1_trace8.vcd",
+          "witness_size_bytes": 5071
+        },
+        "V04_output_backpressure": {
+          "reached": true,
+          "step": 3,
+          "witness": "reports/phase3a/fifo/witnesses/depth1_trace2.vcd",
+          "witness_size_bytes": 4482
+        },
+        "V05_input_backpressure": {
+          "reached": true,
+          "step": 3,
+          "witness": "reports/phase3a/fifo/witnesses/depth1_trace2.vcd",
+          "witness_size_bytes": 4482
+        },
+        "V06_later_arbitrary_reset": {
+          "reached": true,
+          "step": 3,
+          "witness": "reports/phase3a/fifo/witnesses/depth1_trace1.vcd",
+          "witness_size_bytes": 4482
+        }
+      },
+      "data_width": 18,
+      "depth": 1,
+      "engine": "smtbmc",
+      "engine_evidence": {},
+      "errors": [],
+      "induction_depth": null,
+      "induction_succeeded": null,
+      "log_file": "reports/generated/phase3a/fifo/cover_d1/logfile.txt",
+      "mode": "cover",
+      "proof_scope": "reachability",
+      "properties": {},
+      "runner_log_file": "reports/generated/phase3a/fifo/runner_logs/cover_d1.log",
+      "runtime_seconds": 0.743,
+      "sby_exit_code": 0,
+      "sby_log_sha256": "1508dab70b6744f712964dff7345e589590f3b979f8d4cd968acedd9f6e9fd4c",
+      "sby_status": "PASS",
+      "sby_xml_sha256": "86aab1a7c2eb4bc736e7d4d14724eae1100b479b8a3b0a15afd3fe8e2b8584fd",
+      "solver": "z3",
+      "status": "PASS",
+      "strengthening": {},
+      "task": "cover_d1",
+      "witness_paths": [
+        "reports/phase3a/fifo/witnesses/depth1_trace0.vcd",
+        "reports/phase3a/fifo/witnesses/depth1_trace1.vcd",
+        "reports/phase3a/fifo/witnesses/depth1_trace10.vcd",
+        "reports/phase3a/fifo/witnesses/depth1_trace2.vcd",
+        "reports/phase3a/fifo/witnesses/depth1_trace3.vcd",
+        "reports/phase3a/fifo/witnesses/depth1_trace4.vcd",
+        "reports/phase3a/fifo/witnesses/depth1_trace5.vcd",
+        "reports/phase3a/fifo/witnesses/depth1_trace6.vcd",
+        "reports/phase3a/fifo/witnesses/depth1_trace7.vcd",
+        "reports/phase3a/fifo/witnesses/depth1_trace8.vcd",
+        "reports/phase3a/fifo/witnesses/depth1_trace9.vcd"
+      ],
+      "xml_file": "reports/generated/phase3a/fifo/cover_d1/fifo_cover_d1.xml"
+    },
+    "cover_d3": {
+      "assertion_ids": [
+        "F01_occupancy_bounds",
+        "F02_no_underflow",
+        "F03_no_overflow",
+        "F04_read_pointer_bounds",
+        "F05_write_pointer_bounds",
+        "F06_idle_holds",
+        "F06_pop_only_decrements",
+        "F06_push_only_increments",
+        "F06_simultaneous_holds",
+        "F07_handshakes_masked_in_reset",
+        "F07_reset_clears_control",
+        "F07_reset_invalidates_output",
+        "F08_stall_data_stable",
+        "F08_stall_valid_stable",
+        "S01_pointer_count_relation",
+        "S02_ready_equation",
+        "S03_valid_equation",
+        "S04_internal_push_matches_external",
+        "S05_internal_pop_matches_external",
+        "S06_partial_occupancy_pointers_differ",
+        "S07_empty_or_full_pointers_equal",
+        "S08_out_data_is_head",
+        "S09_write_ptr_advances",
+        "S10_write_ptr_holds",
+        "S11_read_ptr_advances",
+        "S12_read_ptr_holds"
+      ],
+      "basecase_checked_through_step": null,
+      "basecase_depth": null,
+      "bound": null,
+      "checked_through_step": null,
+      "counterexample_paths": [],
+      "cover_ids": [
+        "C01_fifo_becomes_full",
+        "C02_fifo_drains_from_full_to_empty",
+        "C03_simultaneous_push_pop",
+        "C04_simultaneous_push_pop_full",
+        "C05_read_pointer_wraparound",
+        "C06_write_pointer_wraparound",
+        "C07_extended_output_stall_3plus",
+        "C08_recovery_after_output_stall",
+        "C09_reset_while_fifo_occupied",
+        "C10_successful_post_reset_transaction",
+        "C11_recovery_after_occupied_reset",
+        "V01_accepted_input",
+        "V02_accepted_output",
+        "V03_empty_after_traffic",
+        "V04_output_backpressure",
+        "V05_input_backpressure",
+        "V06_later_arbitrary_reset"
+      ],
+      "covers": {
+        "C01_fifo_becomes_full": {
+          "reached": true,
+          "step": 5,
+          "witness": "reports/phase3a/fifo/witnesses/depth3_trace11.vcd",
+          "witness_size_bytes": 6098
+        },
+        "C02_fifo_drains_from_full_to_empty": {
+          "reached": true,
+          "step": 8,
+          "witness": "reports/phase3a/fifo/witnesses/depth3_trace14.vcd",
+          "witness_size_bytes": 8051
+        },
+        "C03_simultaneous_push_pop": {
+          "reached": true,
+          "step": 3,
+          "witness": "reports/phase3a/fifo/witnesses/depth3_trace5.vcd",
+          "witness_size_bytes": 4796
+        },
+        "C04_simultaneous_push_pop_full": {
+          "reached": true,
+          "step": 5,
+          "witness": "reports/phase3a/fifo/witnesses/depth3_trace11.vcd",
+          "witness_size_bytes": 6098
+        },
+        "C05_read_pointer_wraparound": {
+          "reached": true,
+          "step": 6,
+          "witness": "reports/phase3a/fifo/witnesses/depth3_trace13.vcd",
+          "witness_size_bytes": 6749
+        },
+        "C06_write_pointer_wraparound": {
+          "reached": true,
+          "step": 5,
+          "witness": "reports/phase3a/fifo/witnesses/depth3_trace9.vcd",
+          "witness_size_bytes": 6098
+        },
+        "C07_extended_output_stall_3plus": {
+          "reached": true,
+          "step": 5,
+          "witness": "reports/phase3a/fifo/witnesses/depth3_trace10.vcd",
+          "witness_size_bytes": 6098
+        },
+        "C08_recovery_after_output_stall": {
+          "reached": true,
+          "step": 4,
+          "witness": "reports/phase3a/fifo/witnesses/depth3_trace6.vcd",
+          "witness_size_bytes": 5447
+        },
+        "C09_reset_while_fifo_occupied": {
+          "reached": true,
+          "step": 3,
+          "witness": "reports/phase3a/fifo/witnesses/depth3_trace4.vcd",
+          "witness_size_bytes": 4663
+        },
+        "C10_successful_post_reset_transaction": {
+          "reached": true,
+          "step": 3,
+          "witness": "reports/phase3a/fifo/witnesses/depth3_trace3.vcd",
+          "witness_size_bytes": 4663
+        },
+        "C11_recovery_after_occupied_reset": {
+          "reached": true,
+          "step": 5,
+          "witness": "reports/phase3a/fifo/witnesses/depth3_trace8.vcd",
+          "witness_size_bytes": 5915
+        },
+        "V01_accepted_input": {
+          "reached": true,
+          "step": 2,
+          "witness": "reports/phase3a/fifo/witnesses/depth3_trace0.vcd",
+          "witness_size_bytes": 4037
+        },
+        "V02_accepted_output": {
+          "reached": true,
+          "step": 3,
+          "witness": "reports/phase3a/fifo/witnesses/depth3_trace3.vcd",
+          "witness_size_bytes": 4663
+        },
+        "V03_empty_after_traffic": {
+          "reached": true,
+          "step": 4,
+          "witness": "reports/phase3a/fifo/witnesses/depth3_trace7.vcd",
+          "witness_size_bytes": 5447
+        },
+        "V04_output_backpressure": {
+          "reached": true,
+          "step": 3,
+          "witness": "reports/phase3a/fifo/witnesses/depth3_trace2.vcd",
+          "witness_size_bytes": 4663
+        },
+        "V05_input_backpressure": {
+          "reached": true,
+          "step": 5,
+          "witness": "reports/phase3a/fifo/witnesses/depth3_trace12.vcd",
+          "witness_size_bytes": 6098
+        },
+        "V06_later_arbitrary_reset": {
+          "reached": true,
+          "step": 3,
+          "witness": "reports/phase3a/fifo/witnesses/depth3_trace1.vcd",
+          "witness_size_bytes": 4530
+        }
+      },
+      "data_width": 18,
+      "depth": 3,
+      "engine": "smtbmc",
+      "engine_evidence": {},
+      "errors": [],
+      "induction_depth": null,
+      "induction_succeeded": null,
+      "log_file": "reports/generated/phase3a/fifo/cover_d3/logfile.txt",
+      "mode": "cover",
+      "proof_scope": "reachability",
+      "properties": {},
+      "runner_log_file": "reports/generated/phase3a/fifo/runner_logs/cover_d3.log",
+      "runtime_seconds": 0.827,
+      "sby_exit_code": 0,
+      "sby_log_sha256": "726ef6d65aa6fb7d68120bbf67bbfc9f615a508f5c35ae7a6089fcc9d18becad",
+      "sby_status": "PASS",
+      "sby_xml_sha256": "4f7e1b047759986f0205d1f27bf0a17044135da3f945024d959269c57f83d19b",
+      "solver": "z3",
+      "status": "PASS",
+      "strengthening": {},
+      "task": "cover_d3",
+      "witness_paths": [
+        "reports/phase3a/fifo/witnesses/depth3_trace0.vcd",
+        "reports/phase3a/fifo/witnesses/depth3_trace1.vcd",
+        "reports/phase3a/fifo/witnesses/depth3_trace10.vcd",
+        "reports/phase3a/fifo/witnesses/depth3_trace11.vcd",
+        "reports/phase3a/fifo/witnesses/depth3_trace12.vcd",
+        "reports/phase3a/fifo/witnesses/depth3_trace13.vcd",
+        "reports/phase3a/fifo/witnesses/depth3_trace14.vcd",
+        "reports/phase3a/fifo/witnesses/depth3_trace2.vcd",
+        "reports/phase3a/fifo/witnesses/depth3_trace3.vcd",
+        "reports/phase3a/fifo/witnesses/depth3_trace4.vcd",
+        "reports/phase3a/fifo/witnesses/depth3_trace5.vcd",
+        "reports/phase3a/fifo/witnesses/depth3_trace6.vcd",
+        "reports/phase3a/fifo/witnesses/depth3_trace7.vcd",
+        "reports/phase3a/fifo/witnesses/depth3_trace8.vcd",
+        "reports/phase3a/fifo/witnesses/depth3_trace9.vcd"
+      ],
+      "xml_file": "reports/generated/phase3a/fifo/cover_d3/fifo_cover_d3.xml"
+    },
+    "cover_d4": {
+      "assertion_ids": [
+        "F01_occupancy_bounds",
+        "F02_no_underflow",
+        "F03_no_overflow",
+        "F04_read_pointer_bounds",
+        "F05_write_pointer_bounds",
+        "F06_idle_holds",
+        "F06_pop_only_decrements",
+        "F06_push_only_increments",
+        "F06_simultaneous_holds",
+        "F07_handshakes_masked_in_reset",
+        "F07_reset_clears_control",
+        "F07_reset_invalidates_output",
+        "F08_stall_data_stable",
+        "F08_stall_valid_stable",
+        "S01_pointer_count_relation",
+        "S02_ready_equation",
+        "S03_valid_equation",
+        "S04_internal_push_matches_external",
+        "S05_internal_pop_matches_external",
+        "S06_partial_occupancy_pointers_differ",
+        "S07_empty_or_full_pointers_equal",
+        "S08_out_data_is_head",
+        "S09_write_ptr_advances",
+        "S10_write_ptr_holds",
+        "S11_read_ptr_advances",
+        "S12_read_ptr_holds"
+      ],
+      "basecase_checked_through_step": null,
+      "basecase_depth": null,
+      "bound": null,
+      "checked_through_step": null,
+      "counterexample_paths": [],
+      "cover_ids": [
+        "C01_fifo_becomes_full",
+        "C02_fifo_drains_from_full_to_empty",
+        "C03_simultaneous_push_pop",
+        "C04_simultaneous_push_pop_full",
+        "C05_read_pointer_wraparound",
+        "C06_write_pointer_wraparound",
+        "C07_extended_output_stall_3plus",
+        "C08_recovery_after_output_stall",
+        "C09_reset_while_fifo_occupied",
+        "C10_successful_post_reset_transaction",
+        "C11_recovery_after_occupied_reset",
+        "V01_accepted_input",
+        "V02_accepted_output",
+        "V03_empty_after_traffic",
+        "V04_output_backpressure",
+        "V05_input_backpressure",
+        "V06_later_arbitrary_reset"
+      ],
+      "covers": {
+        "C01_fifo_becomes_full": {
+          "reached": true,
+          "step": 6,
+          "witness": "reports/phase3a/fifo/witnesses/depth4_trace10.vcd",
+          "witness_size_bytes": 6985
+        },
+        "C02_fifo_drains_from_full_to_empty": {
+          "reached": true,
+          "step": 10,
+          "witness": "reports/phase3a/fifo/witnesses/depth4_trace13.vcd",
+          "witness_size_bytes": 9708
+        },
+        "C03_simultaneous_push_pop": {
+          "reached": true,
+          "step": 3,
+          "witness": "reports/phase3a/fifo/witnesses/depth4_trace3.vcd",
+          "witness_size_bytes": 4812
+        },
+        "C04_simultaneous_push_pop_full": {
+          "reached": true,
+          "step": 6,
+          "witness": "reports/phase3a/fifo/witnesses/depth4_trace11.vcd",
+          "witness_size_bytes": 6985
+        },
+        "C05_read_pointer_wraparound": {
+          "reached": true,
+          "step": 7,
+          "witness": "reports/phase3a/fifo/witnesses/depth4_trace12.vcd",
+          "witness_size_bytes": 7665
+        },
+        "C06_write_pointer_wraparound": {
+          "reached": true,
+          "step": 6,
+          "witness": "reports/phase3a/fifo/witnesses/depth4_trace9.vcd",
+          "witness_size_bytes": 6985
+        },
+        "C07_extended_output_stall_3plus": {
+          "reached": true,
+          "step": 5,
+          "witness": "reports/phase3a/fifo/witnesses/depth4_trace7.vcd",
+          "witness_size_bytes": 6305
+        },
+        "C08_recovery_after_output_stall": {
+          "reached": true,
+          "step": 4,
+          "witness": "reports/phase3a/fifo/witnesses/depth4_trace5.vcd",
+          "witness_size_bytes": 5467
+        },
+        "C09_reset_while_fifo_occupied": {
+          "reached": true,
+          "step": 3,
+          "witness": "reports/phase3a/fifo/witnesses/depth4_trace4.vcd",
+          "witness_size_bytes": 4679
+        },
+        "C10_successful_post_reset_transaction": {
+          "reached": true,
+          "step": 3,
+          "witness": "reports/phase3a/fifo/witnesses/depth4_trace3.vcd",
+          "witness_size_bytes": 4812
+        },
+        "C11_recovery_after_occupied_reset": {
+          "reached": true,
+          "step": 5,
+          "witness": "reports/phase3a/fifo/witnesses/depth4_trace8.vcd",
+          "witness_size_bytes": 6122
+        },
+        "V01_accepted_input": {
+          "reached": true,
+          "step": 2,
+          "witness": "reports/phase3a/fifo/witnesses/depth4_trace0.vcd",
+          "witness_size_bytes": 4049
+        },
+        "V02_accepted_output": {
+          "reached": true,
+          "step": 3,
+          "witness": "reports/phase3a/fifo/witnesses/depth4_trace3.vcd",
+          "witness_size_bytes": 4812
+        },
+        "V03_empty_after_traffic": {
+          "reached": true,
+          "step": 4,
+          "witness": "reports/phase3a/fifo/witnesses/depth4_trace6.vcd",
+          "witness_size_bytes": 5309
+        },
+        "V04_output_backpressure": {
+          "reached": true,
+          "step": 3,
+          "witness": "reports/phase3a/fifo/witnesses/depth4_trace2.vcd",
+          "witness_size_bytes": 4812
+        },
+        "V05_input_backpressure": {
+          "reached": true,
+          "step": 6,
+          "witness": "reports/phase3a/fifo/witnesses/depth4_trace10.vcd",
+          "witness_size_bytes": 6985
+        },
+        "V06_later_arbitrary_reset": {
+          "reached": true,
+          "step": 3,
+          "witness": "reports/phase3a/fifo/witnesses/depth4_trace1.vcd",
+          "witness_size_bytes": 4546
+        }
+      },
+      "data_width": 18,
+      "depth": 4,
+      "engine": "smtbmc",
+      "engine_evidence": {},
+      "errors": [],
+      "induction_depth": null,
+      "induction_succeeded": null,
+      "log_file": "reports/generated/phase3a/fifo/cover_d4/logfile.txt",
+      "mode": "cover",
+      "proof_scope": "reachability",
+      "properties": {},
+      "runner_log_file": "reports/generated/phase3a/fifo/runner_logs/cover_d4.log",
+      "runtime_seconds": 0.853,
+      "sby_exit_code": 0,
+      "sby_log_sha256": "089028ff53302a2250aa09e9e836c84a24d400cbe4b072eb0f68191e44e7e638",
+      "sby_status": "PASS",
+      "sby_xml_sha256": "534562467c65f822b5ec5203f7b4334a8f4adc6864445d0edba2fcf3d7623614",
+      "solver": "z3",
+      "status": "PASS",
+      "strengthening": {},
+      "task": "cover_d4",
+      "witness_paths": [
+        "reports/phase3a/fifo/witnesses/depth4_trace0.vcd",
+        "reports/phase3a/fifo/witnesses/depth4_trace1.vcd",
+        "reports/phase3a/fifo/witnesses/depth4_trace10.vcd",
+        "reports/phase3a/fifo/witnesses/depth4_trace11.vcd",
+        "reports/phase3a/fifo/witnesses/depth4_trace12.vcd",
+        "reports/phase3a/fifo/witnesses/depth4_trace13.vcd",
+        "reports/phase3a/fifo/witnesses/depth4_trace2.vcd",
+        "reports/phase3a/fifo/witnesses/depth4_trace3.vcd",
+        "reports/phase3a/fifo/witnesses/depth4_trace4.vcd",
+        "reports/phase3a/fifo/witnesses/depth4_trace5.vcd",
+        "reports/phase3a/fifo/witnesses/depth4_trace6.vcd",
+        "reports/phase3a/fifo/witnesses/depth4_trace7.vcd",
+        "reports/phase3a/fifo/witnesses/depth4_trace8.vcd",
+        "reports/phase3a/fifo/witnesses/depth4_trace9.vcd"
+      ],
+      "xml_file": "reports/generated/phase3a/fifo/cover_d4/fifo_cover_d4.xml"
+    },
+    "prove_d1": {
+      "assertion_ids": [
+        "F01_occupancy_bounds",
+        "F02_no_underflow",
+        "F03_no_overflow",
+        "F04_read_pointer_bounds",
+        "F05_write_pointer_bounds",
+        "F06_idle_holds",
+        "F06_pop_only_decrements",
+        "F06_push_only_increments",
+        "F06_simultaneous_holds",
+        "F07_handshakes_masked_in_reset",
+        "F07_reset_clears_control",
+        "F07_reset_invalidates_output",
+        "F08_stall_data_stable",
+        "F08_stall_valid_stable",
+        "S01_pointer_count_relation",
+        "S02_ready_equation",
+        "S03_valid_equation",
+        "S04_internal_push_matches_external",
+        "S05_internal_pop_matches_external",
+        "S06_partial_occupancy_pointers_differ",
+        "S07_empty_or_full_pointers_equal",
+        "S08_out_data_is_head",
+        "S09_write_ptr_advances",
+        "S10_write_ptr_holds",
+        "S11_read_ptr_advances",
+        "S12_read_ptr_holds"
+      ],
+      "basecase_checked_through_step": 19,
+      "basecase_depth": 20,
+      "bound": null,
+      "checked_through_step": null,
+      "counterexample_paths": [],
+      "cover_ids": [
+        "C01_fifo_becomes_full",
+        "C02_fifo_drains_from_full_to_empty",
+        "C03_simultaneous_push_pop",
+        "C04_simultaneous_push_pop_full",
+        "C05_read_pointer_wraparound",
+        "C06_write_pointer_wraparound",
+        "C07_extended_output_stall_3plus",
+        "C08_recovery_after_output_stall",
+        "C09_reset_while_fifo_occupied",
+        "C10_successful_post_reset_transaction",
+        "C11_recovery_after_occupied_reset",
+        "V01_accepted_input",
+        "V02_accepted_output",
+        "V03_empty_after_traffic",
+        "V04_output_backpressure",
+        "V05_input_backpressure",
+        "V06_later_arbitrary_reset"
+      ],
+      "covers": {},
+      "data_width": 18,
+      "depth": 1,
+      "engine": "smtbmc",
+      "engine_evidence": {
+        "basecase": {
+          "assertion_steps": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19
+          ],
+          "log_file": "reports/generated/phase3a/fifo/prove_d1/engine_0/logfile_basecase.txt",
+          "log_sha256": "ede742381ce6fd1695aea4c2e3a71c79d51a15ea500485de17db6329973158a8",
+          "status_lines": [
+            "passed"
+          ],
+          "success_marker_present": true
+        },
+        "induction": {
+          "log_file": "reports/generated/phase3a/fifo/prove_d1/engine_0/logfile_induction.txt",
+          "log_sha256": "88fa1e6546ed56ef464c23ad6935ce67fe6bcfe9c572c487c404c58c93f16609",
+          "status_lines": [
+            "passed"
+          ],
+          "success_marker_present": true,
+          "success_step": 18,
+          "temporal_induction_successful": true,
+          "tried_steps": [
+            20,
+            19,
+            18
+          ]
+        }
+      },
+      "errors": [],
+      "induction_depth": 18,
+      "induction_succeeded": true,
+      "log_file": "reports/generated/phase3a/fifo/prove_d1/logfile.txt",
+      "mode": "prove",
+      "proof_scope": "unbounded_induction",
+      "properties": {
+        "F01": "PASS",
+        "F02": "PASS",
+        "F03": "PASS",
+        "F04": "PASS",
+        "F05": "PASS",
+        "F06": "PASS",
+        "F07": "PASS",
+        "F08": "PASS"
+      },
+      "runner_log_file": "reports/generated/phase3a/fifo/runner_logs/prove_d1.log",
+      "runtime_seconds": 0.809,
+      "sby_exit_code": 0,
+      "sby_log_sha256": "a43de90f54040ca64df9b74ef7339c2cda4f12e0eba1bc6d888c476e4e6af2d8",
+      "sby_status": "PASS",
+      "sby_xml_sha256": "29aeda60f6e7b6ea6c2b29b77068bc6cd7af3d3fa9eaff0d3a3b1ccbac16297c",
+      "solver": "z3",
+      "status": "PASS",
+      "strengthening": {
+        "S01": "PASS",
+        "S02": "PASS",
+        "S03": "PASS",
+        "S04": "PASS",
+        "S05": "PASS",
+        "S06": "PASS",
+        "S07": "PASS",
+        "S08": "PASS",
+        "S09": "PASS",
+        "S10": "PASS",
+        "S11": "PASS",
+        "S12": "PASS"
+      },
+      "task": "prove_d1",
+      "witness_paths": [],
+      "xml_file": "reports/generated/phase3a/fifo/prove_d1/fifo_prove_d1.xml"
+    },
+    "prove_d3": {
+      "assertion_ids": [
+        "F01_occupancy_bounds",
+        "F02_no_underflow",
+        "F03_no_overflow",
+        "F04_read_pointer_bounds",
+        "F05_write_pointer_bounds",
+        "F06_idle_holds",
+        "F06_pop_only_decrements",
+        "F06_push_only_increments",
+        "F06_simultaneous_holds",
+        "F07_handshakes_masked_in_reset",
+        "F07_reset_clears_control",
+        "F07_reset_invalidates_output",
+        "F08_stall_data_stable",
+        "F08_stall_valid_stable",
+        "S01_pointer_count_relation",
+        "S02_ready_equation",
+        "S03_valid_equation",
+        "S04_internal_push_matches_external",
+        "S05_internal_pop_matches_external",
+        "S06_partial_occupancy_pointers_differ",
+        "S07_empty_or_full_pointers_equal",
+        "S08_out_data_is_head",
+        "S09_write_ptr_advances",
+        "S10_write_ptr_holds",
+        "S11_read_ptr_advances",
+        "S12_read_ptr_holds"
+      ],
+      "basecase_checked_through_step": 19,
+      "basecase_depth": 20,
+      "bound": null,
+      "checked_through_step": null,
+      "counterexample_paths": [],
+      "cover_ids": [
+        "C01_fifo_becomes_full",
+        "C02_fifo_drains_from_full_to_empty",
+        "C03_simultaneous_push_pop",
+        "C04_simultaneous_push_pop_full",
+        "C05_read_pointer_wraparound",
+        "C06_write_pointer_wraparound",
+        "C07_extended_output_stall_3plus",
+        "C08_recovery_after_output_stall",
+        "C09_reset_while_fifo_occupied",
+        "C10_successful_post_reset_transaction",
+        "C11_recovery_after_occupied_reset",
+        "V01_accepted_input",
+        "V02_accepted_output",
+        "V03_empty_after_traffic",
+        "V04_output_backpressure",
+        "V05_input_backpressure",
+        "V06_later_arbitrary_reset"
+      ],
+      "covers": {},
+      "data_width": 18,
+      "depth": 3,
+      "engine": "smtbmc",
+      "engine_evidence": {
+        "basecase": {
+          "assertion_steps": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19
+          ],
+          "log_file": "reports/generated/phase3a/fifo/prove_d3/engine_0/logfile_basecase.txt",
+          "log_sha256": "4c56b54687e6f21b9c1ad1112365b5f5cdd8a08ea47406355752617ddfd3811e",
+          "status_lines": [
+            "passed"
+          ],
+          "success_marker_present": true
+        },
+        "induction": {
+          "log_file": "reports/generated/phase3a/fifo/prove_d3/engine_0/logfile_induction.txt",
+          "log_sha256": "88fa1e6546ed56ef464c23ad6935ce67fe6bcfe9c572c487c404c58c93f16609",
+          "status_lines": [
+            "passed"
+          ],
+          "success_marker_present": true,
+          "success_step": 18,
+          "temporal_induction_successful": true,
+          "tried_steps": [
+            20,
+            19,
+            18
+          ]
+        }
+      },
+      "errors": [],
+      "induction_depth": 18,
+      "induction_succeeded": true,
+      "log_file": "reports/generated/phase3a/fifo/prove_d3/logfile.txt",
+      "mode": "prove",
+      "proof_scope": "unbounded_induction",
+      "properties": {
+        "F01": "PASS",
+        "F02": "PASS",
+        "F03": "PASS",
+        "F04": "PASS",
+        "F05": "PASS",
+        "F06": "PASS",
+        "F07": "PASS",
+        "F08": "PASS"
+      },
+      "runner_log_file": "reports/generated/phase3a/fifo/runner_logs/prove_d3.log",
+      "runtime_seconds": 2.09,
+      "sby_exit_code": 0,
+      "sby_log_sha256": "e75ad3485c5d1daa17e86d746bd505fba04d78a449b24e234af381004a2a48c8",
+      "sby_status": "PASS",
+      "sby_xml_sha256": "f84d6da4fb062f404406562a3d189e29a75845785c042b0e45314f8f334d9eb4",
+      "solver": "z3",
+      "status": "PASS",
+      "strengthening": {
+        "S01": "PASS",
+        "S02": "PASS",
+        "S03": "PASS",
+        "S04": "PASS",
+        "S05": "PASS",
+        "S06": "PASS",
+        "S07": "PASS",
+        "S08": "PASS",
+        "S09": "PASS",
+        "S10": "PASS",
+        "S11": "PASS",
+        "S12": "PASS"
+      },
+      "task": "prove_d3",
+      "witness_paths": [],
+      "xml_file": "reports/generated/phase3a/fifo/prove_d3/fifo_prove_d3.xml"
+    },
+    "prove_d4": {
+      "assertion_ids": [
+        "F01_occupancy_bounds",
+        "F02_no_underflow",
+        "F03_no_overflow",
+        "F04_read_pointer_bounds",
+        "F05_write_pointer_bounds",
+        "F06_idle_holds",
+        "F06_pop_only_decrements",
+        "F06_push_only_increments",
+        "F06_simultaneous_holds",
+        "F07_handshakes_masked_in_reset",
+        "F07_reset_clears_control",
+        "F07_reset_invalidates_output",
+        "F08_stall_data_stable",
+        "F08_stall_valid_stable",
+        "S01_pointer_count_relation",
+        "S02_ready_equation",
+        "S03_valid_equation",
+        "S04_internal_push_matches_external",
+        "S05_internal_pop_matches_external",
+        "S06_partial_occupancy_pointers_differ",
+        "S07_empty_or_full_pointers_equal",
+        "S08_out_data_is_head",
+        "S09_write_ptr_advances",
+        "S10_write_ptr_holds",
+        "S11_read_ptr_advances",
+        "S12_read_ptr_holds"
+      ],
+      "basecase_checked_through_step": 19,
+      "basecase_depth": 20,
+      "bound": null,
+      "checked_through_step": null,
+      "counterexample_paths": [],
+      "cover_ids": [
+        "C01_fifo_becomes_full",
+        "C02_fifo_drains_from_full_to_empty",
+        "C03_simultaneous_push_pop",
+        "C04_simultaneous_push_pop_full",
+        "C05_read_pointer_wraparound",
+        "C06_write_pointer_wraparound",
+        "C07_extended_output_stall_3plus",
+        "C08_recovery_after_output_stall",
+        "C09_reset_while_fifo_occupied",
+        "C10_successful_post_reset_transaction",
+        "C11_recovery_after_occupied_reset",
+        "V01_accepted_input",
+        "V02_accepted_output",
+        "V03_empty_after_traffic",
+        "V04_output_backpressure",
+        "V05_input_backpressure",
+        "V06_later_arbitrary_reset"
+      ],
+      "covers": {},
+      "data_width": 18,
+      "depth": 4,
+      "engine": "smtbmc",
+      "engine_evidence": {
+        "basecase": {
+          "assertion_steps": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19
+          ],
+          "log_file": "reports/generated/phase3a/fifo/prove_d4/engine_0/logfile_basecase.txt",
+          "log_sha256": "b78db5850f20de81cfdc3c5c05650829143c4f25c2bcc7c413dee11638a1d830",
+          "status_lines": [
+            "passed"
+          ],
+          "success_marker_present": true
+        },
+        "induction": {
+          "log_file": "reports/generated/phase3a/fifo/prove_d4/engine_0/logfile_induction.txt",
+          "log_sha256": "88fa1e6546ed56ef464c23ad6935ce67fe6bcfe9c572c487c404c58c93f16609",
+          "status_lines": [
+            "passed"
+          ],
+          "success_marker_present": true,
+          "success_step": 18,
+          "temporal_induction_successful": true,
+          "tried_steps": [
+            20,
+            19,
+            18
+          ]
+        }
+      },
+      "errors": [],
+      "induction_depth": 18,
+      "induction_succeeded": true,
+      "log_file": "reports/generated/phase3a/fifo/prove_d4/logfile.txt",
+      "mode": "prove",
+      "proof_scope": "unbounded_induction",
+      "properties": {
+        "F01": "PASS",
+        "F02": "PASS",
+        "F03": "PASS",
+        "F04": "PASS",
+        "F05": "PASS",
+        "F06": "PASS",
+        "F07": "PASS",
+        "F08": "PASS"
+      },
+      "runner_log_file": "reports/generated/phase3a/fifo/runner_logs/prove_d4.log",
+      "runtime_seconds": 2.227,
+      "sby_exit_code": 0,
+      "sby_log_sha256": "37efe0ec16de56355cdd8fd8f5f9b439742c7366427cf652aa64ab26ab77f2d2",
+      "sby_status": "PASS",
+      "sby_xml_sha256": "35045b88c35194e6094df6b8baec71e7f9f9451327ddbd9cfda68b0395f3dc81",
+      "solver": "z3",
+      "status": "PASS",
+      "strengthening": {
+        "S01": "PASS",
+        "S02": "PASS",
+        "S03": "PASS",
+        "S04": "PASS",
+        "S05": "PASS",
+        "S06": "PASS",
+        "S07": "PASS",
+        "S08": "PASS",
+        "S09": "PASS",
+        "S10": "PASS",
+        "S11": "PASS",
+        "S12": "PASS"
+      },
+      "task": "prove_d4",
+      "witness_paths": [],
+      "xml_file": "reports/generated/phase3a/fifo/prove_d4/fifo_prove_d4.xml"
+    }
+  },
+  "tools": {
+    "oss_cad_suite": "2026-12-23",
+    "platform": "win32",
+    "project_root_name": "RTL_Agent_Accelerator",
+    "python": "3.12.14",
+    "sby": "SBY v0.72",
+    "yosys": "Yosys 0.72+113 (git sha1 9e486d9dc, Release, GNU /usr/bin/x86_64-w64-mingw32-g++ 15.2.1)",
+    "yosys_smtbmc": "unversioned Python script bundled with SBY v0.72 / OSS CAD Suite snapshot 2026-12-23 (sha256 c6936cc0ffcfabc9eeef4a7158844e5908d72805f2d988fb5501898f55462692)",
+    "z3": "Z3 version 4.15.5 - 64 bit"
+  },
+  "total_runtime_seconds": 32.048,
+  "vacuity_audit": {
+    "all_vacuity_covers_reached_at_all_depths": true,
+    "assumptions": [
+      "A_initial_reset",
+      "A_source_holds_valid",
+      "A_source_holds_data"
+    ],
+    "cover_ids": [
+      "V01_accepted_input",
+      "V02_accepted_output",
+      "V03_empty_after_traffic",
+      "V04_output_backpressure",
+      "V05_input_backpressure",
+      "V06_later_arbitrary_reset"
+    ],
+    "status": "PASS"
+  },
+  "vacuity_cover_catalog": {
+    "V01_accepted_input": "Assumptions permit at least one accepted input.",
+    "V02_accepted_output": "Assumptions permit at least one accepted output.",
+    "V03_empty_after_traffic": "Assumptions permit an empty FIFO after nonempty occupancy without reset.",
+    "V04_output_backpressure": "Assumptions permit downstream backpressure.",
+    "V05_input_backpressure": "Reach genuine active-cycle input backpressure: rst_n high, in_valid high, in_ready low, and FIFO occupancy == DEPTH.",
+    "V06_later_arbitrary_reset": "Reach a later sampled reset after at least one active non-reset cycle."
+  },
+  "vacuity_cover_ids": [
+    "V01_accepted_input",
+    "V02_accepted_output",
+    "V03_empty_after_traffic",
+    "V04_output_backpressure",
+    "V05_input_backpressure",
+    "V06_later_arbitrary_reset"
+  ],
+  "validation": {
+    "errors": [],
+    "ok": true
+  },
+  "verdict": "PASS"
+}

@@ -1,18 +1,34 @@
 # Formal verification
 
-Reserved for formal properties, harnesses, assumptions, and reproducible
-SymbiYosys configurations for the approved accelerator.
+This area holds formal property environments, assumptions, reproducible
+SymbiYosys configurations, and evidence summaries for the approved RTL.
 
-**Current state:** no accelerator properties have been written or proved.
-This directory contains only this README.
+**Current scope (Phase 3A.1):** FIFO safety formal verification is implemented
+under [fifo/](fifo/README.md). The environment instantiates the actual frozen
+`rtl/sync_fifo.sv` and verifies depths 1, 3, and 4 at data width 18 using
+Yosys, SymbiYosys, Yosys-SMTBMC, and Z3. See
+[docs/PHASE3A_FIFO_REPORT.md](../docs/PHASE3A_FIFO_REPORT.md) for actual
+results and limits.
 
-Phase 3 targets at least six meaningful properties, such as FIFO bounds and
-occupancy, output stability under backpressure, reset-state behavior, and
-transaction conservation. Every proof must state its assumptions and scope;
-bounded results, unbounded proofs, vacuously passing assertions, and solver
-timeouts must be distinguished. See [SPEC.md](../docs/SPEC.md) and
-[ROADMAP.md](../docs/ROADMAP.md).
+Formal FIFO tasks:
 
-The assertion in [verification/smoke/formal_probe.sv](../verification/smoke/formal_probe.sv)
-is a one-property SymbiYosys installation probe only. It is not a property of
-SiliconPilot-V hardware and does not count toward the future property target.
+```text
+make formal-fifo-bmc
+make formal-fifo-prove
+make formal-fifo-cover
+make formal-fifo-check
+```
+
+Windows equivalents invoke
+`scripts/run_phase3a_fifo_formal.py --mode {bmc,prove,cover,all}` with the
+repository virtual environment.
+
+Out of scope for Phase 3A.1: top-level accelerator formal verification, full
+symbolic FIFO data-order proof, RTL mutation benchmarks, AI/repair/holdout
+work, new architectures, and STA/PPA analysis. These remain later-phase
+obligations; bounded results, unbounded proofs, vacuous proofs, and solver
+timeouts must always remain distinct.
+
+The Phase 0 one-property probe in
+[`verification/smoke/formal_probe.sv`](../verification/smoke/formal_probe.sv)
+remains an installation probe only and does not count toward these properties.

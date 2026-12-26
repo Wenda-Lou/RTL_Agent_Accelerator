@@ -1,0 +1,39 @@
+# SymbiYosys tasks for the FIFO safety properties, unbounded proof and covers.
+# Run from the repository root:
+#   sby -f formal/fifo/fifo.sby bmc_d4
+# Tasks: {bmc,prove,cover}_d{1,3,4}.  DATA_WIDTH is fixed at 18.
+#
+# read_slang is used instead of Yosys' native Verilog frontend because it
+# supports hierarchical references to the instantiated sync_fifo internals
+# and elaborates the actual DUT RTL without a copied FIFO implementation.
+
+[tasks]
+--pycode-begin--
+for mode in ("bmc", "prove", "cover"):
+    for depth in (1, 3, 4):
+        output(f"{mode}_d{depth} {mode} d{depth}")
+--pycode-end--
+
+[options]
+bmc: mode bmc
+bmc: depth 32
+bmc: timeout 600
+prove: mode prove
+prove: depth 20
+prove: timeout 600
+cover: mode cover
+cover: depth 40
+cover: timeout 600
+
+[engines]
+smtbmc z3
+
+[script]
+d1: read_slang --formal --top fifo_formal -G DEPTH=1 -G DATA_WIDTH=18 sync_fifo.sv fifo_formal.sv
+d3: read_slang --formal --top fifo_formal -G DEPTH=3 -G DATA_WIDTH=18 sync_fifo.sv fifo_formal.sv
+d4: read_slang --formal --top fifo_formal -G DEPTH=4 -G DATA_WIDTH=18 sync_fifo.sv fifo_formal.sv
+prep -top fifo_formal
+
+[files]
+rtl/sync_fifo.sv
+formal/fifo/fifo_formal.sv

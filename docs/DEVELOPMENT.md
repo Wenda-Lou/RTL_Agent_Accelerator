@@ -1,12 +1,16 @@
 # Development guide
 
-**Status:** Phase 2 review corrections DV-01–DV-04 are applied and the local
-revalidation gate passes; human approval is pending. Phase 1 RTL remains
-frozen. The normative hardware contract is [SPEC.md](SPEC.md); results are in
+**Status:** Phase 2 is approved and frozen as `v0.2.0-functional-dv`.
+Phase 3A.1 FIFO formal verification returned CONDITIONAL PASS; FV-01–FV-03
+corrections are applied and corrected local revalidation is PASS, awaiting
+re-review. Phase 1 RTL remains frozen. The normative hardware contract is
+[SPEC.md](SPEC.md); Phase 2 results are in
 [PHASE2_REPORT.md](PHASE2_REPORT.md) and
-[PHASE2_REVIEW.md](PHASE2_REVIEW.md).
+[PHASE2_REVIEW.md](PHASE2_REVIEW.md); Phase 3A.1 results are in
+[PHASE3A_FIFO_REPORT.md](PHASE3A_FIFO_REPORT.md) and review corrections in
+[PHASE3A_FIFO_REVIEW.md](PHASE3A_FIFO_REVIEW.md).
 
-**Last updated:** 2026-12-23
+**Last updated:** 2026-12-25
 
 ## 1. Environment baseline
 
@@ -23,7 +27,7 @@ from `toolchain.json`.
 | Verilator | 5.055 devel, rev `v5.054-687-gcb98c223d` | Lint/elaboration; **not** cocotb on native Windows |
 | Icarus Verilog | 14.0 devel (`s20260301-1708-geb2f75a2a-dirty`) | Cocotb RTL simulator and Phase 1 simulation |
 | Yosys | 0.72+113, git `9e486d9dc` | Phase 1 generic synthesis/elaboration check; not PPA |
-| SymbiYosys / Z3 | v0.72 / 4.15.5 | Phase 0 smoke only; no accelerator properties yet |
+| SymbiYosys / Yosys-SMTBMC / Z3 | v0.72 / bundled with SBY / 4.15.5 | Phase 0 smoke and Phase 3A.1 FIFO formal verification |
 | GNU Make / w64devkit | 4.4.1 / 2.12.1, GCC 16.2.0 | Windows task runner and Verilator host build |
 | OpenSTA | Not installed | Phase 5 timing work; D-08 deferred |
 
@@ -129,7 +133,7 @@ without GNU Make, use the Python commands directly.
 | `make setup-eda` | Install/verify the pinned Windows `.tools` environment. |
 | `make check` | Repository check, pinned-dependency pytest suite, and Python tool profile. |
 | `make repository-check` | Required files, nonempty evidence, and no AI-agent code. |
-| `make test` | Pytest: golden model, scoreboard, coverage-semantics, runner-validation, repository/infrastructure tests (108 tests in the final revalidation run). |
+| `make test` | Pytest: golden model, scoreboard, coverage-semantics, runner-validation, repository/infrastructure, and formal-summary validation tests (137 tests in the corrected Phase 3A.1 revalidation run). |
 | `make toolchain` | Discover/report tool/package versions. |
 | `make toolchain-python` | Require Python, pytest, and cocotb. |
 | `make smoke` / `make smoke-required` | Optional / required trivial EDA probes. |
@@ -137,6 +141,10 @@ without GNU Make, use the Python commands directly.
 | `make phase2-smoke` | Unit gates plus a 64-transaction cocotb random smoke at depth 4. |
 | `make phase2-check` | Full local revalidation: unit/validation gates, Phase 1, directed, 15,000 random, six random-reset, six black-box-only runs, 73-bin coverage gate. |
 | `make phase2-repro` | One cocotb case using `SCENARIO`, `DEPTH`, optional `SEED` (default `random-regression`, depth 4, seed 1103; seed is passed only for random scenarios). |
+| `make formal-fifo-bmc` | FIFO bounded model checking, bound 32, at depths 1/3/4, width 18. |
+| `make formal-fifo-prove` | FIFO basecase plus temporal k-induction proof at depths 1/3/4, width 18. |
+| `make formal-fifo-cover` | FIFO required/audit cover reachability and curated VCD witnesses. |
+| `make formal-fifo-check` | Execute all nine FIFO formal tasks and fail-closed result/evidence validation. |
 
 Direct commands:
 
@@ -150,6 +158,11 @@ python scripts/run_phase2_tests.py --only random-regression --depth 4 --seed 551
 python scripts/run_phase2_tests.py --only directed-reset --depth 3 --waves
 python scripts/run_phase2_tests.py --only blackbox-arithmetic --depth 4
 python scripts/run_phase2_tests.py --only blackbox-streaming --depth 4
+python scripts/run_phase3a_fifo_formal.py --mode bmc
+python scripts/run_phase3a_fifo_formal.py --mode prove
+python scripts/run_phase3a_fifo_formal.py --mode cover
+python scripts/run_phase3a_fifo_formal.py --mode all
+python scripts/run_phase3a_fifo_formal.py --baseline-check
 python scripts/check_toolchain.py
 ```
 
@@ -168,7 +181,11 @@ Generated output layout:
 - `reports/phase2/README.md`, `regression_results.json`, and `coverage.json` —
   curated evidence written by a full run and intended to be reviewed/versioned;
 - `reports/generated/phase1/` — Phase 1 logs/build products (ignored);
-- `reports/phase1/waveforms/*.vcd` — curated Phase 1 waveforms (tracked).
+- `reports/phase1/waveforms/*.vcd` — curated Phase 1 waveforms (tracked);
+- `reports/generated/phase3a/fifo/` — raw FIFO sby workdirs, logs/XML,
+  instrumentation RTLIL, run logs and per-mode summaries (ignored);
+- `reports/phase3a/fifo/results.json` and `witnesses/*.vcd` — curated
+  Phase 3A.1 structured results and VCD cover witnesses.
 
 ## 4. What each verification layer checks
 
@@ -262,7 +279,7 @@ treated as PASS.
 
 ## 6. CI
 
-[.github/workflows/ci.yml](../.github/workflows/ci.yml) defines two hosted
+[.github/workflows/ci.yml](../.github/workflows/ci.yml) defines three hosted
 jobs:
 
 1. **Repository and Python checks** — Python 3.12, pinned requirements,
@@ -272,15 +289,25 @@ jobs:
    date-pinned OSS CAD Suite, Python 3.12, and `requirements-dev.txt`; runs
    trivial EDA probes, `run_phase1_tests.py`, then
    `run_phase2_tests.py --full` (which repeats Phase 1 as an internal gate).
+3. **FIFO formal verification (Phase 3A.1)** — installs the date-pinned OSS CAD
+   Suite, Python 3.12, and `requirements-dev.txt`; checks out with
+   `fetch-depth: 0` while preserving `persist-credentials: false`; runs the
+   explicit baseline preflight `python scripts/run_phase3a_fifo_formal.py
+   --baseline-check`; then runs
+   `python scripts/run_phase3a_fifo_formal.py --mode all` with a 30-minute
+   job timeout. Inactive/missing/unknown/contradictory evidence fails closed.
 
-Both use read-only repository permissions. The workflow is configured but the
-modified Phase 2 workflow has **not run on GitHub Actions** because no commit
-or push was made. The previously observed hosted CI success is for the frozen
-Phase 1 commit `6f0c747...`, not for this local branch. OpenSTA is not installed
-and no timing analysis is part of CI.
+A job-level `timeout-minutes: 30` on the EDA and FIFO formal jobs and sby's
+per-task 600-second timeout bound hangs; the runner itself also has a
+650-second process timeout and kills a timed-out sby process tree. The
+workflow is configured but the Phase 3A.1 working tree has **not run on
+GitHub Actions** because no commit or push was made. The previously observed
+hosted CI success is for the frozen Phase 1 commit `6f0c747...`, not for this
+local branch. OpenSTA is not installed and no timing analysis is part of CI.
 
-Local workflow validation (YAML/actionlint) is distinct from a hosted run and
-is reported separately in [PHASE2_REPORT.md](PHASE2_REPORT.md).
+Local workflow validation (YAML/actionlint) is distinct from a hosted run.
+The Phase 3A.1 actionlint result is recorded in
+[PHASE3A_FIFO_REPORT.md](PHASE3A_FIFO_REPORT.md); it is not hosted CI execution.
 
 ## 7. Formatting and naming conventions
 
@@ -317,7 +344,12 @@ Keep these categories separate:
 - **Phase 2 functional verification:** independent golden model, cocotb
   directed/constrained-random results, coverage, performance, and accounting
   in [PHASE2_REPORT.md](PHASE2_REPORT.md) and `reports/phase2/`.
-- **Future formal/mutation/holdout/PPA/timing:** not claimed yet.
+- **Phase 3A.1 FIFO formal verification:** actual-DUT assumptions, F01–F08
+  safety proofs, strengthening invariants, covers, VCD witnesses and limits
+  in [PHASE3A_FIFO_REPORT.md](PHASE3A_FIFO_REPORT.md) and
+  `reports/phase3a/fifo/`. Not a top-level proof, data-order proof or mutation
+  result.
+- **Future top-level formal/mutation/holdout/PPA/timing:** not claimed yet.
 
 Generated scratch output belongs under `reports/generated/` (ignored) or a
 temporary directory. Curated reports with commands, versions, seeds, and
