@@ -42,3 +42,9 @@ reports/generated/
 
 # Original v1 witness evidence is preserved as historical review material.
 !reports/phase3a/fifo/history/phase3a1_v1/witnesses/*.vcd
+
+# Curated Phase 3A.2 top-level cover witnesses are intentionally review evidence.
+!reports/phase3a/top/witnesses/**/*.vcd
+
+# Preserve the non-RTL induction-strengthening diagnostic trace as evidence.
+!reports/phase3a/top/diagnostics/**/*.vcd

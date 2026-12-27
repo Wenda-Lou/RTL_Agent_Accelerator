@@ -7,3 +7,11 @@
 
 # Reviewed Phase 3A.1 VCD witnesses are exact byte evidence; do not normalize.
 reports/phase3a/fifo/witnesses/*.vcd binary -eol
+
+# Curated Phase 3A.2 witness and diagnostic VCDs are exact byte evidence.
+reports/phase3a/top/witnesses/**/*.vcd binary -eol
+reports/phase3a/top/diagnostics/**/*.vcd binary -eol
+
+# Reviewed diagnostic Sby config/engine-log bytes are hash-referenced evidence.
+reports/phase3a/top/diagnostics/induction_missing_pointer_bounds_d1/config.sby binary -eol
+reports/phase3a/top/diagnostics/induction_missing_pointer_bounds_d1/logfile_induction.txt binary -eol

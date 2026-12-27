@@ -2,9 +2,19 @@
 
 **Date:** 2026-12-25
 
-**Local verdict: PASS** — FIFO safety, reachability, and regression-protection
-criteria met locally after review corrections. Independent re-review is
-pending.
+> **Final disposition (2026-12-26): APPROVED, MERGED, AND HOSTED-CI VALIDATED.**
+> The independent review approved Phase 3A.1. It was committed as
+> `ce91d8b3015f73ae316fb41414eaef2aca414daa` on `phase3a-fifo-formal`,
+> fast-forward merged into `main`, and validated by new main-branch GitHub
+> Actions Run #11: all three jobs passed. The feature-branch Run #10 also
+> passed. The detailed local results below remain the corrected v2 evidence
+> recorded before approval; they are not a hosted-CI transcript.
+
+**Local verdict at review handoff: PASS** — FIFO safety, reachability, and
+regression-protection criteria met locally after review corrections.
+Independent review later approved the work and the final disposition above
+supersedes the earlier pending-status statements retained in the historical
+text below.
 
 **Review revision:** This report incorporates the independent-review
 conditional-pass corrections FV-01, FV-02, and FV-03 documented in
@@ -46,8 +56,8 @@ on this Windows host. Per-task runtimes are recorded in
 - **Approved baseline tag:** `v0.2.0-functional-dv` (annotated tag object
   `4a4ce95c29c7189c10a89664d78be3bc877f98fd`)
 - **Local branch for this work:** `phase3a-fifo-formal`, based at the baseline.
-- **Boundary:** local changes only; no commit, push, merge, or tag creation
-  was performed during Phase 3A.1. The untracked
+- **Implementation boundary:** local changes only during implementation; no
+  commit, push, merge, or tag creation was performed before review. The untracked
   `SiliconPilot-V_Phase2_Review.zip` was preserved.
 - **RTL unchanged:** `git diff baseline -- rtl` is empty and all frozen hashes
   match:
@@ -457,9 +467,20 @@ tag available. A separate baseline preflight step runs
 `python scripts/run_phase3a_fifo_formal.py --baseline-check` before the formal
 matrix; the run itself then runs
 `python scripts/run_phase3a_fifo_formal.py --mode all`. The workflow was
-locally linted with **actionlint 1.7.12 → exit 0** (no shellcheck integration);
-**hosted CI has not been executed for Phase 3A.1** because no commit/push was
-made.
+locally linted with **actionlint 1.7.12 → exit 0** (no shellcheck integration).
+
+**Final hosted evidence:** feature-branch GitHub Actions Run #10
+(`51877273086`) passed all three jobs for commit `ce91d8b…`. After the
+authorized fast-forward merge, new main-branch Run #11 (`51904213603`)
+passed all three jobs for that same commit: repository/Python checks (137
+passed in 2.05 s), EDA smoke/Phase 1/Phase 2 (4/4 probes, 26 checks, full
+Phase 2 PASS, 15,000 random transactions, 73/73 bins), and FIFO formal
+(baseline preflight PASS, instrumentation PASS, all nine tasks PASS,
+assertion-step ranges complete, validation errors 0). Hosted per-task formal
+runtimes were 1.146 / 28.983 / 10.543 s BMC, 0.719 / 2.858 / 3.066 s proof,
+and 0.453 / 0.601 / 0.639 s cover; logged task sum 49.008 s. The hosted
+console does not print numeric induction depth; the local recorded depth 18
+and all actual hosted engine-evidence validation remained PASS.
 
 ## 13. Failure handling and limitations
 
@@ -481,10 +502,12 @@ Limits:
   (documented and audited); native read/bind probes failed as described.
 - The local solver/tool versions and measured runtimes are host-specific;
   proof status is tied to recorded assumptions/tools.
-- No top-level formal properties, mutations, AI repair, holdout, or timing/PPA
-  work was implemented. Hosted CI for Phase 3A.1 is prepared, not observed.
-- Local changes are uncommitted and await independent re-review after the
-  FV-01–FV-03 corrections. The original v1 results/witness set is preserved
+- Phase 3A.1 did not implement top-level formal properties, mutations, AI
+  repair, holdout, or timing/PPA work. Hosted CI was not observed during the
+  original implementation handoff; final hosted evidence is recorded above.
+- The FV-01–FV-03 correction set was originally local and uncommitted; it was
+  later approved, committed, merged, and hosted-CI validated as recorded in
+  the final disposition. The original v1 results/witness set is preserved
   under `reports/phase3a/fifo/history/phase3a1_v1/` (and in the original
   review ZIP); all current counts in this report are the corrected v2 set.
 

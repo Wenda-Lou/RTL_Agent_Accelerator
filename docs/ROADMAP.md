@@ -1,6 +1,6 @@
 # SiliconPilot-V roadmap
 
-**Last updated:** 2026-12-25
+**Last updated:** 2026-12-26
 
 **Target MVP completion:** March 2027. The schedule is flexible and never
 overrides engineering quality.
@@ -12,7 +12,7 @@ overrides engineering quality.
 | **0. Repository reinitialization** | Audit, clean structure, documentation, development infrastructure, toolchain smoke tests | **Complete; reviewed before Phase 1** |
 | **1. Specification and microarchitecture** | Approve the hardware contract and design, then implement it incrementally | **Complete; tested and reviewed before Phase 2** |
 | **2. Reference model and functional verification** | Independent bit-accurate model, directed and randomized tests, scoreboard | **Approved and frozen as `v0.2.0-functional-dv`** |
-| **3. Formal verification and mutation benchmarks** | Meaningful properties and controlled RTL mutations | **In progress:** Phase 3A.1 FIFO-only formal subset returned CONDITIONAL PASS; FV-01–FV-03 corrections applied with corrected local revalidation PASS, awaiting re-review; top-level formal and mutations not started |
+| **3. Formal verification and mutation benchmarks** | Meaningful properties and controlled RTL mutations | **In progress:** Phase 3A.1 FIFO formal is approved, merged to `main`, and main CI Run #11 PASS. Phase 3A.2 top-level formal returned CONDITIONAL PASS; FV-04–FV-06 corrections are locally revalidated on `phase3a2-top-formal` and pending independent re-review. Mutations and Phase 3A.3 data ordering are not started |
 | **4. AI-assisted diagnosis and repair** | Automated repair loop evaluated against baselines and a protected holdout | Not started |
 | **5. Synthesis, timing, experiments, release** | Reproducible PPA analysis, final experiments, documentation, release | Not started |
 
@@ -22,9 +22,14 @@ evidence is in [PHASE2_REPORT.md](PHASE2_REPORT.md) and
 [PHASE2_REVIEW.md](PHASE2_REVIEW.md), and
 [reports/phase2/](../reports/phase2/README.md). Phase 3A.1 FIFO formal
 evidence is in [PHASE3A_FIFO_REPORT.md](PHASE3A_FIFO_REPORT.md) and
-[reports/phase3a/fifo/](../reports/phase3a/fifo/README.md). The workflow is
+[reports/phase3a/fifo/](../reports/phase3a/fifo/README.md); Phase 3A.2
+top-level local evidence is in
+[PHASE3A_TOP_REPORT.md](PHASE3A_TOP_REPORT.md) and
+[reports/phase3a/top/](../reports/phase3a/top/README.md). The workflow is
 defined in [.github/workflows/ci.yml](../.github/workflows/ci.yml). Hosted CI
-results are not claimed here unless separately observed and recorded.
+results are claimed only where separately observed and recorded: Phase 3A.1
+feature Run #10 and main Run #11 passed all three jobs; Phase 3A.2 has not
+been committed or hosted-CI executed.
 
 ## How every subsequent phase works
 
@@ -42,11 +47,13 @@ Each phase follows the same learning-oriented sequence:
 Phase 1 decisions D-01 through D-07 were approved by the project owner on
 2026-12-23. D-08 remains deferred to Phase 5. Phase 2's review corrections
 (DV-01–DV-04) were applied and local acceptance is frozen as
-`v0.2.0-functional-dv`. Phase 3A.1 is the first authorised Phase 3 subset:
-FIFO formal verification only, with local evidence awaiting independent
-review. It has not been committed, pushed, or hosted-CI validated; top-level
-formal properties, mutations, AI repair, holdout, and timing work remain
-future gates.
+`v0.2.0-functional-dv`. Phase 3A.1 was the first authorised Phase 3 subset:
+FIFO formal verification. It is approved, committed as `ce91d8b…`, merged to
+`main`, and hosted-CI validated (Run #10 feature and Run #11 main).
+Phase 3A.2 top-level formal is an authorized local follow-on. Its FV-04–FV-06
+correction set is awaiting independent re-review and is not committed or
+pushed. Mutations, Phase 3A.3 data ordering, AI repair, holdout, and timing
+work remain future gates.
 
 ## Phase 0 — Repository reinitialization
 
@@ -170,18 +177,30 @@ the verification suite detects realistic faults.
 witnesses and vacuity; reset induction; state invariants; mutation validity
 and equivalence.
 
-**Phase 3A.1 status (2026-12-25):** FIFO-only safety formal verification
-returned **CONDITIONAL PASS** on independent review. Corrections FV-01–FV-03
-are applied and corrected local revalidation is PASS, awaiting re-review.
+**Phase 3A.1 final status:** FIFO-only safety formal verification was
+approved after independent review, committed as `ce91d8b…`, fast-forward
+merged into `main`, and validated by new main-branch GitHub Actions Run #11.
 F01–F08 and S01–S12 were proven for `DATA_WIDTH=18`, depths 1, 3, and 4; all
 17 cover labels at all depths (51 configuration-specific goals) were reached,
 with 40 current VCD witnesses. The original 32-trace v1 set is preserved as
-historical evidence. No top-level formal proof, mutation manifest, or full
-FIFO data-order proof exists yet; the remaining Phase 3 work should not start
-without review. See
+historical evidence. No mutation manifest or full FIFO data-order proof exists
+yet. Phase 3A.2 top-level formal is local; its FV-04–FV-06 corrections are
+pending re-review. See
 [PHASE3A_FIFO_REVIEW.md](PHASE3A_FIFO_REVIEW.md),
 [PHASE3A_FIFO_REPORT.md](PHASE3A_FIFO_REPORT.md), and
 [reports/phase3a/fifo/results.json](../reports/phase3a/fifo/results.json).
+
+**Phase 3A.2 status (2026-12-26, local correction set v2):** the actual
+`dot_product_top` and its
+child modules are covered by T01–T10 and TS01–TS12 at `FIFO_DEPTH` 1, 3 and 4,
+with separate conditional timing tasks. The complete local 15-task run,
+covers, evidence validation, regressions and independent-review ZIP are
+recorded in [PHASE3A_TOP_REPORT.md](PHASE3A_TOP_REPORT.md) and the
+CONDITIONAL-PASS findings and corrections in
+[PHASE3A_TOP_REVIEW.md](PHASE3A_TOP_REVIEW.md). This work is uncommitted on
+`phase3a2-top-formal`, pending independent re-review; it does not claim
+arithmetic equivalence or FIFO data ordering. Phase 3A.3 data-order
+verification and mutations have not started.
 
 **Work:**
 
@@ -256,20 +275,22 @@ silicon-signoff claim is made.
 
 | Future criterion | Main phase | Status now |
 | --- | --- | --- |
-| Synthesizable, functionally correct accelerator RTL | 1, 2, 5 | Partially met — Phase 1 lint/generic synthesis; Phase 2 directed/random regression pass; Phase 3A.1 FIFO safety formal PASS; top-level formal and STA pending |
+| Synthesizable, functionally correct accelerator RTL | 1, 2, 5 | Partially met — Phase 1 lint/generic synthesis; Phase 2 directed/random regression pass; Phase 3A.1 FIFO safety formal approved and main-CI validated; Phase 3A.2 top-level formal local PASS pending review; STA pending |
 | Bit-accurate reference model | 2 | **Met for Phase 2** — independent Python model, 49 unit tests |
 | At least 1,000 accepted randomized transactions across multiple seeds | 2 | **Met** — 15,000 accepted and completed (3 depths x 5 seeds x 1,000) |
 | Directed arithmetic and protocol boundary tests | 1, 2 | **Met** — Phase 1 26 checks and Phase 2 directed cocotb scenarios |
-| At least six meaningful formal properties | 3 | **Partially met for Phase 3A.1** — F01–F08 proved for FIFO depths 1/3/4 at width 18; top-level properties and full data-order proof still pending |
+| At least six meaningful formal properties | 3 | **Met locally for Phases 3A.1/3A.2** — FIFO F01–F08 and top-level T01–T10 (plus strengthening) proved at depths 1/3/4; independent review of 3A.2 and full data-order proof still pending |
 | At least six meaningful RTL mutations | 3 | Not met |
 | Independent holdout verification | 4 | Not met — reserved for the later AI repair benchmark |
 | Automated AI repair experiments | 4 | Not met |
 | Synthesis and timing reports with documented assumptions | 5 | Not met |
-| Reproducible CI and experiment results | All phases | Partially met — local Phase 1, Phase 2, and Phase 3A.1 formal gates pass; the prepared FIFO formal CI job has not been observed on hosted CI |
+| Reproducible CI and experiment results | All phases | Partially met — Phase 3A.1 feature/main hosted CI passes (Runs #10/#11); Phase 3A.2 top-level formal has a dedicated local workflow job, not yet committed or hosted-CI executed |
 
 These are acceptance targets for the completed MVP, not a claim that every
 row is complete. Phase 1 evidence is scoped in
 [PHASE1_REPORT.md](PHASE1_REPORT.md), Phase 2 evidence in
-[PHASE2_REPORT.md](PHASE2_REPORT.md), and Phase 3A.1 FIFO formal evidence in
-[PHASE3A_FIFO_REPORT.md](PHASE3A_FIFO_REPORT.md). Top-level formal, mutation,
-holdout, AI repair, and timing work remain future.
+[PHASE2_REPORT.md](PHASE2_REPORT.md), Phase 3A.1 FIFO formal evidence in
+[PHASE3A_FIFO_REPORT.md](PHASE3A_FIFO_REPORT.md), and Phase 3A.2 local
+top-level evidence in [PHASE3A_TOP_REPORT.md](PHASE3A_TOP_REPORT.md).
+Mutation, Phase 3A.3 data-order, holdout, AI repair, and timing work remain
+future.

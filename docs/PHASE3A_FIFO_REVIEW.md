@@ -4,8 +4,16 @@
 
 **Review verdict received:** CONDITIONAL PASS
 
-**Status after corrections:** corrected local revalidation **PASS**, awaiting
-independent re-review.
+> **Final disposition (2026-12-26): APPROVED, MERGED, AND HOSTED-CI VALIDATED.**
+> Independent review approved the corrected set. Commit
+> `ce91d8b3015f73ae316fb41414eaef2aca414daa` was pushed on
+> `phase3a-fifo-formal`, fast-forward merged to `main`, and new main-branch
+> GitHub Actions Run #11 (`51904213603`) passed all three jobs. Feature-branch
+> Run #10 (`51877273086`) also passed. The final reports and local evidence
+> remain the corrected v2 set described below.
+
+**Status at correction handoff:** corrected local revalidation **PASS**;
+independent review later approved the set, as recorded above.
 
 The independent review of `SiliconPilot-V_Phase3A1_Review.zip` verified the
 archive checksums, frozen RTL hashes, formal harness/SBY configuration, five
@@ -147,9 +155,9 @@ available to the formal job.
   `ec04fafbc98006e872ac620d6e71b259bbe251b6`; result `Baseline preflight: PASS`.
   The full formal run performs the same check again and does not bypass any
   integrity condition.
-- `actionlint 1.7.12 .github/workflows/ci.yml` exits **0** locally. Hosted CI
-  for this corrected working tree has **not** been executed because no
-  commit/push was made.
+- `actionlint 1.7.12 .github/workflows/ci.yml` exits **0** locally. At the
+  correction handoff hosted CI had not been executed; it was later observed
+  successfully on feature Run #10 and main Run #11 after approval.
 
 ## Revalidation results
 
@@ -189,7 +197,10 @@ Updated source/evidence: `formal/fifo/fifo_formal.sv`, `formal/fifo/fifo_results
 the corrected witness set/mapping, and this review record. The updated review
 archive is `SiliconPilot-V_Phase3A1_Review_v2.zip`.
 
-This is still a local, uncommitted Phase 3A.1 correction set. No production RTL
-defect was identified or patched. Top-level accelerator formal verification,
-full FIFO data-order proof, mutations, AI repair, holdout, and STA/PPA remain
-not started. **Awaiting independent re-review.**
+No production RTL defect was identified or patched. The correction set was
+approved, committed as `ce91d8b…`, fast-forward merged to `main`, and
+validated by new main-branch GitHub Actions Run #11. The feature branch
+`phase3a-fifo-formal` remains at the same commit. Top-level accelerator formal
+verification is the separately authorized local Phase 3A.2 work; full FIFO
+data-order proof, mutations, AI repair, holdout, and STA/PPA remain not
+started. **Phase 3A.1 is closed.**

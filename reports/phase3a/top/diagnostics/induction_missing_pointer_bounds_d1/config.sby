@@ -1,0 +1,28 @@
+# SymbiYosys tasks for the actual dot_product_top pipeline and output FIFO.
+# Run from the repository root, for example:
+#   sby -f formal/top/top.sby bmc_d4
+# General safety tasks: {bmc,prove,cover}_d{1,3,4}, TIMING_MODE=0.
+# Conditional latency/throughput tasks: timing_{prove,cover}_d{1,3,4},
+# TIMING_MODE=1.  The timing assumptions are not present in general tasks.
+#
+# read_slang resolves the checked hierarchical references into the real top and
+# its output FIFO.  No behavioral replacement or copied datapath is used.
+
+[options]
+mode prove
+depth 20
+timeout 900
+
+[engines]
+smtbmc z3
+
+[script]
+read_slang --formal --top top_formal -G FIFO_DEPTH=1 -G TIMING_MODE=0 sync_fifo.sv int8_multiply_lanes.sv dot_product_add_tree.sv dot_product_top.sv top_formal.sv
+prep -top top_formal
+
+[files]
+rtl/sync_fifo.sv
+rtl/int8_multiply_lanes.sv
+rtl/dot_product_add_tree.sv
+rtl/dot_product_top.sv
+formal/top/top_formal.sv

@@ -22,14 +22,30 @@ The FV-01–FV-03 review correction record is
 That evidence is FIFO-only safety/cover, not top-level formal proof or full
 data-order proof.
 
+Phase 3A.2 local top-level formal evidence is in
+[phase3a/top/README.md](phase3a/top/README.md), with machine-readable
+[results.json](phase3a/top/results.json), copied VCD witnesses under
+`phase3a/top/witnesses/`, and preserved failure-diagnosis evidence under
+`phase3a/top/diagnostics/`. The narrative handoff is
+[docs/PHASE3A_TOP_REPORT.md](../docs/PHASE3A_TOP_REPORT.md), and the worked
+explanation is
+[docs/learning/phase-03a-top-formal.md](../docs/learning/phase-03a-top-formal.md).
+Phase 3A.2 returned CONDITIONAL PASS on independent review; the corrected
+FV-04–FV-06 evidence set is recorded in
+[docs/PHASE3A_TOP_REVIEW.md](../docs/PHASE3A_TOP_REVIEW.md), pending
+independent re-review. It is local and not committed.
+
 Phase 1 directed bring-up evidence remains in
 [phase1/README.md](phase1/README.md), with tracked waveform files in
 `phase1/waveforms/`. Phase 0 evidence remains historical in
 [docs/PHASE0_REPORT.md](../docs/PHASE0_REPORT.md).
 
-There are no top-level formal, mutation, AI repair, independent holdout, PPA,
-or timing reports yet. Phase 2 reports functional coverage, not RTL code
-coverage; Phase 3A.1 reports FIFO formal safety and cover evidence.
+There are no mutation, AI repair, independent holdout, PPA, or STA timing
+reports yet. Phase 3A.2 includes only a conditional latency/throughput
+contract, not synthesis/STA. Phase 2 reports functional coverage, not RTL
+code coverage; Phase 3A.1 reports FIFO formal safety and cover evidence;
+Phase 3A.2 reports local top-level safety, integration, covers and conditional
+timing evidence, without claiming data ordering or arithmetic equivalence.
 
 Generated scratch output belongs in `reports/generated/`, which is ignored by
 Git. Curated reports that are committed must include the command, tool

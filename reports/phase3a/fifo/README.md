@@ -2,14 +2,19 @@
 
 **Date:** 2026-12-25
 
-**Corrected local formal verdict:** **PASS**, awaiting independent re-review
+**Final status (2026-12-26):** **APPROVED, MERGED, AND HOSTED-CI VALIDATED**.
+Committed as `ce91d8b3015f73ae316fb41414eaef2aca414daa`, fast-forward merged to
+`main`, and passed new main-branch GitHub Actions Run #11 (`51904213603`) for
+all three jobs. Feature-branch Run #10 (`51877273086`) also passed. The
+evidence below is the corrected v2 local result set that was reviewed.
 
 **Baseline:** `v0.2.0-functional-dv` → `ec04fafbc98006e872ac620d6e71b259bbe251b6`
 
 The actual frozen `rtl/sync_fifo.sv` was verified at data width 18 for
-depths 1, 3, and 4. No RTL was modified. This evidence is local only; Phase
-3A.1 has not been committed, pushed, or hosted-CI executed. This is the
-corrected result set after review findings FV-01–FV-03. The original
+depths 1, 3, and 4. No RTL was modified. The evidence below was generated
+locally; Phase 3A.1 has since been approved, committed, merged, and hosted-CI
+executed as recorded above. This is the corrected result set after review
+findings FV-01–FV-03. The original
 successful v1 results and 32 witnesses are preserved under
 [history/phase3a1_v1/](history/phase3a1_v1/) and in the unchanged
 `SiliconPilot-V_Phase3A1_Review.zip`.
@@ -169,5 +174,6 @@ width/size 18×(depth), legal internal widths, and zero-initialized
   read pointer.
 - No top-level accelerator formal properties, RTL mutations, AI repair,
   holdout, or timing/PPA work is included.
-- Hosted CI has not run for the corrected Phase 3A.1 working tree. The formal
-  job now uses `fetch-depth: 0` and an explicit baseline preflight.
+- At the local correction handoff hosted CI had not yet run. It was later
+  executed successfully on feature Run #10 and new main Run #11; the formal
+  job uses `fetch-depth: 0` and an explicit baseline preflight.

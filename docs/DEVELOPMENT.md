@@ -1,16 +1,22 @@
 # Development guide
 
 **Status:** Phase 2 is approved and frozen as `v0.2.0-functional-dv`.
-Phase 3A.1 FIFO formal verification returned CONDITIONAL PASS; FV-01–FV-03
-corrections are applied and corrected local revalidation is PASS, awaiting
-re-review. Phase 1 RTL remains frozen. The normative hardware contract is
+Phase 3A.1 FIFO formal verification is approved, committed, fast-forward
+merged to `main`, and validated by main-branch GitHub Actions Run #11.
+Phase 3A.2 top-level formal verification is implemented locally on
+`phase3a2-top-formal`. Independent review returned CONDITIONAL PASS; findings
+FV-04–FV-06 are corrected and revalidated locally, pending independent
+re-review; it is not committed or pushed. Phase 1 RTL remains frozen. The
+normative hardware contract is
 [SPEC.md](SPEC.md); Phase 2 results are in
 [PHASE2_REPORT.md](PHASE2_REPORT.md) and
 [PHASE2_REVIEW.md](PHASE2_REVIEW.md); Phase 3A.1 results are in
 [PHASE3A_FIFO_REPORT.md](PHASE3A_FIFO_REPORT.md) and review corrections in
-[PHASE3A_FIFO_REVIEW.md](PHASE3A_FIFO_REVIEW.md).
+[PHASE3A_FIFO_REVIEW.md](PHASE3A_FIFO_REVIEW.md). Phase 3A.2 results are in
+[PHASE3A_TOP_REPORT.md](PHASE3A_TOP_REPORT.md) and correction evidence in
+[PHASE3A_TOP_REVIEW.md](PHASE3A_TOP_REVIEW.md).
 
-**Last updated:** 2026-12-25
+**Last updated:** 2026-12-26
 
 ## 1. Environment baseline
 
@@ -296,18 +302,27 @@ jobs:
    --baseline-check`; then runs
    `python scripts/run_phase3a_fifo_formal.py --mode all` with a 30-minute
    job timeout. Inactive/missing/unknown/contradictory evidence fails closed.
+4. **Top-level formal verification (Phase 3A.2)** — the same pinned OSS CAD
+   Suite, Python 3.12 and requirements, full-history checkout, and an explicit
+   baseline preflight (`python scripts/run_phase3a_top_formal.py
+   --baseline-check`). It then runs the complete 15-task top-level matrix
+   (`python scripts/run_phase3a_top_formal.py --all`) with a 60-minute job
+   timeout and fail-closed structured evidence.
 
-A job-level `timeout-minutes: 30` on the EDA and FIFO formal jobs and sby's
-per-task 600-second timeout bound hangs; the runner itself also has a
-650-second process timeout and kills a timed-out sby process tree. The
-workflow is configured but the Phase 3A.1 working tree has **not run on
-GitHub Actions** because no commit or push was made. The previously observed
-hosted CI success is for the frozen Phase 1 commit `6f0c747...`, not for this
-local branch. OpenSTA is not installed and no timing analysis is part of CI.
+A job-level `timeout-minutes: 30` on the EDA and FIFO formal jobs, and 60 on
+the top-level formal job, bound hangs. The FIFO runner has a 650-second
+process timeout (sby 600 s per task). The heavier top-level runner uses sby
+BMC 1800 s / prove 900 s / cover 600 s, with a 1950-second process timeout,
+and kills a timed-out sby process tree. Phase 3A.1 feature-branch Run #10 and
+new main-branch Run #11 were observed PASS; Phase 3A.2 is local and has not
+been committed or hosted-CI executed. OpenSTA is not installed and no timing
+analysis is part of CI.
 
 Local workflow validation (YAML/actionlint) is distinct from a hosted run.
 The Phase 3A.1 actionlint result is recorded in
 [PHASE3A_FIFO_REPORT.md](PHASE3A_FIFO_REPORT.md); it is not hosted CI execution.
+The Phase 3A.2 actionlint result is recorded in
+[PHASE3A_TOP_REPORT.md](PHASE3A_TOP_REPORT.md).
 
 ## 7. Formatting and naming conventions
 

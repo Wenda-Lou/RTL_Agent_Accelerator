@@ -5,7 +5,7 @@ SCENARIO ?= random-regression
 
 .DEFAULT_GOAL := help
 
-.PHONY: help check repository-check test toolchain toolchain-python smoke smoke-required setup-eda phase1-check phase2-smoke phase2-check phase2-repro formal-fifo-bmc formal-fifo-prove formal-fifo-cover formal-fifo-check
+.PHONY: help check repository-check test toolchain toolchain-python smoke smoke-required setup-eda phase1-check phase2-smoke phase2-check phase2-repro formal-fifo-bmc formal-fifo-prove formal-fifo-cover formal-fifo-check formal-top-baseline formal-top-check
 
 help:
 	@echo SiliconPilot-V tasks
@@ -25,6 +25,8 @@ help:
 	@echo   make formal-fifo-prove Unbounded k-induction safety proof for sync_fifo at depths 1, 3, 4
 	@echo   make formal-fifo-cover Reachability covers and witness traces for sync_fifo
 	@echo   make formal-fifo-check Complete Phase 3A.1 FIFO formal task matrix + fail-closed validation
+	@echo   make formal-top-baseline Validate Phase 3A.2 baseline, tags and frozen RTL
+	@echo   make formal-top-check Complete Phase 3A.2 top-level formal matrix + fail-closed validation
 
 check: repository-check test toolchain-python
 
@@ -72,3 +74,9 @@ formal-fifo-cover:
 
 formal-fifo-check:
 	$(PYTHON) scripts/run_phase3a_fifo_formal.py --mode all
+
+formal-top-baseline:
+	$(PYTHON) scripts/run_phase3a_top_formal.py --baseline-check
+
+formal-top-check:
+	$(PYTHON) scripts/run_phase3a_top_formal.py --all

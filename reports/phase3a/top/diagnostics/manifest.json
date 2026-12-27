@@ -1,0 +1,26 @@
+{
+  "classification": "non-RTL induction-strengthening diagnostic; not an RTL counterexample",
+  "expected_failure_path": "reports/phase3a/top/diagnostics/induction_missing_pointer_bounds_d1/trace_induct.vcd",
+  "files": {
+    "reports/phase3a/top/diagnostics/README.md": {
+      "sha256": "040f042a58df7939db63f9e7c9fde3232dbd4316deaa9f3790976380f01f9ee0",
+      "size_bytes": 1901
+    },
+    "reports/phase3a/top/diagnostics/induction_missing_pointer_bounds_d1/config.sby": {
+      "sha256": "05dd9ec469d8421ed5666f15e409c4f6f4738e4736f111096efa85786bf9a9ae",
+      "size_bytes": 942
+    },
+    "reports/phase3a/top/diagnostics/induction_missing_pointer_bounds_d1/logfile_induction.txt": {
+      "sha256": "8e3fb2917b1af4dbcc34cc0b0da7b0355b6b49913aaa1dea58d24710b7a9695e",
+      "size_bytes": 1493
+    },
+    "reports/phase3a/top/diagnostics/induction_missing_pointer_bounds_d1/trace_induct.vcd": {
+      "sha256": "cead741776f931d53bf49f4aec827bc8adb9abb9181733d548668194e0148ab0",
+      "size_bytes": 61138
+    }
+  },
+  "harness_sha256_after_restore": "77fc478aa5d1855863f874d32223211509246381a8ce9322f455e2070b2d2641",
+  "phase": "3A.2",
+  "sby_result": "UNKNOWN, rc=4: basecase PASS, induction FAIL on TS03_fifo_pointer_count_relation and TS05_fifo_empty_or_full_pointers_equal",
+  "variant": "final v2 harness with only TS11_fifo_read_pointer_bound and TS12_fifo_write_pointer_bound assertion blocks removed"
+}
