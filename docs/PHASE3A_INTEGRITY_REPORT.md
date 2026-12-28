@@ -253,8 +253,10 @@ exploratory probe, not a gate.
 `formal/integrity/integrity_results.py` independently validates the task
 catalog and evidence. For every one of the 19 tasks it checks:
 
-- exact SBY `status` PASS with zero counters; top-level log has a single
-  `DONE (PASS, rc=0)` and no fail/timeout marker;
+- exact SBY `status` PASS with return code zero and a nonnegative elapsed-time
+  field (Sby writes elapsed process seconds there on POSIX and zero on
+  Windows); top-level log has a single `DONE (PASS, rc=0)` and no fail/timeout
+  marker;
 - exact JUnit XML suite/name/package/property metadata, exactly one build
   record, every expected assertion and cover ID exactly once, normalized
   duplicates rejected, allowed per-testcase state children only, and
@@ -279,8 +281,8 @@ counts, missing cover trace attrs, mismatched VCD hash, missing cover witness
 path, wrong/extra/missing cutpoint, nonzero `bvmul`, timeout/unknown/nonzero
 SBY status, missing task, non-PASS task status, contradictory aggregate
 counts, failed/errored property records, instrumentation DUT-hit failure, and
-tampered manifest hashes. **25 new negative validator tests pass**; the full
-local `python -m pytest` summary is **188 passed in 2.59 s**.
+tampered manifest hashes. **32 new negative validator tests pass**; the full
+local `python -m pytest` summary is **195 passed in 2.07 s**.
 
 The curated log/XML copies are sanitized (`hostname` normalized, workspace
 root replaced) after the raw evidence has been parsed and validated. Raw

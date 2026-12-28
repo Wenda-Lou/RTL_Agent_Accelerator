@@ -224,10 +224,21 @@ def sha256_file(path: Path) -> str:
 
 
 def parse_sby_status(text: str) -> tuple[dict[str, Any], list[str]]:
-    """Parse the small Sby status file; anything except PASS 0 0 is rejected."""
+    """Parse Sby's '<status> <returncode> <total_time>' status file.
+
+    The pinned Sby launcher writes total process time in the third field; it
+    is nonzero on POSIX and zero on Windows. Only PASS with return code zero
+    and a nonnegative integer elapsed field is valid.
+    """
     errors: list[str] = []
     lines = [line.strip() for line in text.splitlines() if line.strip()]
-    detail: dict[str, Any] = {"tokens": [], "status": None, "ok": False}
+    detail: dict[str, Any] = {
+        "tokens": [],
+        "status": None,
+        "returncode": None,
+        "elapsed_seconds": None,
+        "ok": False,
+    }
     if len(lines) != 1:
         errors.append(f"sby status must contain exactly one nonempty line, found {len(lines)}")
     tokens = lines[0].split() if lines else []
@@ -235,10 +246,15 @@ def parse_sby_status(text: str) -> tuple[dict[str, Any], list[str]]:
     detail["status"] = tokens[0] if tokens else None
     if detail["status"] != "PASS":
         errors.append(f"sby status is {detail['status']!r}, expected 'PASS'")
-    if len(tokens) != 3 or any(
-        not token.isdigit() or int(token) != 0 for token in tokens[1:]
-    ):
-        errors.append(f"sby status counters are not zero: {tokens!r}")
+    if len(tokens) != 3 or not all(token.isdigit() for token in tokens[1:]):
+        errors.append(
+            f"sby status must be '<status> <returncode> <elapsed seconds>': {tokens!r}"
+        )
+    else:
+        detail["returncode"] = int(tokens[1])
+        detail["elapsed_seconds"] = int(tokens[2])
+        if detail["returncode"] != 0:
+            errors.append(f"sby status return code is {detail['returncode']}, expected 0")
     detail["ok"] = not errors
     return detail, errors
 

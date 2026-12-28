@@ -151,11 +151,33 @@ def test_failed_or_errored_property_is_rejected() -> None:
     assert any("assertion A1 is error in bmc mode" in error for error in errors)
 
 
-@pytest.mark.parametrize("text", ["TIMEOUT\n", "UNKNOWN\n", "FAIL 0 0\n", "PASS 0 1\n"])
+@pytest.mark.parametrize(
+    "text",
+    [
+        "TIMEOUT\n",
+        "UNKNOWN\n",
+        "FAIL 0 0\n",
+        "PASS 1 0\n",
+        "PASS 0 -1\n",
+        "PASS 0\n",
+        "PASS 0 nope\n",
+        "PASS 0 7 9\n",
+    ],
+)
 def test_timeout_unknown_or_nonzero_sby_status_is_rejected(text: str) -> None:
     detail, errors = formal.parse_sby_status(text)
     assert errors
     assert detail["ok"] is False
+
+
+@pytest.mark.parametrize("elapsed", ["0", "7", "45"])
+def test_valid_sby_pass_accepts_platform_elapsed_time_field(elapsed: str) -> None:
+    detail, errors = formal.parse_sby_status(f"PASS 0 {elapsed}\n")
+    assert errors == []
+    assert detail["ok"] is True
+    assert detail["status"] == "PASS"
+    assert detail["returncode"] == 0
+    assert detail["elapsed_seconds"] == int(elapsed)
 
 
 def test_complete_real_stage_b_summary_validates(good_summary: dict[str, Any]) -> None:
