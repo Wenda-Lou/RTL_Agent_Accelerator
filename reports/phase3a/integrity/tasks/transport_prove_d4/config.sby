@@ -1,0 +1,28 @@
+# Phase 3A.3 Strategy C transport proof (approved blocking gate).
+# The four actual RTL lane_product nets are cut free after flattening.  The
+# checker records those cut values at tracked acceptance and proves that the
+# eventual out_data equals their independently written wide signed sum.
+# The standalone comb_integrity proof supplies the missing lane equivalence.
+
+[options]
+# Depth-specific approved caps are selected by explicit per-task tags below.
+mode prove
+depth 20
+timeout 240
+
+[engines]
+smtbmc z3
+
+[script]
+read_slang --formal --top top_integrity_formal -DTRANSPORT_ONLY -G FIFO_DEPTH=4 sync_fifo.sv int8_multiply_lanes.sv dot_product_add_tree.sv dot_product_top.sv top_integrity_formal.sv
+prep -flatten -top top_integrity_formal
+tee -o cutpoints.txt select -list w:dut.lane_product*
+cutpoint w:dut.lane_product*
+opt_clean
+
+[files]
+rtl/sync_fifo.sv
+rtl/int8_multiply_lanes.sv
+rtl/dot_product_add_tree.sv
+rtl/dot_product_top.sv
+formal/integrity/top_integrity_formal.sv

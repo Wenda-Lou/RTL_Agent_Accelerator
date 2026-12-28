@@ -1,0 +1,208 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+<testsuite timestamp="2026-12-28T01:43:25" hostname="host" package="top_transport" id="0" name="cover_d3" tests="34" errors="0" failures="0" time="0" skipped="23">
+<properties>
+<property name="os" value="Windows"/>
+<property name="expect" value="PASS"/>
+<property name="status" value="PASS"/>
+</properties>
+<testcase classname="cover_d3" name="build execution" time="0">
+</testcase>
+<testcase classname="cover_d3" name="Property COVER in top_integrity_formal at top_integrity_formal.sv:452.17-454.52" time="0" type="COVER" location="top_integrity_formal.sv:452.17-454.52" id="CV_T01_tracked_delivery_zero_ahead" tracefile="engine_0\trace0.vcd">
+</testcase>
+<testcase classname="cover_d3" name="Property COVER in top_integrity_formal at top_integrity_formal.sv:455.17-456.79" time="0" type="COVER" location="top_integrity_formal.sv:455.17-456.79" id="CV_T02_tracked_at_max_ahead" tracefile="engine_0\trace4.vcd">
+</testcase>
+<testcase classname="cover_d3" name="Property COVER in top_integrity_formal at top_integrity_formal.sv:457.17-459.75" time="0" type="COVER" location="top_integrity_formal.sv:457.17-459.75" id="CV_T03_tracked_delivery_after_max_ahead" tracefile="engine_0\trace8.vcd">
+</testcase>
+<testcase classname="cover_d3" name="Property COVER in top_integrity_formal at top_integrity_formal.sv:460.17-462.81" time="0" type="COVER" location="top_integrity_formal.sv:460.17-462.81" id="CV_T04_tracked_accept_full_fifo_simultaneous_pop" tracefile="engine_0\trace2.vcd">
+</testcase>
+<testcase classname="cover_d3" name="Property COVER in top_integrity_formal at top_integrity_formal.sv:463.17-465.56" time="0" type="COVER" location="top_integrity_formal.sv:463.17-465.56" id="CV_T05_tracked_pushed_at_last_addr" tracefile="engine_0\trace5.vcd">
+</testcase>
+<testcase classname="cover_d3" name="Property COVER in top_integrity_formal at top_integrity_formal.sv:466.17-468.75" time="0" type="COVER" location="top_integrity_formal.sv:466.17-468.75" id="CV_T06_tracked_popped_after_wrap" tracefile="engine_0\trace5.vcd">
+</testcase>
+<testcase classname="cover_d3" name="Property COVER in top_integrity_formal at top_integrity_formal.sv:469.17-471.52" time="0" type="COVER" location="top_integrity_formal.sv:469.17-471.52" id="CV_T07_tracked_two_consecutive_global_stalls" tracefile="engine_0\trace7.vcd">
+</testcase>
+<testcase classname="cover_d3" name="Property COVER in top_integrity_formal at top_integrity_formal.sv:472.17-474.83" time="0" type="COVER" location="top_integrity_formal.sv:472.17-474.83" id="CV_T08_tracked_delivered_after_two_output_stalls" tracefile="engine_0\trace3.vcd">
+</testcase>
+<testcase classname="cover_d3" name="Property COVER in top_integrity_formal at top_integrity_formal.sv:475.17-478.66" time="0" type="COVER" location="top_integrity_formal.sv:475.17-478.66" id="CV_T09_tracked_delivery_65536" tracefile="engine_0\trace1.vcd">
+</testcase>
+<testcase classname="cover_d3" name="Property COVER in top_integrity_formal at top_integrity_formal.sv:479.17-482.66" time="0" type="COVER" location="top_integrity_formal.sv:479.17-482.66" id="CV_T10_tracked_delivery_minus65024" tracefile="engine_0\trace0.vcd">
+</testcase>
+<testcase classname="cover_d3" name="Property COVER in top_integrity_formal at top_integrity_formal.sv:483.17-484.73" time="0" type="COVER" location="top_integrity_formal.sv:483.17-484.73" id="CV_T11_tracking_cancelled_occupied_reset_then_delivery" tracefile="engine_0\trace6.vcd">
+</testcase>
+<testcase classname="cover_d3" name="Property ASSERT in top_integrity_formal at top_integrity_formal.sv:316.13-319.67" time="0" type="ASSERT" location="top_integrity_formal.sv:316.13-319.67" id="C_T05_sum_comb_matches_reference_sum">
+<skipped />
+</testcase>
+<testcase classname="cover_d3" name="Property ASSERT in top_integrity_formal at top_integrity_formal.sv:332.21-336.71" time="0" type="ASSERT" location="top_integrity_formal.sv:332.21-336.71" id="E01_transport_output_payload">
+<skipped />
+</testcase>
+<testcase classname="cover_d3" name="Property ASSERT in top_integrity_formal at top_integrity_formal.sv:347.17-348.56" time="0" type="ASSERT" location="top_integrity_formal.sv:347.17-348.56" id="E02_tracked_ahead_lt_ghost">
+<skipped />
+</testcase>
+<testcase classname="cover_d3" name="Property ASSERT in top_integrity_formal at top_integrity_formal.sv:351.17-352.65" time="0" type="ASSERT" location="top_integrity_formal.sv:351.17-352.65" id="E03_reset_ends_tracking">
+<skipped />
+</testcase>
+<testcase classname="cover_d3" name="Property ASSERT in top_integrity_formal at top_integrity_formal.sv:356.13-360.61" time="0" type="ASSERT" location="top_integrity_formal.sv:356.13-360.61" id="S_T01_ghost_conservation">
+<skipped />
+</testcase>
+<testcase classname="cover_d3" name="Property ASSERT in top_integrity_formal at top_integrity_formal.sv:361.13-362.60" time="0" type="ASSERT" location="top_integrity_formal.sv:361.13-362.60" id="S_T02_ghost_capacity_bound">
+<skipped />
+</testcase>
+<testcase classname="cover_d3" name="Property ASSERT in top_integrity_formal at top_integrity_formal.sv:363.13-364.63" time="0" type="ASSERT" location="top_integrity_formal.sv:363.13-364.63" id="S_T03_no_output_without_outstanding">
+<skipped />
+</testcase>
+<testcase classname="cover_d3" name="Property ASSERT in top_integrity_formal at top_integrity_formal.sv:365.13-366.59" time="0" type="ASSERT" location="top_integrity_formal.sv:365.13-366.59" id="S_T04_ghost_next_in_range">
+<skipped />
+</testcase>
+<testcase classname="cover_d3" name="Property ASSERT in top_integrity_formal at top_integrity_formal.sv:371.17-374.68" time="0" type="ASSERT" location="top_integrity_formal.sv:371.17-374.68" id="S_T05_tracked_fifo_recorded_value">
+<skipped />
+</testcase>
+<testcase classname="cover_d3" name="Property ASSERT in top_integrity_formal at top_integrity_formal.sv:383.21-386.69" time="0" type="ASSERT" location="top_integrity_formal.sv:383.21-386.69" id="S_T06_tracked_stage2_recorded_value">
+<skipped />
+</testcase>
+<testcase classname="cover_d3" name="Property ASSERT in top_integrity_formal at top_integrity_formal.sv:395.21-396.73" time="0" type="ASSERT" location="top_integrity_formal.sv:395.21-396.73" id="S_T07_tracked_stage1_recorded_lane0">
+<skipped />
+</testcase>
+<testcase classname="cover_d3" name="Property ASSERT in top_integrity_formal at top_integrity_formal.sv:397.21-398.73" time="0" type="ASSERT" location="top_integrity_formal.sv:397.21-398.73" id="S_T07_tracked_stage1_recorded_lane1">
+<skipped />
+</testcase>
+<testcase classname="cover_d3" name="Property ASSERT in top_integrity_formal at top_integrity_formal.sv:399.21-400.73" time="0" type="ASSERT" location="top_integrity_formal.sv:399.21-400.73" id="S_T07_tracked_stage1_recorded_lane2">
+<skipped />
+</testcase>
+<testcase classname="cover_d3" name="Property ASSERT in top_integrity_formal at top_integrity_formal.sv:401.21-402.73" time="0" type="ASSERT" location="top_integrity_formal.sv:401.21-402.73" id="S_T07_tracked_stage1_recorded_lane3">
+<skipped />
+</testcase>
+<testcase classname="cover_d3" name="Property ASSERT in top_integrity_formal at top_integrity_formal.sv:393.17-393.71" time="0" type="ASSERT" location="top_integrity_formal.sv:393.17-393.71" id="S_T07_tracked_stage1_valid">
+<skipped />
+</testcase>
+<testcase classname="cover_d3" name="Property ASSERT in top_integrity_formal at top_integrity_formal.sv:415.17-416.71" time="0" type="ASSERT" location="top_integrity_formal.sv:415.17-416.71" id="S_T08_tracked_within_total_occupancy">
+<skipped />
+</testcase>
+<testcase classname="cover_d3" name="Property ASSERT in top_integrity_formal at top_integrity_formal.sv:432.13-432.81" time="0" type="ASSERT" location="top_integrity_formal.sv:432.13-432.81" id="S_TF01_fifo_count_bound">
+<skipped />
+</testcase>
+<testcase classname="cover_d3" name="Property ASSERT in top_integrity_formal at top_integrity_formal.sv:433.13-434.87" time="0" type="ASSERT" location="top_integrity_formal.sv:433.13-434.87" id="S_TF02_fifo_pointer_count_relation">
+<skipped />
+</testcase>
+<testcase classname="cover_d3" name="Property ASSERT in top_integrity_formal at top_integrity_formal.sv:435.13-435.90" time="0" type="ASSERT" location="top_integrity_formal.sv:435.13-435.90" id="S_TF03_fifo_read_pointer_bound">
+<skipped />
+</testcase>
+<testcase classname="cover_d3" name="Property ASSERT in top_integrity_formal at top_integrity_formal.sv:436.13-436.92" time="0" type="ASSERT" location="top_integrity_formal.sv:436.13-436.92" id="S_TF04_fifo_write_pointer_bound">
+<skipped />
+</testcase>
+<testcase classname="cover_d3" name="Property ASSERT in top_integrity_formal at top_integrity_formal.sv:437.13-439.68" time="0" type="ASSERT" location="top_integrity_formal.sv:437.13-439.68" id="S_TF05_fifo_partial_pointers_differ">
+<skipped />
+</testcase>
+<testcase classname="cover_d3" name="Property ASSERT in top_integrity_formal at top_integrity_formal.sv:440.13-442.68" time="0" type="ASSERT" location="top_integrity_formal.sv:440.13-442.68" id="S_TF06_fifo_empty_full_pointers_equal">
+<skipped />
+</testcase>
+<testcase classname="cover_d3" name="Property ASSERT in top_integrity_formal at top_integrity_formal.sv:443.13-444.82" time="0" type="ASSERT" location="top_integrity_formal.sv:443.13-444.82" id="S_TF07_fifo_out_data_is_head">
+<skipped />
+</testcase>
+<system-out>SBY  1:43:24 [reports/generated/phase3a/integrity/jobs/all/tasks/transport_cover_d3] Removing directory '<workspace>\reports\generated\phase3a\integrity\jobs\all\tasks\transport_cover_d3'.
+SBY  1:43:24 [reports/generated/phase3a/integrity/jobs/all/tasks/transport_cover_d3] Copy '<workspace>\rtl\sync_fifo.sv' to '<workspace>\reports\generated\phase3a\integrity\jobs\all\tasks\transport_cover_d3\src\sync_fifo.sv'.
+SBY  1:43:24 [reports/generated/phase3a/integrity/jobs/all/tasks/transport_cover_d3] Copy '<workspace>\rtl\int8_multiply_lanes.sv' to '<workspace>\reports\generated\phase3a\integrity\jobs\all\tasks\transport_cover_d3\src\int8_multiply_lanes.sv'.
+SBY  1:43:24 [reports/generated/phase3a/integrity/jobs/all/tasks/transport_cover_d3] Copy '<workspace>\rtl\dot_product_add_tree.sv' to '<workspace>\reports\generated\phase3a\integrity\jobs\all\tasks\transport_cover_d3\src\dot_product_add_tree.sv'.
+SBY  1:43:24 [reports/generated/phase3a/integrity/jobs/all/tasks/transport_cover_d3] Copy '<workspace>\rtl\dot_product_top.sv' to '<workspace>\reports\generated\phase3a\integrity\jobs\all\tasks\transport_cover_d3\src\dot_product_top.sv'.
+SBY  1:43:24 [reports/generated/phase3a/integrity/jobs/all/tasks/transport_cover_d3] Copy '<workspace>\formal\integrity\top_integrity_formal.sv' to '<workspace>\reports\generated\phase3a\integrity\jobs\all\tasks\transport_cover_d3\src\top_integrity_formal.sv'.
+SBY  1:43:24 [reports/generated/phase3a/integrity/jobs/all/tasks/transport_cover_d3] engine_0: smtbmc z3
+SBY  1:43:24 [reports/generated/phase3a/integrity/jobs/all/tasks/transport_cover_d3] base: starting process &quot;cd reports/generated/phase3a/integrity/jobs/all/tasks/transport_cover_d3/src&amp; yosys -ql ../model/design.log ../model/design.ys&quot;
+SBY  1:43:24 [reports/generated/phase3a/integrity/jobs/all/tasks/transport_cover_d3] base: finished (returncode=0)
+SBY  1:43:24 [reports/generated/phase3a/integrity/jobs/all/tasks/transport_cover_d3] prep: starting process &quot;cd reports/generated/phase3a/integrity/jobs/all/tasks/transport_cover_d3/model&amp; yosys -ql design_prep.log design_prep.ys&quot;
+SBY  1:43:24 [reports/generated/phase3a/integrity/jobs/all/tasks/transport_cover_d3] prep: finished (returncode=0)
+SBY  1:43:24 [reports/generated/phase3a/integrity/jobs/all/tasks/transport_cover_d3] smt2: starting process &quot;cd reports/generated/phase3a/integrity/jobs/all/tasks/transport_cover_d3/model&amp; yosys -ql design_smt2.log design_smt2.ys&quot;
+SBY  1:43:24 [reports/generated/phase3a/integrity/jobs/all/tasks/transport_cover_d3] smt2: finished (returncode=0)
+SBY  1:43:24 [reports/generated/phase3a/integrity/jobs/all/tasks/transport_cover_d3] engine_0: starting process &quot;cd reports/generated/phase3a/integrity/jobs/all/tasks/transport_cover_d3&amp; yosys-smtbmc -s z3 --presat -c --noprogress -t 50  --append 0 --dump-vcd engine_0/trace%.vcd --dump-yw engine_0/trace%.yw --dump-vlogtb engine_0/trace%_tb.v --dump-smtc engine_0/trace%.smtc model/design_smt2.smt2&quot;
+SBY  1:43:24 [reports/generated/phase3a/integrity/jobs/all/tasks/transport_cover_d3] engine_0: ##   0:00:00  Solver: z3
+SBY  1:43:24 [reports/generated/phase3a/integrity/jobs/all/tasks/transport_cover_d3] engine_0: ##   0:00:00  Checking cover reachability in step 0..
+SBY  1:43:24 [reports/generated/phase3a/integrity/jobs/all/tasks/transport_cover_d3] engine_0: ##   0:00:00  Checking cover reachability in step 1..
+SBY  1:43:24 [reports/generated/phase3a/integrity/jobs/all/tasks/transport_cover_d3] engine_0: ##   0:00:00  Checking cover reachability in step 2..
+SBY  1:43:24 [reports/generated/phase3a/integrity/jobs/all/tasks/transport_cover_d3] engine_0: ##   0:00:00  Checking cover reachability in step 3..
+SBY  1:43:24 [reports/generated/phase3a/integrity/jobs/all/tasks/transport_cover_d3] engine_0: ##   0:00:00  Checking cover reachability in step 4..
+SBY  1:43:24 [reports/generated/phase3a/integrity/jobs/all/tasks/transport_cover_d3] engine_0: ##   0:00:00  Checking cover reachability in step 5..
+SBY  1:43:24 [reports/generated/phase3a/integrity/jobs/all/tasks/transport_cover_d3] engine_0: ##   0:00:00  Reached cover statement in step 5 at top_integrity_formal: CV_T01_tracked_delivery_zero_ahead
+SBY  1:43:24 [reports/generated/phase3a/integrity/jobs/all/tasks/transport_cover_d3] engine_0: ##   0:00:00  Reached cover statement in step 5 at top_integrity_formal: CV_T10_tracked_delivery_minus65024
+SBY  1:43:24 [reports/generated/phase3a/integrity/jobs/all/tasks/transport_cover_d3] engine_0: ##   0:00:00  Writing trace to VCD file: engine_0/trace0.vcd
+SBY  1:43:24 [reports/generated/phase3a/integrity/jobs/all/tasks/transport_cover_d3] engine_0: ##   0:00:00  Writing trace to Verilog testbench: engine_0/trace0_tb.v
+SBY  1:43:24 [reports/generated/phase3a/integrity/jobs/all/tasks/transport_cover_d3] engine_0: ##   0:00:00  Writing trace to constraints file: engine_0/trace0.smtc
+SBY  1:43:24 [reports/generated/phase3a/integrity/jobs/all/tasks/transport_cover_d3] engine_0: ##   0:00:00  Writing trace to Yosys witness file: engine_0/trace0.yw
+SBY  1:43:24 [reports/generated/phase3a/integrity/jobs/all/tasks/transport_cover_d3] engine_0: ##   0:00:00  Checking cover reachability in step 5..
+SBY  1:43:24 [reports/generated/phase3a/integrity/jobs/all/tasks/transport_cover_d3] engine_0: ##   0:00:00  Reached cover statement in step 5 at top_integrity_formal: CV_T09_tracked_delivery_65536
+SBY  1:43:24 [reports/generated/phase3a/integrity/jobs/all/tasks/transport_cover_d3] engine_0: ##   0:00:00  Writing trace to VCD file: engine_0/trace1.vcd
+SBY  1:43:24 [reports/generated/phase3a/integrity/jobs/all/tasks/transport_cover_d3] engine_0: ##   0:00:00  Writing trace to Verilog testbench: engine_0/trace1_tb.v
+SBY  1:43:24 [reports/generated/phase3a/integrity/jobs/all/tasks/transport_cover_d3] engine_0: ##   0:00:00  Writing trace to constraints file: engine_0/trace1.smtc
+SBY  1:43:24 [reports/generated/phase3a/integrity/jobs/all/tasks/transport_cover_d3] engine_0: ##   0:00:00  Writing trace to Yosys witness file: engine_0/trace1.yw
+SBY  1:43:24 [reports/generated/phase3a/integrity/jobs/all/tasks/transport_cover_d3] engine_0: ##   0:00:00  Checking cover reachability in step 5..
+SBY  1:43:24 [reports/generated/phase3a/integrity/jobs/all/tasks/transport_cover_d3] engine_0: ##   0:00:00  Checking cover reachability in step 6..
+SBY  1:43:24 [reports/generated/phase3a/integrity/jobs/all/tasks/transport_cover_d3] engine_0: ##   0:00:00  Checking cover reachability in step 7..
+SBY  1:43:24 [reports/generated/phase3a/integrity/jobs/all/tasks/transport_cover_d3] engine_0: ##   0:00:00  Reached cover statement in step 7 at top_integrity_formal: CV_T04_tracked_accept_full_fifo_simultaneous_pop
+SBY  1:43:24 [reports/generated/phase3a/integrity/jobs/all/tasks/transport_cover_d3] engine_0: ##   0:00:00  Writing trace to VCD file: engine_0/trace2.vcd
+SBY  1:43:24 [reports/generated/phase3a/integrity/jobs/all/tasks/transport_cover_d3] engine_0: ##   0:00:00  Writing trace to Verilog testbench: engine_0/trace2_tb.v
+SBY  1:43:24 [reports/generated/phase3a/integrity/jobs/all/tasks/transport_cover_d3] engine_0: ##   0:00:00  Writing trace to constraints file: engine_0/trace2.smtc
+SBY  1:43:24 [reports/generated/phase3a/integrity/jobs/all/tasks/transport_cover_d3] engine_0: ##   0:00:00  Writing trace to Yosys witness file: engine_0/trace2.yw
+SBY  1:43:24 [reports/generated/phase3a/integrity/jobs/all/tasks/transport_cover_d3] engine_0: ##   0:00:00  Checking cover reachability in step 7..
+SBY  1:43:24 [reports/generated/phase3a/integrity/jobs/all/tasks/transport_cover_d3] engine_0: ##   0:00:00  Reached cover statement in step 7 at top_integrity_formal: CV_T08_tracked_delivered_after_two_output_stalls
+SBY  1:43:24 [reports/generated/phase3a/integrity/jobs/all/tasks/transport_cover_d3] engine_0: ##   0:00:00  Writing trace to VCD file: engine_0/trace3.vcd
+SBY  1:43:24 [reports/generated/phase3a/integrity/jobs/all/tasks/transport_cover_d3] engine_0: ##   0:00:00  Writing trace to Verilog testbench: engine_0/trace3_tb.v
+SBY  1:43:24 [reports/generated/phase3a/integrity/jobs/all/tasks/transport_cover_d3] engine_0: ##   0:00:00  Writing trace to constraints file: engine_0/trace3.smtc
+SBY  1:43:24 [reports/generated/phase3a/integrity/jobs/all/tasks/transport_cover_d3] engine_0: ##   0:00:00  Writing trace to Yosys witness file: engine_0/trace3.yw
+SBY  1:43:24 [reports/generated/phase3a/integrity/jobs/all/tasks/transport_cover_d3] engine_0: ##   0:00:00  Checking cover reachability in step 7..
+SBY  1:43:24 [reports/generated/phase3a/integrity/jobs/all/tasks/transport_cover_d3] engine_0: ##   0:00:00  Reached cover statement in step 7 at top_integrity_formal: CV_T02_tracked_at_max_ahead
+SBY  1:43:24 [reports/generated/phase3a/integrity/jobs/all/tasks/transport_cover_d3] engine_0: ##   0:00:00  Writing trace to VCD file: engine_0/trace4.vcd
+SBY  1:43:24 [reports/generated/phase3a/integrity/jobs/all/tasks/transport_cover_d3] engine_0: ##   0:00:00  Writing trace to Verilog testbench: engine_0/trace4_tb.v
+SBY  1:43:24 [reports/generated/phase3a/integrity/jobs/all/tasks/transport_cover_d3] engine_0: ##   0:00:00  Writing trace to constraints file: engine_0/trace4.smtc
+SBY  1:43:24 [reports/generated/phase3a/integrity/jobs/all/tasks/transport_cover_d3] engine_0: ##   0:00:00  Writing trace to Yosys witness file: engine_0/trace4.yw
+SBY  1:43:24 [reports/generated/phase3a/integrity/jobs/all/tasks/transport_cover_d3] engine_0: ##   0:00:00  Checking cover reachability in step 7..
+SBY  1:43:24 [reports/generated/phase3a/integrity/jobs/all/tasks/transport_cover_d3] engine_0: ##   0:00:00  Reached cover statement in step 7 at top_integrity_formal: CV_T05_tracked_pushed_at_last_addr
+SBY  1:43:24 [reports/generated/phase3a/integrity/jobs/all/tasks/transport_cover_d3] engine_0: ##   0:00:00  Reached cover statement in step 7 at top_integrity_formal: CV_T06_tracked_popped_after_wrap
+SBY  1:43:24 [reports/generated/phase3a/integrity/jobs/all/tasks/transport_cover_d3] engine_0: ##   0:00:00  Writing trace to VCD file: engine_0/trace5.vcd
+SBY  1:43:24 [reports/generated/phase3a/integrity/jobs/all/tasks/transport_cover_d3] engine_0: ##   0:00:00  Writing trace to Verilog testbench: engine_0/trace5_tb.v
+SBY  1:43:24 [reports/generated/phase3a/integrity/jobs/all/tasks/transport_cover_d3] engine_0: ##   0:00:00  Writing trace to constraints file: engine_0/trace5.smtc
+SBY  1:43:24 [reports/generated/phase3a/integrity/jobs/all/tasks/transport_cover_d3] engine_0: ##   0:00:00  Writing trace to Yosys witness file: engine_0/trace5.yw
+SBY  1:43:24 [reports/generated/phase3a/integrity/jobs/all/tasks/transport_cover_d3] engine_0: ##   0:00:00  Checking cover reachability in step 7..
+SBY  1:43:24 [reports/generated/phase3a/integrity/jobs/all/tasks/transport_cover_d3] engine_0: ##   0:00:00  Checking cover reachability in step 8..
+SBY  1:43:24 [reports/generated/phase3a/integrity/jobs/all/tasks/transport_cover_d3] engine_0: ##   0:00:00  Reached cover statement in step 8 at top_integrity_formal: CV_T11_tracking_cancelled_occupied_reset_then_delivery
+SBY  1:43:24 [reports/generated/phase3a/integrity/jobs/all/tasks/transport_cover_d3] engine_0: ##   0:00:00  Writing trace to VCD file: engine_0/trace6.vcd
+SBY  1:43:24 [reports/generated/phase3a/integrity/jobs/all/tasks/transport_cover_d3] engine_0: ##   0:00:00  Writing trace to Verilog testbench: engine_0/trace6_tb.v
+SBY  1:43:24 [reports/generated/phase3a/integrity/jobs/all/tasks/transport_cover_d3] engine_0: ##   0:00:00  Writing trace to constraints file: engine_0/trace6.smtc
+SBY  1:43:24 [reports/generated/phase3a/integrity/jobs/all/tasks/transport_cover_d3] engine_0: ##   0:00:00  Writing trace to Yosys witness file: engine_0/trace6.yw
+SBY  1:43:24 [reports/generated/phase3a/integrity/jobs/all/tasks/transport_cover_d3] engine_0: ##   0:00:00  Checking cover reachability in step 8..
+SBY  1:43:24 [reports/generated/phase3a/integrity/jobs/all/tasks/transport_cover_d3] engine_0: ##   0:00:00  Reached cover statement in step 8 at top_integrity_formal: CV_T07_tracked_two_consecutive_global_stalls
+SBY  1:43:24 [reports/generated/phase3a/integrity/jobs/all/tasks/transport_cover_d3] engine_0: ##   0:00:00  Writing trace to VCD file: engine_0/trace7.vcd
+SBY  1:43:24 [reports/generated/phase3a/integrity/jobs/all/tasks/transport_cover_d3] engine_0: ##   0:00:00  Writing trace to Verilog testbench: engine_0/trace7_tb.v
+SBY  1:43:24 [reports/generated/phase3a/integrity/jobs/all/tasks/transport_cover_d3] engine_0: ##   0:00:00  Writing trace to constraints file: engine_0/trace7.smtc
+SBY  1:43:24 [reports/generated/phase3a/integrity/jobs/all/tasks/transport_cover_d3] engine_0: ##   0:00:00  Writing trace to Yosys witness file: engine_0/trace7.yw
+SBY  1:43:24 [reports/generated/phase3a/integrity/jobs/all/tasks/transport_cover_d3] engine_0: ##   0:00:00  Checking cover reachability in step 8..
+SBY  1:43:24 [reports/generated/phase3a/integrity/jobs/all/tasks/transport_cover_d3] engine_0: ##   0:00:00  Checking cover reachability in step 9..
+SBY  1:43:24 [reports/generated/phase3a/integrity/jobs/all/tasks/transport_cover_d3] engine_0: ##   0:00:00  Checking cover reachability in step 10..
+SBY  1:43:24 [reports/generated/phase3a/integrity/jobs/all/tasks/transport_cover_d3] engine_0: ##   0:00:00  Checking cover reachability in step 11..
+SBY  1:43:24 [reports/generated/phase3a/integrity/jobs/all/tasks/transport_cover_d3] engine_0: ##   0:00:00  Reached cover statement in step 11 at top_integrity_formal: CV_T03_tracked_delivery_after_max_ahead
+SBY  1:43:24 [reports/generated/phase3a/integrity/jobs/all/tasks/transport_cover_d3] engine_0: ##   0:00:00  Writing trace to VCD file: engine_0/trace8.vcd
+SBY  1:43:24 [reports/generated/phase3a/integrity/jobs/all/tasks/transport_cover_d3] engine_0: ##   0:00:00  Writing trace to Verilog testbench: engine_0/trace8_tb.v
+SBY  1:43:24 [reports/generated/phase3a/integrity/jobs/all/tasks/transport_cover_d3] engine_0: ##   0:00:00  Writing trace to constraints file: engine_0/trace8.smtc
+SBY  1:43:24 [reports/generated/phase3a/integrity/jobs/all/tasks/transport_cover_d3] engine_0: ##   0:00:00  Writing trace to Yosys witness file: engine_0/trace8.yw
+SBY  1:43:24 [reports/generated/phase3a/integrity/jobs/all/tasks/transport_cover_d3] engine_0: ##   0:00:00  Status: passed
+SBY  1:43:25 [reports/generated/phase3a/integrity/jobs/all/tasks/transport_cover_d3] engine_0: finished (returncode=0)
+SBY  1:43:25 [reports/generated/phase3a/integrity/jobs/all/tasks/transport_cover_d3] engine_0: Status returned by engine: pass
+SBY  1:43:25 [reports/generated/phase3a/integrity/jobs/all/tasks/transport_cover_d3] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY  1:43:25 [reports/generated/phase3a/integrity/jobs/all/tasks/transport_cover_d3] summary: Elapsed process time unvailable on Windows
+SBY  1:43:25 [reports/generated/phase3a/integrity/jobs/all/tasks/transport_cover_d3] summary: engine_0 (smtbmc z3) returned pass
+SBY  1:43:25 [reports/generated/phase3a/integrity/jobs/all/tasks/transport_cover_d3] summary: cover trace: reports\generated\phase3a\integrity\jobs\all\tasks\transport_cover_d3\engine_0\trace0.vcd
+SBY  1:43:25 [reports/generated/phase3a/integrity/jobs/all/tasks/transport_cover_d3] summary:   reached cover statement top_integrity_formal.CV_T01_tracked_delivery_zero_ahead at top_integrity_formal.sv:452.17-454.52 step 5
+SBY  1:43:25 [reports/generated/phase3a/integrity/jobs/all/tasks/transport_cover_d3] summary:   reached cover statement top_integrity_formal.CV_T10_tracked_delivery_minus65024 at top_integrity_formal.sv:479.17-482.66 step 5
+SBY  1:43:25 [reports/generated/phase3a/integrity/jobs/all/tasks/transport_cover_d3] summary: cover trace: reports\generated\phase3a\integrity\jobs\all\tasks\transport_cover_d3\engine_0\trace1.vcd
+SBY  1:43:25 [reports/generated/phase3a/integrity/jobs/all/tasks/transport_cover_d3] summary:   reached cover statement top_integrity_formal.CV_T09_tracked_delivery_65536 at top_integrity_formal.sv:475.17-478.66 step 5
+SBY  1:43:25 [reports/generated/phase3a/integrity/jobs/all/tasks/transport_cover_d3] summary: cover trace: reports\generated\phase3a\integrity\jobs\all\tasks\transport_cover_d3\engine_0\trace2.vcd
+SBY  1:43:25 [reports/generated/phase3a/integrity/jobs/all/tasks/transport_cover_d3] summary:   reached cover statement top_integrity_formal.CV_T04_tracked_accept_full_fifo_simultaneous_pop at top_integrity_formal.sv:460.17-462.81 step 7
+SBY  1:43:25 [reports/generated/phase3a/integrity/jobs/all/tasks/transport_cover_d3] summary: cover trace: reports\generated\phase3a\integrity\jobs\all\tasks\transport_cover_d3\engine_0\trace3.vcd
+SBY  1:43:25 [reports/generated/phase3a/integrity/jobs/all/tasks/transport_cover_d3] summary:   reached cover statement top_integrity_formal.CV_T08_tracked_delivered_after_two_output_stalls at top_integrity_formal.sv:472.17-474.83 step 7
+SBY  1:43:25 [reports/generated/phase3a/integrity/jobs/all/tasks/transport_cover_d3] summary: cover trace: reports\generated\phase3a\integrity\jobs\all\tasks\transport_cover_d3\engine_0\trace4.vcd
+SBY  1:43:25 [reports/generated/phase3a/integrity/jobs/all/tasks/transport_cover_d3] summary:   reached cover statement top_integrity_formal.CV_T02_tracked_at_max_ahead at top_integrity_formal.sv:455.17-456.79 step 7
+SBY  1:43:25 [reports/generated/phase3a/integrity/jobs/all/tasks/transport_cover_d3] summary: and 4 further traces
+SBY  1:43:25 [reports/generated/phase3a/integrity/jobs/all/tasks/transport_cover_d3] summary: see reports/generated/phase3a/integrity/jobs/all/tasks/transport_cover_d3/PASS for a complete summary
+SBY  1:43:25 [reports/generated/phase3a/integrity/jobs/all/tasks/transport_cover_d3] DONE (PASS, rc=0)
+</system-out>
+<system-err>
+</system-err>
+</testsuite>
+</testsuites>

@@ -1,0 +1,8 @@
+Elapsed clock time [H:MM:SS (secs)]: 0:00:00 (0)
+Elapsed process time unvailable on Windows
+engine_0 (smtbmc z3) returned pass
+cover trace: engine_0\trace0.vcd
+cover trace: engine_0\trace0.yw
+  reached cover statement fifo_ordering_formal.CV_F01_tracking_started at fifo_ordering_formal.sv:198.17-200.69 step 3
+  reached cover statement fifo_ordering_formal.CV_F02_tracked_delivery_at_head at fifo_ordering_formal.sv:201.17-203.52 step 3
+  reached cover statement fifo_ordering_formal.CV_F03_tracked_ahead_max at fifo_ordering_formal.sv:204.17-206.60 step 3

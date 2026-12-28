@@ -1,0 +1,1726 @@
+{
+  "depths": {
+    "fifo_d1": {
+      "alias_connections": {
+        "obs_fifo_count": {
+          "alias_width": 1,
+          "buffer_width": 1,
+          "destination_driver_count": 1,
+          "drivers_ok": true,
+          "expected_width": 1,
+          "ok": true,
+          "source": "dut.count",
+          "source_driver_count": 1,
+          "source_drivers": [
+            "$dff"
+          ],
+          "source_width": 1,
+          "width_ok": true
+        },
+        "obs_fifo_pop": {
+          "alias_width": 1,
+          "buffer_width": 1,
+          "destination_driver_count": 1,
+          "drivers_ok": true,
+          "expected_width": 1,
+          "ok": true,
+          "source": "dut.pop",
+          "source_driver_count": 1,
+          "source_drivers": [
+            "$buf"
+          ],
+          "source_width": 1,
+          "width_ok": true
+        },
+        "obs_fifo_push": {
+          "alias_width": 1,
+          "buffer_width": 1,
+          "destination_driver_count": 1,
+          "drivers_ok": true,
+          "expected_width": 1,
+          "ok": true,
+          "source": "dut.push",
+          "source_driver_count": 1,
+          "source_drivers": [
+            "$buf"
+          ],
+          "source_width": 1,
+          "width_ok": true
+        },
+        "obs_fifo_read_ptr": {
+          "alias_width": 1,
+          "buffer_width": 1,
+          "destination_driver_count": 1,
+          "drivers_ok": true,
+          "expected_width": 1,
+          "ok": true,
+          "source": "dut.read_ptr",
+          "source_driver_count": 1,
+          "source_drivers": [
+            "$dff"
+          ],
+          "source_width": 1,
+          "width_ok": true
+        },
+        "obs_fifo_write_ptr": {
+          "alias_width": 1,
+          "buffer_width": 1,
+          "destination_driver_count": 1,
+          "drivers_ok": true,
+          "expected_width": 1,
+          "ok": true,
+          "source": "dut.write_ptr",
+          "source_driver_count": 1,
+          "source_drivers": [
+            "$dff"
+          ],
+          "source_width": 1,
+          "width_ok": true
+        }
+      },
+      "alias_connections_found": [
+        "$11->dut.out_data",
+        "$1y->dut.out_valid",
+        "$3y->dut.pop",
+        "$46y->ext_push",
+        "$48y->ext_pop",
+        "$50y->trk_sum",
+        "$55y->trk_reduced",
+        "$57y->read_plus_count",
+        "$61y->reduced_write_ptr",
+        "$66y->write_ptr_inc",
+        "$70y->read_ptr_inc",
+        "$7y->dut.in_ready",
+        "$9y->dut.push",
+        "dut.count->obs_fifo_count",
+        "dut.in_ready->in_ready",
+        "dut.out_data->out_data",
+        "dut.out_valid->out_valid",
+        "dut.pop->obs_fifo_pop",
+        "dut.push->obs_fifo_push",
+        "dut.read_ptr->obs_fifo_read_ptr",
+        "dut.write_ptr->obs_fifo_write_ptr",
+        "in_data->dut.in_data",
+        "in_valid->dut.in_valid",
+        "out_ready->dut.out_ready",
+        "rst_n->dut.rst_n"
+      ],
+      "alias_drivers_present": true,
+      "alias_widths_match": true,
+      "all_aliases_connected": true,
+      "artifact": "reports/generated/phase3a/integrity/instrumentation/fifo_d1.il",
+      "auxiliary_history_init_evidence": {
+        "f_past_valid": {
+          "init_value": "1'0",
+          "zero_initialized": true
+        },
+        "f_tracking": {
+          "init_value": "1'0",
+          "zero_initialized": true
+        },
+        "f_trk_ahead": {
+          "init_value": "1'0",
+          "zero_initialized": true
+        },
+        "f_trk_data": {
+          "init_value": "18'000000000000000000",
+          "zero_initialized": true
+        }
+      },
+      "auxiliary_history_initialized_zero": true,
+      "data_width": 18,
+      "depth": 1,
+      "dut_state_dff_count": 3,
+      "errors": [],
+      "expected_alias_count": 5,
+      "expected_memory": {
+        "name": "dut.memory",
+        "size": 1,
+        "width": 18
+      },
+      "formal_only_state_does_not_drive_dut": true,
+      "formal_only_state_reachable_wire_count": 58,
+      "formal_only_state_reached_dut_named_wires": [],
+      "formal_only_state_start_wire_count": 4,
+      "history_guard_initialized_zero": true,
+      "memories": [
+        {
+          "name": "dut.memory",
+          "size": 1,
+          "width": 18
+        }
+      ],
+      "memory_geometry_ok": true,
+      "memory_read_cell_count": 2,
+      "missing_alias_connections": [],
+      "status": "PASS",
+      "unexpected_observation_aliases": []
+    },
+    "fifo_d3": {
+      "alias_connections": {
+        "obs_fifo_count": {
+          "alias_width": 2,
+          "buffer_width": 2,
+          "destination_driver_count": 1,
+          "drivers_ok": true,
+          "expected_width": 2,
+          "ok": true,
+          "source": "dut.count",
+          "source_driver_count": 1,
+          "source_drivers": [
+            "$dff"
+          ],
+          "source_width": 2,
+          "width_ok": true
+        },
+        "obs_fifo_pop": {
+          "alias_width": 1,
+          "buffer_width": 1,
+          "destination_driver_count": 1,
+          "drivers_ok": true,
+          "expected_width": 1,
+          "ok": true,
+          "source": "dut.pop",
+          "source_driver_count": 1,
+          "source_drivers": [
+            "$buf"
+          ],
+          "source_width": 1,
+          "width_ok": true
+        },
+        "obs_fifo_push": {
+          "alias_width": 1,
+          "buffer_width": 1,
+          "destination_driver_count": 1,
+          "drivers_ok": true,
+          "expected_width": 1,
+          "ok": true,
+          "source": "dut.push",
+          "source_driver_count": 1,
+          "source_drivers": [
+            "$buf"
+          ],
+          "source_width": 1,
+          "width_ok": true
+        },
+        "obs_fifo_read_ptr": {
+          "alias_width": 2,
+          "buffer_width": 2,
+          "destination_driver_count": 1,
+          "drivers_ok": true,
+          "expected_width": 2,
+          "ok": true,
+          "source": "dut.read_ptr",
+          "source_driver_count": 1,
+          "source_drivers": [
+            "$dff"
+          ],
+          "source_width": 2,
+          "width_ok": true
+        },
+        "obs_fifo_write_ptr": {
+          "alias_width": 2,
+          "buffer_width": 2,
+          "destination_driver_count": 1,
+          "drivers_ok": true,
+          "expected_width": 2,
+          "ok": true,
+          "source": "dut.write_ptr",
+          "source_driver_count": 1,
+          "source_drivers": [
+            "$dff"
+          ],
+          "source_width": 2,
+          "width_ok": true
+        }
+      },
+      "alias_connections_found": [
+        "$11->dut.out_data",
+        "$1y->dut.out_valid",
+        "$3y->dut.pop",
+        "$46y->ext_push",
+        "$48y->ext_pop",
+        "$50y->trk_sum",
+        "$55y->trk_reduced",
+        "$57y->read_plus_count",
+        "$61y->reduced_write_ptr",
+        "$66y->write_ptr_inc",
+        "$70y->read_ptr_inc",
+        "$7y->dut.in_ready",
+        "$9y->dut.push",
+        "dut.count->obs_fifo_count",
+        "dut.in_ready->in_ready",
+        "dut.out_data->out_data",
+        "dut.out_valid->out_valid",
+        "dut.pop->obs_fifo_pop",
+        "dut.push->obs_fifo_push",
+        "dut.read_ptr->obs_fifo_read_ptr",
+        "dut.write_ptr->obs_fifo_write_ptr",
+        "in_data->dut.in_data",
+        "in_valid->dut.in_valid",
+        "out_ready->dut.out_ready",
+        "rst_n->dut.rst_n"
+      ],
+      "alias_drivers_present": true,
+      "alias_widths_match": true,
+      "all_aliases_connected": true,
+      "artifact": "reports/generated/phase3a/integrity/instrumentation/fifo_d3.il",
+      "auxiliary_history_init_evidence": {
+        "f_past_valid": {
+          "init_value": "1'0",
+          "zero_initialized": true
+        },
+        "f_tracking": {
+          "init_value": "1'0",
+          "zero_initialized": true
+        },
+        "f_trk_ahead": {
+          "init_value": "2'00",
+          "zero_initialized": true
+        },
+        "f_trk_data": {
+          "init_value": "18'000000000000000000",
+          "zero_initialized": true
+        }
+      },
+      "auxiliary_history_initialized_zero": true,
+      "data_width": 18,
+      "depth": 3,
+      "dut_state_dff_count": 3,
+      "errors": [],
+      "expected_alias_count": 5,
+      "expected_memory": {
+        "name": "dut.memory",
+        "size": 3,
+        "width": 18
+      },
+      "formal_only_state_does_not_drive_dut": true,
+      "formal_only_state_reachable_wire_count": 58,
+      "formal_only_state_reached_dut_named_wires": [],
+      "formal_only_state_start_wire_count": 4,
+      "history_guard_initialized_zero": true,
+      "memories": [
+        {
+          "name": "dut.memory",
+          "size": 3,
+          "width": 18
+        }
+      ],
+      "memory_geometry_ok": true,
+      "memory_read_cell_count": 2,
+      "missing_alias_connections": [],
+      "status": "PASS",
+      "unexpected_observation_aliases": []
+    },
+    "fifo_d4": {
+      "alias_connections": {
+        "obs_fifo_count": {
+          "alias_width": 3,
+          "buffer_width": 3,
+          "destination_driver_count": 1,
+          "drivers_ok": true,
+          "expected_width": 3,
+          "ok": true,
+          "source": "dut.count",
+          "source_driver_count": 1,
+          "source_drivers": [
+            "$dff"
+          ],
+          "source_width": 3,
+          "width_ok": true
+        },
+        "obs_fifo_pop": {
+          "alias_width": 1,
+          "buffer_width": 1,
+          "destination_driver_count": 1,
+          "drivers_ok": true,
+          "expected_width": 1,
+          "ok": true,
+          "source": "dut.pop",
+          "source_driver_count": 1,
+          "source_drivers": [
+            "$buf"
+          ],
+          "source_width": 1,
+          "width_ok": true
+        },
+        "obs_fifo_push": {
+          "alias_width": 1,
+          "buffer_width": 1,
+          "destination_driver_count": 1,
+          "drivers_ok": true,
+          "expected_width": 1,
+          "ok": true,
+          "source": "dut.push",
+          "source_driver_count": 1,
+          "source_drivers": [
+            "$buf"
+          ],
+          "source_width": 1,
+          "width_ok": true
+        },
+        "obs_fifo_read_ptr": {
+          "alias_width": 2,
+          "buffer_width": 2,
+          "destination_driver_count": 1,
+          "drivers_ok": true,
+          "expected_width": 2,
+          "ok": true,
+          "source": "dut.read_ptr",
+          "source_driver_count": 1,
+          "source_drivers": [
+            "$dff"
+          ],
+          "source_width": 2,
+          "width_ok": true
+        },
+        "obs_fifo_write_ptr": {
+          "alias_width": 2,
+          "buffer_width": 2,
+          "destination_driver_count": 1,
+          "drivers_ok": true,
+          "expected_width": 2,
+          "ok": true,
+          "source": "dut.write_ptr",
+          "source_driver_count": 1,
+          "source_drivers": [
+            "$dff"
+          ],
+          "source_width": 2,
+          "width_ok": true
+        }
+      },
+      "alias_connections_found": [
+        "$11->dut.out_data",
+        "$1y->dut.out_valid",
+        "$3y->dut.pop",
+        "$46y->ext_push",
+        "$48y->ext_pop",
+        "$50y->trk_sum",
+        "$55y->trk_reduced",
+        "$57y->read_plus_count",
+        "$61y->reduced_write_ptr",
+        "$66y->write_ptr_inc",
+        "$70y->read_ptr_inc",
+        "$7y->dut.in_ready",
+        "$9y->dut.push",
+        "dut.count->obs_fifo_count",
+        "dut.in_ready->in_ready",
+        "dut.out_data->out_data",
+        "dut.out_valid->out_valid",
+        "dut.pop->obs_fifo_pop",
+        "dut.push->obs_fifo_push",
+        "dut.read_ptr->obs_fifo_read_ptr",
+        "dut.write_ptr->obs_fifo_write_ptr",
+        "in_data->dut.in_data",
+        "in_valid->dut.in_valid",
+        "out_ready->dut.out_ready",
+        "rst_n->dut.rst_n"
+      ],
+      "alias_drivers_present": true,
+      "alias_widths_match": true,
+      "all_aliases_connected": true,
+      "artifact": "reports/generated/phase3a/integrity/instrumentation/fifo_d4.il",
+      "auxiliary_history_init_evidence": {
+        "f_past_valid": {
+          "init_value": "1'0",
+          "zero_initialized": true
+        },
+        "f_tracking": {
+          "init_value": "1'0",
+          "zero_initialized": true
+        },
+        "f_trk_ahead": {
+          "init_value": "3'000",
+          "zero_initialized": true
+        },
+        "f_trk_data": {
+          "init_value": "18'000000000000000000",
+          "zero_initialized": true
+        }
+      },
+      "auxiliary_history_initialized_zero": true,
+      "data_width": 18,
+      "depth": 4,
+      "dut_state_dff_count": 3,
+      "errors": [],
+      "expected_alias_count": 5,
+      "expected_memory": {
+        "name": "dut.memory",
+        "size": 4,
+        "width": 18
+      },
+      "formal_only_state_does_not_drive_dut": true,
+      "formal_only_state_reachable_wire_count": 58,
+      "formal_only_state_reached_dut_named_wires": [],
+      "formal_only_state_start_wire_count": 4,
+      "history_guard_initialized_zero": true,
+      "memories": [
+        {
+          "name": "dut.memory",
+          "size": 4,
+          "width": 18
+        }
+      ],
+      "memory_geometry_ok": true,
+      "memory_read_cell_count": 2,
+      "missing_alias_connections": [],
+      "status": "PASS",
+      "unexpected_observation_aliases": []
+    },
+    "top_transport_d1": {
+      "alias_connections": {
+        "obs_advance": {
+          "alias_width": 1,
+          "buffer_width": 1,
+          "destination_driver_count": 1,
+          "drivers_ok": true,
+          "expected_width": 1,
+          "ok": true,
+          "source": "dut.advance",
+          "source_driver_count": 1,
+          "source_drivers": [
+            "$buf"
+          ],
+          "source_width": 1,
+          "width_ok": true
+        },
+        "obs_fifo_count": {
+          "alias_width": 1,
+          "buffer_width": 1,
+          "destination_driver_count": 1,
+          "drivers_ok": true,
+          "expected_width": 1,
+          "ok": true,
+          "source": "dut.u_output_fifo.count",
+          "source_driver_count": 1,
+          "source_drivers": [
+            "$dff"
+          ],
+          "source_width": 1,
+          "width_ok": true
+        },
+        "obs_fifo_in_ready": {
+          "alias_width": 1,
+          "buffer_width": 1,
+          "destination_driver_count": 1,
+          "drivers_ok": true,
+          "expected_width": 1,
+          "ok": true,
+          "source": "dut.u_output_fifo.in_ready",
+          "source_driver_count": 1,
+          "source_drivers": [
+            "$buf"
+          ],
+          "source_width": 1,
+          "width_ok": true
+        },
+        "obs_fifo_read_ptr": {
+          "alias_width": 1,
+          "buffer_width": 1,
+          "destination_driver_count": 1,
+          "drivers_ok": true,
+          "expected_width": 1,
+          "ok": true,
+          "source": "dut.u_output_fifo.read_ptr",
+          "source_driver_count": 1,
+          "source_drivers": [
+            "$dff"
+          ],
+          "source_width": 1,
+          "width_ok": true
+        },
+        "obs_fifo_write_ptr": {
+          "alias_width": 1,
+          "buffer_width": 1,
+          "destination_driver_count": 1,
+          "drivers_ok": true,
+          "expected_width": 1,
+          "ok": true,
+          "source": "dut.u_output_fifo.write_ptr",
+          "source_driver_count": 1,
+          "source_drivers": [
+            "$dff"
+          ],
+          "source_width": 1,
+          "width_ok": true
+        },
+        "obs_lane_product0": {
+          "alias_width": 16,
+          "buffer_width": 16,
+          "destination_driver_count": 1,
+          "drivers_ok": true,
+          "expected_width": 16,
+          "ok": true,
+          "source": "dut.lane_product0",
+          "source_driver_count": 1,
+          "source_drivers": [
+            "$buf"
+          ],
+          "source_width": 16,
+          "width_ok": true
+        },
+        "obs_lane_product1": {
+          "alias_width": 16,
+          "buffer_width": 16,
+          "destination_driver_count": 1,
+          "drivers_ok": true,
+          "expected_width": 16,
+          "ok": true,
+          "source": "dut.lane_product1",
+          "source_driver_count": 1,
+          "source_drivers": [
+            "$buf"
+          ],
+          "source_width": 16,
+          "width_ok": true
+        },
+        "obs_lane_product2": {
+          "alias_width": 16,
+          "buffer_width": 16,
+          "destination_driver_count": 1,
+          "drivers_ok": true,
+          "expected_width": 16,
+          "ok": true,
+          "source": "dut.lane_product2",
+          "source_driver_count": 1,
+          "source_drivers": [
+            "$buf"
+          ],
+          "source_width": 16,
+          "width_ok": true
+        },
+        "obs_lane_product3": {
+          "alias_width": 16,
+          "buffer_width": 16,
+          "destination_driver_count": 1,
+          "drivers_ok": true,
+          "expected_width": 16,
+          "ok": true,
+          "source": "dut.lane_product3",
+          "source_driver_count": 1,
+          "source_drivers": [
+            "$buf"
+          ],
+          "source_width": 16,
+          "width_ok": true
+        },
+        "obs_product0_q": {
+          "alias_width": 16,
+          "buffer_width": 16,
+          "destination_driver_count": 1,
+          "drivers_ok": true,
+          "expected_width": 16,
+          "ok": true,
+          "source": "dut.product0_q",
+          "source_driver_count": 1,
+          "source_drivers": [
+            "$dff"
+          ],
+          "source_width": 16,
+          "width_ok": true
+        },
+        "obs_product1_q": {
+          "alias_width": 16,
+          "buffer_width": 16,
+          "destination_driver_count": 1,
+          "drivers_ok": true,
+          "expected_width": 16,
+          "ok": true,
+          "source": "dut.product1_q",
+          "source_driver_count": 1,
+          "source_drivers": [
+            "$dff"
+          ],
+          "source_width": 16,
+          "width_ok": true
+        },
+        "obs_product2_q": {
+          "alias_width": 16,
+          "buffer_width": 16,
+          "destination_driver_count": 1,
+          "drivers_ok": true,
+          "expected_width": 16,
+          "ok": true,
+          "source": "dut.product2_q",
+          "source_driver_count": 1,
+          "source_drivers": [
+            "$dff"
+          ],
+          "source_width": 16,
+          "width_ok": true
+        },
+        "obs_product3_q": {
+          "alias_width": 16,
+          "buffer_width": 16,
+          "destination_driver_count": 1,
+          "drivers_ok": true,
+          "expected_width": 16,
+          "ok": true,
+          "source": "dut.product3_q",
+          "source_driver_count": 1,
+          "source_drivers": [
+            "$dff"
+          ],
+          "source_width": 16,
+          "width_ok": true
+        },
+        "obs_stage1_valid": {
+          "alias_width": 1,
+          "buffer_width": 1,
+          "destination_driver_count": 1,
+          "drivers_ok": true,
+          "expected_width": 1,
+          "ok": true,
+          "source": "dut.stage1_valid",
+          "source_driver_count": 1,
+          "source_drivers": [
+            "$dff"
+          ],
+          "source_width": 1,
+          "width_ok": true
+        },
+        "obs_stage2_valid": {
+          "alias_width": 1,
+          "buffer_width": 1,
+          "destination_driver_count": 1,
+          "drivers_ok": true,
+          "expected_width": 1,
+          "ok": true,
+          "source": "dut.stage2_valid",
+          "source_driver_count": 1,
+          "source_drivers": [
+            "$dff"
+          ],
+          "source_width": 1,
+          "width_ok": true
+        },
+        "obs_sum_comb": {
+          "alias_width": 18,
+          "buffer_width": 18,
+          "destination_driver_count": 1,
+          "drivers_ok": true,
+          "expected_width": 18,
+          "ok": true,
+          "source": "dut.sum_comb",
+          "source_driver_count": 1,
+          "source_drivers": [
+            "$buf"
+          ],
+          "source_width": 18,
+          "width_ok": true
+        },
+        "obs_sum_q": {
+          "alias_width": 18,
+          "buffer_width": 18,
+          "destination_driver_count": 1,
+          "drivers_ok": true,
+          "expected_width": 18,
+          "ok": true,
+          "source": "dut.sum_q",
+          "source_driver_count": 1,
+          "source_drivers": [
+            "$dff"
+          ],
+          "source_width": 18,
+          "width_ok": true
+        }
+      },
+      "alias_connections_found": [
+        "$105->dut.out_data",
+        "$133y->top_in_fire",
+        "$135y->top_out_fire",
+        "$139y->ghost_next_ext",
+        "$141y->ghost_minus_out",
+        "$14y->dut.u_multiply_lanes.product0",
+        "$17y->dut.u_multiply_lanes.product1",
+        "$1y->dut.advance",
+        "$20y->dut.u_multiply_lanes.product2",
+        "$224y->trk_fifo_sum",
+        "$228y->trk_fifo_reduced",
+        "$233y->read_plus_count",
+        "$237y->reduced_write_ptr",
+        "$23y->dut.u_multiply_lanes.product3",
+        "$35y->dut.u_add_tree.sum01",
+        "$37y->dut.u_add_tree.sum23",
+        "$3y->dut.in_ready",
+        "$41y->dut.u_add_tree.result",
+        "$66y->dut.u_output_fifo.out_valid",
+        "$68y->dut.u_output_fifo.pop",
+        "$72y->dut.u_output_fifo.in_ready",
+        "$74y->dut.u_output_fifo.push",
+        "$76->dut.u_output_fifo.out_data",
+        "dut.advance->obs_advance",
+        "dut.clk->dut.u_output_fifo.clk",
+        "dut.fifo_in_valid->dut.u_output_fifo.in_valid",
+        "dut.in_data->dut.u_multiply_lanes.in_data",
+        "dut.in_ready->in_ready",
+        "dut.lane_product0->obs_lane_product0",
+        "dut.lane_product1->obs_lane_product1",
+        "dut.lane_product2->obs_lane_product2",
+        "dut.lane_product3->obs_lane_product3",
+        "dut.out_data->out_data",
+        "dut.out_ready->dut.u_output_fifo.out_ready",
+        "dut.out_valid->out_valid",
+        "dut.product0_q->dut.u_add_tree.product0",
+        "dut.product0_q->obs_product0_q",
+        "dut.product1_q->dut.u_add_tree.product1",
+        "dut.product1_q->obs_product1_q",
+        "dut.product2_q->dut.u_add_tree.product2",
+        "dut.product2_q->obs_product2_q",
+        "dut.product3_q->dut.u_add_tree.product3",
+        "dut.product3_q->obs_product3_q",
+        "dut.rst_n->dut.u_output_fifo.rst_n",
+        "dut.stage1_valid->obs_stage1_valid",
+        "dut.stage2_valid->dut.fifo_in_valid",
+        "dut.stage2_valid->obs_stage2_valid",
+        "dut.sum_comb->obs_sum_comb",
+        "dut.sum_q->dut.u_output_fifo.in_data",
+        "dut.sum_q->obs_sum_q",
+        "dut.u_add_tree.result->dut.sum_comb",
+        "dut.u_multiply_lanes.product0->dut.lane_product0",
+        "dut.u_multiply_lanes.product1->dut.lane_product1",
+        "dut.u_multiply_lanes.product2->dut.lane_product2",
+        "dut.u_multiply_lanes.product3->dut.lane_product3",
+        "dut.u_output_fifo.count->obs_fifo_count",
+        "dut.u_output_fifo.in_ready->dut.fifo_in_ready",
+        "dut.u_output_fifo.in_ready->obs_fifo_in_ready",
+        "dut.u_output_fifo.out_data->$105",
+        "dut.u_output_fifo.out_valid->dut.out_valid",
+        "dut.u_output_fifo.read_ptr->obs_fifo_read_ptr",
+        "dut.u_output_fifo.write_ptr->obs_fifo_write_ptr",
+        "in_data->dut.in_data",
+        "in_valid->dut.in_valid",
+        "out_ready->dut.out_ready",
+        "rst_n->dut.rst_n"
+      ],
+      "alias_drivers_present": true,
+      "alias_widths_match": true,
+      "all_aliases_connected": true,
+      "artifact": "reports/generated/phase3a/integrity/instrumentation/top_transport_d1.il",
+      "auxiliary_history_init_evidence": {
+        "f_past_valid": {
+          "init_value": "1'0",
+          "zero_initialized": true
+        },
+        "f_reset_recovery_stage": {
+          "init_value": "2'00",
+          "zero_initialized": true
+        },
+        "f_tracking": {
+          "init_value": "1'0",
+          "zero_initialized": true
+        },
+        "f_trk_ahead": {
+          "init_value": "4'0000",
+          "zero_initialized": true
+        },
+        "f_trk_data": {
+          "init_value": "64'0000000000000000000000000000000000000000000000000000000000000000",
+          "zero_initialized": true
+        },
+        "f_trk_head_stall_run": {
+          "init_value": "2'00",
+          "zero_initialized": true
+        },
+        "f_trk_lane0": {
+          "init_value": "16'0000000000000000",
+          "zero_initialized": true
+        },
+        "f_trk_lane1": {
+          "init_value": "16'0000000000000000",
+          "zero_initialized": true
+        },
+        "f_trk_lane2": {
+          "init_value": "16'0000000000000000",
+          "zero_initialized": true
+        },
+        "f_trk_lane3": {
+          "init_value": "16'0000000000000000",
+          "zero_initialized": true
+        },
+        "f_trk_seen_max_ahead": {
+          "init_value": "1'0",
+          "zero_initialized": true
+        },
+        "f_trk_stall_run": {
+          "init_value": "2'00",
+          "zero_initialized": true
+        },
+        "f_trk_wrap_seen": {
+          "init_value": "1'0",
+          "zero_initialized": true
+        },
+        "ghost_count": {
+          "init_value": "4'0000",
+          "zero_initialized": true
+        }
+      },
+      "auxiliary_history_initialized_zero": true,
+      "data_width": 18,
+      "depth": 1,
+      "dut_state_dff_count": 10,
+      "errors": [],
+      "expected_alias_count": 17,
+      "expected_memory": {
+        "name": "dut.u_output_fifo.memory",
+        "size": 1,
+        "width": 18
+      },
+      "formal_only_state_does_not_drive_dut": true,
+      "formal_only_state_reachable_wire_count": 241,
+      "formal_only_state_reached_dut_named_wires": [],
+      "formal_only_state_start_wire_count": 14,
+      "history_guard_initialized_zero": true,
+      "memories": [
+        {
+          "name": "dut.u_output_fifo.memory",
+          "size": 1,
+          "width": 18
+        }
+      ],
+      "memory_geometry_ok": true,
+      "memory_read_cell_count": 3,
+      "missing_alias_connections": [],
+      "status": "PASS",
+      "unexpected_observation_aliases": []
+    },
+    "top_transport_d3": {
+      "alias_connections": {
+        "obs_advance": {
+          "alias_width": 1,
+          "buffer_width": 1,
+          "destination_driver_count": 1,
+          "drivers_ok": true,
+          "expected_width": 1,
+          "ok": true,
+          "source": "dut.advance",
+          "source_driver_count": 1,
+          "source_drivers": [
+            "$buf"
+          ],
+          "source_width": 1,
+          "width_ok": true
+        },
+        "obs_fifo_count": {
+          "alias_width": 2,
+          "buffer_width": 2,
+          "destination_driver_count": 1,
+          "drivers_ok": true,
+          "expected_width": 2,
+          "ok": true,
+          "source": "dut.u_output_fifo.count",
+          "source_driver_count": 1,
+          "source_drivers": [
+            "$dff"
+          ],
+          "source_width": 2,
+          "width_ok": true
+        },
+        "obs_fifo_in_ready": {
+          "alias_width": 1,
+          "buffer_width": 1,
+          "destination_driver_count": 1,
+          "drivers_ok": true,
+          "expected_width": 1,
+          "ok": true,
+          "source": "dut.u_output_fifo.in_ready",
+          "source_driver_count": 1,
+          "source_drivers": [
+            "$buf"
+          ],
+          "source_width": 1,
+          "width_ok": true
+        },
+        "obs_fifo_read_ptr": {
+          "alias_width": 2,
+          "buffer_width": 2,
+          "destination_driver_count": 1,
+          "drivers_ok": true,
+          "expected_width": 2,
+          "ok": true,
+          "source": "dut.u_output_fifo.read_ptr",
+          "source_driver_count": 1,
+          "source_drivers": [
+            "$dff"
+          ],
+          "source_width": 2,
+          "width_ok": true
+        },
+        "obs_fifo_write_ptr": {
+          "alias_width": 2,
+          "buffer_width": 2,
+          "destination_driver_count": 1,
+          "drivers_ok": true,
+          "expected_width": 2,
+          "ok": true,
+          "source": "dut.u_output_fifo.write_ptr",
+          "source_driver_count": 1,
+          "source_drivers": [
+            "$dff"
+          ],
+          "source_width": 2,
+          "width_ok": true
+        },
+        "obs_lane_product0": {
+          "alias_width": 16,
+          "buffer_width": 16,
+          "destination_driver_count": 1,
+          "drivers_ok": true,
+          "expected_width": 16,
+          "ok": true,
+          "source": "dut.lane_product0",
+          "source_driver_count": 1,
+          "source_drivers": [
+            "$buf"
+          ],
+          "source_width": 16,
+          "width_ok": true
+        },
+        "obs_lane_product1": {
+          "alias_width": 16,
+          "buffer_width": 16,
+          "destination_driver_count": 1,
+          "drivers_ok": true,
+          "expected_width": 16,
+          "ok": true,
+          "source": "dut.lane_product1",
+          "source_driver_count": 1,
+          "source_drivers": [
+            "$buf"
+          ],
+          "source_width": 16,
+          "width_ok": true
+        },
+        "obs_lane_product2": {
+          "alias_width": 16,
+          "buffer_width": 16,
+          "destination_driver_count": 1,
+          "drivers_ok": true,
+          "expected_width": 16,
+          "ok": true,
+          "source": "dut.lane_product2",
+          "source_driver_count": 1,
+          "source_drivers": [
+            "$buf"
+          ],
+          "source_width": 16,
+          "width_ok": true
+        },
+        "obs_lane_product3": {
+          "alias_width": 16,
+          "buffer_width": 16,
+          "destination_driver_count": 1,
+          "drivers_ok": true,
+          "expected_width": 16,
+          "ok": true,
+          "source": "dut.lane_product3",
+          "source_driver_count": 1,
+          "source_drivers": [
+            "$buf"
+          ],
+          "source_width": 16,
+          "width_ok": true
+        },
+        "obs_product0_q": {
+          "alias_width": 16,
+          "buffer_width": 16,
+          "destination_driver_count": 1,
+          "drivers_ok": true,
+          "expected_width": 16,
+          "ok": true,
+          "source": "dut.product0_q",
+          "source_driver_count": 1,
+          "source_drivers": [
+            "$dff"
+          ],
+          "source_width": 16,
+          "width_ok": true
+        },
+        "obs_product1_q": {
+          "alias_width": 16,
+          "buffer_width": 16,
+          "destination_driver_count": 1,
+          "drivers_ok": true,
+          "expected_width": 16,
+          "ok": true,
+          "source": "dut.product1_q",
+          "source_driver_count": 1,
+          "source_drivers": [
+            "$dff"
+          ],
+          "source_width": 16,
+          "width_ok": true
+        },
+        "obs_product2_q": {
+          "alias_width": 16,
+          "buffer_width": 16,
+          "destination_driver_count": 1,
+          "drivers_ok": true,
+          "expected_width": 16,
+          "ok": true,
+          "source": "dut.product2_q",
+          "source_driver_count": 1,
+          "source_drivers": [
+            "$dff"
+          ],
+          "source_width": 16,
+          "width_ok": true
+        },
+        "obs_product3_q": {
+          "alias_width": 16,
+          "buffer_width": 16,
+          "destination_driver_count": 1,
+          "drivers_ok": true,
+          "expected_width": 16,
+          "ok": true,
+          "source": "dut.product3_q",
+          "source_driver_count": 1,
+          "source_drivers": [
+            "$dff"
+          ],
+          "source_width": 16,
+          "width_ok": true
+        },
+        "obs_stage1_valid": {
+          "alias_width": 1,
+          "buffer_width": 1,
+          "destination_driver_count": 1,
+          "drivers_ok": true,
+          "expected_width": 1,
+          "ok": true,
+          "source": "dut.stage1_valid",
+          "source_driver_count": 1,
+          "source_drivers": [
+            "$dff"
+          ],
+          "source_width": 1,
+          "width_ok": true
+        },
+        "obs_stage2_valid": {
+          "alias_width": 1,
+          "buffer_width": 1,
+          "destination_driver_count": 1,
+          "drivers_ok": true,
+          "expected_width": 1,
+          "ok": true,
+          "source": "dut.stage2_valid",
+          "source_driver_count": 1,
+          "source_drivers": [
+            "$dff"
+          ],
+          "source_width": 1,
+          "width_ok": true
+        },
+        "obs_sum_comb": {
+          "alias_width": 18,
+          "buffer_width": 18,
+          "destination_driver_count": 1,
+          "drivers_ok": true,
+          "expected_width": 18,
+          "ok": true,
+          "source": "dut.sum_comb",
+          "source_driver_count": 1,
+          "source_drivers": [
+            "$buf"
+          ],
+          "source_width": 18,
+          "width_ok": true
+        },
+        "obs_sum_q": {
+          "alias_width": 18,
+          "buffer_width": 18,
+          "destination_driver_count": 1,
+          "drivers_ok": true,
+          "expected_width": 18,
+          "ok": true,
+          "source": "dut.sum_q",
+          "source_driver_count": 1,
+          "source_drivers": [
+            "$dff"
+          ],
+          "source_width": 18,
+          "width_ok": true
+        }
+      },
+      "alias_connections_found": [
+        "$105->dut.out_data",
+        "$133y->top_in_fire",
+        "$135y->top_out_fire",
+        "$139y->ghost_next_ext",
+        "$141y->ghost_minus_out",
+        "$14y->dut.u_multiply_lanes.product0",
+        "$17y->dut.u_multiply_lanes.product1",
+        "$1y->dut.advance",
+        "$20y->dut.u_multiply_lanes.product2",
+        "$224y->trk_fifo_sum",
+        "$228y->trk_fifo_reduced",
+        "$233y->read_plus_count",
+        "$237y->reduced_write_ptr",
+        "$23y->dut.u_multiply_lanes.product3",
+        "$35y->dut.u_add_tree.sum01",
+        "$37y->dut.u_add_tree.sum23",
+        "$3y->dut.in_ready",
+        "$41y->dut.u_add_tree.result",
+        "$66y->dut.u_output_fifo.out_valid",
+        "$68y->dut.u_output_fifo.pop",
+        "$72y->dut.u_output_fifo.in_ready",
+        "$74y->dut.u_output_fifo.push",
+        "$76->dut.u_output_fifo.out_data",
+        "dut.advance->obs_advance",
+        "dut.clk->dut.u_output_fifo.clk",
+        "dut.fifo_in_valid->dut.u_output_fifo.in_valid",
+        "dut.in_data->dut.u_multiply_lanes.in_data",
+        "dut.in_ready->in_ready",
+        "dut.lane_product0->obs_lane_product0",
+        "dut.lane_product1->obs_lane_product1",
+        "dut.lane_product2->obs_lane_product2",
+        "dut.lane_product3->obs_lane_product3",
+        "dut.out_data->out_data",
+        "dut.out_ready->dut.u_output_fifo.out_ready",
+        "dut.out_valid->out_valid",
+        "dut.product0_q->dut.u_add_tree.product0",
+        "dut.product0_q->obs_product0_q",
+        "dut.product1_q->dut.u_add_tree.product1",
+        "dut.product1_q->obs_product1_q",
+        "dut.product2_q->dut.u_add_tree.product2",
+        "dut.product2_q->obs_product2_q",
+        "dut.product3_q->dut.u_add_tree.product3",
+        "dut.product3_q->obs_product3_q",
+        "dut.rst_n->dut.u_output_fifo.rst_n",
+        "dut.stage1_valid->obs_stage1_valid",
+        "dut.stage2_valid->dut.fifo_in_valid",
+        "dut.stage2_valid->obs_stage2_valid",
+        "dut.sum_comb->obs_sum_comb",
+        "dut.sum_q->dut.u_output_fifo.in_data",
+        "dut.sum_q->obs_sum_q",
+        "dut.u_add_tree.result->dut.sum_comb",
+        "dut.u_multiply_lanes.product0->dut.lane_product0",
+        "dut.u_multiply_lanes.product1->dut.lane_product1",
+        "dut.u_multiply_lanes.product2->dut.lane_product2",
+        "dut.u_multiply_lanes.product3->dut.lane_product3",
+        "dut.u_output_fifo.count->obs_fifo_count",
+        "dut.u_output_fifo.in_ready->dut.fifo_in_ready",
+        "dut.u_output_fifo.in_ready->obs_fifo_in_ready",
+        "dut.u_output_fifo.out_data->$105",
+        "dut.u_output_fifo.out_valid->dut.out_valid",
+        "dut.u_output_fifo.read_ptr->obs_fifo_read_ptr",
+        "dut.u_output_fifo.write_ptr->obs_fifo_write_ptr",
+        "in_data->dut.in_data",
+        "in_valid->dut.in_valid",
+        "out_ready->dut.out_ready",
+        "rst_n->dut.rst_n"
+      ],
+      "alias_drivers_present": true,
+      "alias_widths_match": true,
+      "all_aliases_connected": true,
+      "artifact": "reports/generated/phase3a/integrity/instrumentation/top_transport_d3.il",
+      "auxiliary_history_init_evidence": {
+        "f_past_valid": {
+          "init_value": "1'0",
+          "zero_initialized": true
+        },
+        "f_reset_recovery_stage": {
+          "init_value": "2'00",
+          "zero_initialized": true
+        },
+        "f_tracking": {
+          "init_value": "1'0",
+          "zero_initialized": true
+        },
+        "f_trk_ahead": {
+          "init_value": "4'0000",
+          "zero_initialized": true
+        },
+        "f_trk_data": {
+          "init_value": "64'0000000000000000000000000000000000000000000000000000000000000000",
+          "zero_initialized": true
+        },
+        "f_trk_head_stall_run": {
+          "init_value": "2'00",
+          "zero_initialized": true
+        },
+        "f_trk_lane0": {
+          "init_value": "16'0000000000000000",
+          "zero_initialized": true
+        },
+        "f_trk_lane1": {
+          "init_value": "16'0000000000000000",
+          "zero_initialized": true
+        },
+        "f_trk_lane2": {
+          "init_value": "16'0000000000000000",
+          "zero_initialized": true
+        },
+        "f_trk_lane3": {
+          "init_value": "16'0000000000000000",
+          "zero_initialized": true
+        },
+        "f_trk_seen_max_ahead": {
+          "init_value": "1'0",
+          "zero_initialized": true
+        },
+        "f_trk_stall_run": {
+          "init_value": "2'00",
+          "zero_initialized": true
+        },
+        "f_trk_wrap_seen": {
+          "init_value": "1'0",
+          "zero_initialized": true
+        },
+        "ghost_count": {
+          "init_value": "4'0000",
+          "zero_initialized": true
+        }
+      },
+      "auxiliary_history_initialized_zero": true,
+      "data_width": 18,
+      "depth": 3,
+      "dut_state_dff_count": 10,
+      "errors": [],
+      "expected_alias_count": 17,
+      "expected_memory": {
+        "name": "dut.u_output_fifo.memory",
+        "size": 3,
+        "width": 18
+      },
+      "formal_only_state_does_not_drive_dut": true,
+      "formal_only_state_reachable_wire_count": 241,
+      "formal_only_state_reached_dut_named_wires": [],
+      "formal_only_state_start_wire_count": 14,
+      "history_guard_initialized_zero": true,
+      "memories": [
+        {
+          "name": "dut.u_output_fifo.memory",
+          "size": 3,
+          "width": 18
+        }
+      ],
+      "memory_geometry_ok": true,
+      "memory_read_cell_count": 3,
+      "missing_alias_connections": [],
+      "status": "PASS",
+      "unexpected_observation_aliases": []
+    },
+    "top_transport_d4": {
+      "alias_connections": {
+        "obs_advance": {
+          "alias_width": 1,
+          "buffer_width": 1,
+          "destination_driver_count": 1,
+          "drivers_ok": true,
+          "expected_width": 1,
+          "ok": true,
+          "source": "dut.advance",
+          "source_driver_count": 1,
+          "source_drivers": [
+            "$buf"
+          ],
+          "source_width": 1,
+          "width_ok": true
+        },
+        "obs_fifo_count": {
+          "alias_width": 3,
+          "buffer_width": 3,
+          "destination_driver_count": 1,
+          "drivers_ok": true,
+          "expected_width": 3,
+          "ok": true,
+          "source": "dut.u_output_fifo.count",
+          "source_driver_count": 1,
+          "source_drivers": [
+            "$dff"
+          ],
+          "source_width": 3,
+          "width_ok": true
+        },
+        "obs_fifo_in_ready": {
+          "alias_width": 1,
+          "buffer_width": 1,
+          "destination_driver_count": 1,
+          "drivers_ok": true,
+          "expected_width": 1,
+          "ok": true,
+          "source": "dut.u_output_fifo.in_ready",
+          "source_driver_count": 1,
+          "source_drivers": [
+            "$buf"
+          ],
+          "source_width": 1,
+          "width_ok": true
+        },
+        "obs_fifo_read_ptr": {
+          "alias_width": 2,
+          "buffer_width": 2,
+          "destination_driver_count": 1,
+          "drivers_ok": true,
+          "expected_width": 2,
+          "ok": true,
+          "source": "dut.u_output_fifo.read_ptr",
+          "source_driver_count": 1,
+          "source_drivers": [
+            "$dff"
+          ],
+          "source_width": 2,
+          "width_ok": true
+        },
+        "obs_fifo_write_ptr": {
+          "alias_width": 2,
+          "buffer_width": 2,
+          "destination_driver_count": 1,
+          "drivers_ok": true,
+          "expected_width": 2,
+          "ok": true,
+          "source": "dut.u_output_fifo.write_ptr",
+          "source_driver_count": 1,
+          "source_drivers": [
+            "$dff"
+          ],
+          "source_width": 2,
+          "width_ok": true
+        },
+        "obs_lane_product0": {
+          "alias_width": 16,
+          "buffer_width": 16,
+          "destination_driver_count": 1,
+          "drivers_ok": true,
+          "expected_width": 16,
+          "ok": true,
+          "source": "dut.lane_product0",
+          "source_driver_count": 1,
+          "source_drivers": [
+            "$buf"
+          ],
+          "source_width": 16,
+          "width_ok": true
+        },
+        "obs_lane_product1": {
+          "alias_width": 16,
+          "buffer_width": 16,
+          "destination_driver_count": 1,
+          "drivers_ok": true,
+          "expected_width": 16,
+          "ok": true,
+          "source": "dut.lane_product1",
+          "source_driver_count": 1,
+          "source_drivers": [
+            "$buf"
+          ],
+          "source_width": 16,
+          "width_ok": true
+        },
+        "obs_lane_product2": {
+          "alias_width": 16,
+          "buffer_width": 16,
+          "destination_driver_count": 1,
+          "drivers_ok": true,
+          "expected_width": 16,
+          "ok": true,
+          "source": "dut.lane_product2",
+          "source_driver_count": 1,
+          "source_drivers": [
+            "$buf"
+          ],
+          "source_width": 16,
+          "width_ok": true
+        },
+        "obs_lane_product3": {
+          "alias_width": 16,
+          "buffer_width": 16,
+          "destination_driver_count": 1,
+          "drivers_ok": true,
+          "expected_width": 16,
+          "ok": true,
+          "source": "dut.lane_product3",
+          "source_driver_count": 1,
+          "source_drivers": [
+            "$buf"
+          ],
+          "source_width": 16,
+          "width_ok": true
+        },
+        "obs_product0_q": {
+          "alias_width": 16,
+          "buffer_width": 16,
+          "destination_driver_count": 1,
+          "drivers_ok": true,
+          "expected_width": 16,
+          "ok": true,
+          "source": "dut.product0_q",
+          "source_driver_count": 1,
+          "source_drivers": [
+            "$dff"
+          ],
+          "source_width": 16,
+          "width_ok": true
+        },
+        "obs_product1_q": {
+          "alias_width": 16,
+          "buffer_width": 16,
+          "destination_driver_count": 1,
+          "drivers_ok": true,
+          "expected_width": 16,
+          "ok": true,
+          "source": "dut.product1_q",
+          "source_driver_count": 1,
+          "source_drivers": [
+            "$dff"
+          ],
+          "source_width": 16,
+          "width_ok": true
+        },
+        "obs_product2_q": {
+          "alias_width": 16,
+          "buffer_width": 16,
+          "destination_driver_count": 1,
+          "drivers_ok": true,
+          "expected_width": 16,
+          "ok": true,
+          "source": "dut.product2_q",
+          "source_driver_count": 1,
+          "source_drivers": [
+            "$dff"
+          ],
+          "source_width": 16,
+          "width_ok": true
+        },
+        "obs_product3_q": {
+          "alias_width": 16,
+          "buffer_width": 16,
+          "destination_driver_count": 1,
+          "drivers_ok": true,
+          "expected_width": 16,
+          "ok": true,
+          "source": "dut.product3_q",
+          "source_driver_count": 1,
+          "source_drivers": [
+            "$dff"
+          ],
+          "source_width": 16,
+          "width_ok": true
+        },
+        "obs_stage1_valid": {
+          "alias_width": 1,
+          "buffer_width": 1,
+          "destination_driver_count": 1,
+          "drivers_ok": true,
+          "expected_width": 1,
+          "ok": true,
+          "source": "dut.stage1_valid",
+          "source_driver_count": 1,
+          "source_drivers": [
+            "$dff"
+          ],
+          "source_width": 1,
+          "width_ok": true
+        },
+        "obs_stage2_valid": {
+          "alias_width": 1,
+          "buffer_width": 1,
+          "destination_driver_count": 1,
+          "drivers_ok": true,
+          "expected_width": 1,
+          "ok": true,
+          "source": "dut.stage2_valid",
+          "source_driver_count": 1,
+          "source_drivers": [
+            "$dff"
+          ],
+          "source_width": 1,
+          "width_ok": true
+        },
+        "obs_sum_comb": {
+          "alias_width": 18,
+          "buffer_width": 18,
+          "destination_driver_count": 1,
+          "drivers_ok": true,
+          "expected_width": 18,
+          "ok": true,
+          "source": "dut.sum_comb",
+          "source_driver_count": 1,
+          "source_drivers": [
+            "$buf"
+          ],
+          "source_width": 18,
+          "width_ok": true
+        },
+        "obs_sum_q": {
+          "alias_width": 18,
+          "buffer_width": 18,
+          "destination_driver_count": 1,
+          "drivers_ok": true,
+          "expected_width": 18,
+          "ok": true,
+          "source": "dut.sum_q",
+          "source_driver_count": 1,
+          "source_drivers": [
+            "$dff"
+          ],
+          "source_width": 18,
+          "width_ok": true
+        }
+      },
+      "alias_connections_found": [
+        "$105->dut.out_data",
+        "$133y->top_in_fire",
+        "$135y->top_out_fire",
+        "$139y->ghost_next_ext",
+        "$141y->ghost_minus_out",
+        "$14y->dut.u_multiply_lanes.product0",
+        "$17y->dut.u_multiply_lanes.product1",
+        "$1y->dut.advance",
+        "$20y->dut.u_multiply_lanes.product2",
+        "$224y->trk_fifo_sum",
+        "$228y->trk_fifo_reduced",
+        "$233y->read_plus_count",
+        "$237y->reduced_write_ptr",
+        "$23y->dut.u_multiply_lanes.product3",
+        "$35y->dut.u_add_tree.sum01",
+        "$37y->dut.u_add_tree.sum23",
+        "$3y->dut.in_ready",
+        "$41y->dut.u_add_tree.result",
+        "$66y->dut.u_output_fifo.out_valid",
+        "$68y->dut.u_output_fifo.pop",
+        "$72y->dut.u_output_fifo.in_ready",
+        "$74y->dut.u_output_fifo.push",
+        "$76->dut.u_output_fifo.out_data",
+        "dut.advance->obs_advance",
+        "dut.clk->dut.u_output_fifo.clk",
+        "dut.fifo_in_valid->dut.u_output_fifo.in_valid",
+        "dut.in_data->dut.u_multiply_lanes.in_data",
+        "dut.in_ready->in_ready",
+        "dut.lane_product0->obs_lane_product0",
+        "dut.lane_product1->obs_lane_product1",
+        "dut.lane_product2->obs_lane_product2",
+        "dut.lane_product3->obs_lane_product3",
+        "dut.out_data->out_data",
+        "dut.out_ready->dut.u_output_fifo.out_ready",
+        "dut.out_valid->out_valid",
+        "dut.product0_q->dut.u_add_tree.product0",
+        "dut.product0_q->obs_product0_q",
+        "dut.product1_q->dut.u_add_tree.product1",
+        "dut.product1_q->obs_product1_q",
+        "dut.product2_q->dut.u_add_tree.product2",
+        "dut.product2_q->obs_product2_q",
+        "dut.product3_q->dut.u_add_tree.product3",
+        "dut.product3_q->obs_product3_q",
+        "dut.rst_n->dut.u_output_fifo.rst_n",
+        "dut.stage1_valid->obs_stage1_valid",
+        "dut.stage2_valid->dut.fifo_in_valid",
+        "dut.stage2_valid->obs_stage2_valid",
+        "dut.sum_comb->obs_sum_comb",
+        "dut.sum_q->dut.u_output_fifo.in_data",
+        "dut.sum_q->obs_sum_q",
+        "dut.u_add_tree.result->dut.sum_comb",
+        "dut.u_multiply_lanes.product0->dut.lane_product0",
+        "dut.u_multiply_lanes.product1->dut.lane_product1",
+        "dut.u_multiply_lanes.product2->dut.lane_product2",
+        "dut.u_multiply_lanes.product3->dut.lane_product3",
+        "dut.u_output_fifo.count->obs_fifo_count",
+        "dut.u_output_fifo.in_ready->dut.fifo_in_ready",
+        "dut.u_output_fifo.in_ready->obs_fifo_in_ready",
+        "dut.u_output_fifo.out_data->$105",
+        "dut.u_output_fifo.out_valid->dut.out_valid",
+        "dut.u_output_fifo.read_ptr->obs_fifo_read_ptr",
+        "dut.u_output_fifo.write_ptr->obs_fifo_write_ptr",
+        "in_data->dut.in_data",
+        "in_valid->dut.in_valid",
+        "out_ready->dut.out_ready",
+        "rst_n->dut.rst_n"
+      ],
+      "alias_drivers_present": true,
+      "alias_widths_match": true,
+      "all_aliases_connected": true,
+      "artifact": "reports/generated/phase3a/integrity/instrumentation/top_transport_d4.il",
+      "auxiliary_history_init_evidence": {
+        "f_past_valid": {
+          "init_value": "1'0",
+          "zero_initialized": true
+        },
+        "f_reset_recovery_stage": {
+          "init_value": "2'00",
+          "zero_initialized": true
+        },
+        "f_tracking": {
+          "init_value": "1'0",
+          "zero_initialized": true
+        },
+        "f_trk_ahead": {
+          "init_value": "4'0000",
+          "zero_initialized": true
+        },
+        "f_trk_data": {
+          "init_value": "64'0000000000000000000000000000000000000000000000000000000000000000",
+          "zero_initialized": true
+        },
+        "f_trk_head_stall_run": {
+          "init_value": "2'00",
+          "zero_initialized": true
+        },
+        "f_trk_lane0": {
+          "init_value": "16'0000000000000000",
+          "zero_initialized": true
+        },
+        "f_trk_lane1": {
+          "init_value": "16'0000000000000000",
+          "zero_initialized": true
+        },
+        "f_trk_lane2": {
+          "init_value": "16'0000000000000000",
+          "zero_initialized": true
+        },
+        "f_trk_lane3": {
+          "init_value": "16'0000000000000000",
+          "zero_initialized": true
+        },
+        "f_trk_seen_max_ahead": {
+          "init_value": "1'0",
+          "zero_initialized": true
+        },
+        "f_trk_stall_run": {
+          "init_value": "2'00",
+          "zero_initialized": true
+        },
+        "f_trk_wrap_seen": {
+          "init_value": "1'0",
+          "zero_initialized": true
+        },
+        "ghost_count": {
+          "init_value": "4'0000",
+          "zero_initialized": true
+        }
+      },
+      "auxiliary_history_initialized_zero": true,
+      "data_width": 18,
+      "depth": 4,
+      "dut_state_dff_count": 10,
+      "errors": [],
+      "expected_alias_count": 17,
+      "expected_memory": {
+        "name": "dut.u_output_fifo.memory",
+        "size": 4,
+        "width": 18
+      },
+      "formal_only_state_does_not_drive_dut": true,
+      "formal_only_state_reachable_wire_count": 241,
+      "formal_only_state_reached_dut_named_wires": [],
+      "formal_only_state_start_wire_count": 14,
+      "history_guard_initialized_zero": true,
+      "memories": [
+        {
+          "name": "dut.u_output_fifo.memory",
+          "size": 4,
+          "width": 18
+        }
+      ],
+      "memory_geometry_ok": true,
+      "memory_read_cell_count": 3,
+      "missing_alias_connections": [],
+      "status": "PASS",
+      "unexpected_observation_aliases": []
+    }
+  },
+  "errors": [],
+  "frontend": "Yosys read_slang --formal; generic top instrumentation checker reused via injected catalogs",
+  "status": "PASS"
+}

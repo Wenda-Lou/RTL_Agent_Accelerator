@@ -1,0 +1,19 @@
+# Phase 3A.3 Strategy C proof obligation (a): standalone combinational
+# lane-product and add-tree proof against the wide signed reference model.
+
+[options]
+mode prove
+depth 1
+timeout 300
+
+[engines]
+smtbmc z3
+
+[script]
+read_slang --formal --top comb_integrity_formal int8_multiply_lanes.sv dot_product_add_tree.sv comb_integrity_formal.sv
+prep -top comb_integrity_formal
+
+[files]
+rtl/int8_multiply_lanes.sv
+rtl/dot_product_add_tree.sv
+formal/integrity/comb_integrity_formal.sv

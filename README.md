@@ -9,29 +9,30 @@ and reproducible experiments are the primary work. AI-assisted RTL diagnosis
 and repair are a later, secondary differentiator built on that foundation.
 
 > **Current status: Phase 2 is approved and frozen as
-> `v0.2.0-functional-dv`. Phase 3A.1 is approved, committed as
-> `ce91d8b3015f73ae316fb41414eaef2aca414daa`, fast-forward merged to `main`,
-> and validated by its new main-branch GitHub Actions Run #11 (2026-12-26).**
-> The Phase 1 RTL remains frozen and unchanged. Phase 3A.1 adds a FIFO-only
-> formal environment for
-> the actual `rtl/sync_fifo.sv`: F01–F08 safety properties and strengthening
-> invariants were proven for depths 1, 3, and 4 at data width 18; all 17 cover
-> labels (51 configuration-specific goals) were reached. The environment also
-> has 40 preserved VCD witnesses, 29 formal-automation tests, and a fail-closed
-> structured result validator. Phase 3A.1 itself does not prove top-level
-> behavior or full FIFO data ordering; the separate Phase 3A.2 local work now
-> addresses top-level safety and conditional timing. Mutations, AI repair,
-> independent holdout, and synthesis/timing analysis remain future work.
+> `v0.2.0-functional-dv`. Phase 3A.1 is approved, merged, and validated by its
+> main-branch GitHub Actions Run #11 (2026-12-26). Phase 3A.2 is approved,
+> merged to `main` at `6a83821bb287429dec7d2eae924eebcbc4abefb1`, and validated
+> by its new main-branch GitHub Actions Run #13 (`52219208842`), all four jobs
+> PASS. Phase 3A.3 Stage B — payload integrity and ordering — is implemented
+> locally, pending independent review and hosted CI.**
+> The Phase 1 RTL remains frozen and unchanged through Phase 3A.3. Phase 3A.1
+> proved FIFO F01–F08 plus strengthening at depths 1, 3, and 4 (51 cover goals,
+> 40 VCD witnesses). Phase 3A.2 proved actual-top T01–T10 and strengthening
+> (84 cover goals, 64 unique VCDs). Phase 3A.3 Stage B locally proves payload
+> ordering and end-to-end arithmetic identity with an independent wide-signed
+> reference: 19 Strategy C tasks, 42 curated cover-VCD copies, zero validation
+> errors. Mutations, AI repair, independent holdout, and synthesis/timing
+> analysis remain future work.
 
 Phase 3A.1's feature branch `phase3a-fifo-formal` is preserved at the same
-commit as `main`. Its feature-branch CI Run #10 and new main-branch Run #11
-both passed all three jobs. Phase 3A.2 top-level formal work is locally
-validated on branch `phase3a2-top-formal`. Independent review returned
-CONDITIONAL PASS; findings FV-04–FV-06 are corrected and revalidated in the
-corrected v2 evidence set, which awaits independent re-review. It is not
-committed, pushed, or merged. See
+commit as its baseline. Its feature-branch CI Run #10 and main Run #11 both
+passed all three jobs. Phase 3A.2 was fast-forward merged to `main`, passed
+main-branch Run #13 with all four jobs, and its branch remains preserved. Its
+v2 review evidence is in
 [PHASE3A_TOP_REPORT.md](docs/PHASE3A_TOP_REPORT.md) and
-[PHASE3A_TOP_REVIEW.md](docs/PHASE3A_TOP_REVIEW.md).
+[PHASE3A_TOP_REVIEW.md](docs/PHASE3A_TOP_REVIEW.md). Phase 3A.3 Stage B is
+uncommitted on local branch `phase3a3-formal-integrity`; see
+[PHASE3A_INTEGRITY_REPORT.md](docs/PHASE3A_INTEGRITY_REPORT.md).
 
 ## Project objective
 
@@ -78,15 +79,16 @@ remain outside the MVP.
 
 | Area | Current status | Evidence or next gate |
 | --- | --- | --- |
-| Repository and documentation | Phases 0–2 finalized; Phase 3A.1 approved, merged, and hosted-CI validated | [PHASE3A_FIFO_REVIEW.md](docs/PHASE3A_FIFO_REVIEW.md), [PHASE3A_FIFO_REPORT.md](docs/PHASE3A_FIFO_REPORT.md), [PHASE2_REPORT.md](docs/PHASE2_REPORT.md) |
+| Repository and documentation | Phases 0–2, 3A.1 and 3A.2 approved, merged, and hosted-CI validated; 3A.3 Stage B pending review | [PHASE3A_INTEGRITY_REPORT.md](docs/PHASE3A_INTEGRITY_REPORT.md), [PHASE3A_TOP_REVIEW.md](docs/PHASE3A_TOP_REVIEW.md), [PHASE2_REPORT.md](docs/PHASE2_REPORT.md) |
 | Local EDA environment | Persistent hash-pinned `.tools` environment on this host | [DEVELOPMENT.md](docs/DEVELOPMENT.md), [toolchain.json](toolchain.json) |
-| Accelerator RTL | Frozen at baseline; unchanged by Phases 2 and 3A.1 | [PHASE3A_FIFO_REPORT.md](docs/PHASE3A_FIFO_REPORT.md) |
+| Accelerator RTL | Frozen at baseline; unchanged by Phases 2 through 3A.3 | [PHASE3A_INTEGRITY_REPORT.md](docs/PHASE3A_INTEGRITY_REPORT.md), [PHASE3A_TOP_REPORT.md](docs/PHASE3A_TOP_REPORT.md) |
 | Phase 1 directed verification | 26/26 checks pass | [PHASE1_REPORT.md](docs/PHASE1_REPORT.md) |
 | Independent golden model | Implemented; 49 unit tests pass | [reference/README.md](reference/README.md) |
 | Phase 2 functional verification | **Approved and frozen:** local PASS with 15,000 randomized accepted/completed transactions, 73/73 corrected coverage bins, directed/performance/reset and 6 black-box-only runs pass | [reports/phase2/README.md](reports/phase2/README.md), [regression_results.json](reports/phase2/regression_results.json), [PHASE2_REVIEW.md](docs/PHASE2_REVIEW.md) |
 | Phase 3A.1 FIFO formal verification | **Approved, merged, and main CI Run #11 PASS:** F01–F08 plus S01–S12 proven at depths 1/3/4 (width 18); all 51 cover goals reached; 40 VCD witnesses | [PHASE3A_FIFO_REVIEW.md](docs/PHASE3A_FIFO_REVIEW.md), [PHASE3A_FIFO_REPORT.md](docs/PHASE3A_FIFO_REPORT.md), [results.json](reports/phase3a/fifo/results.json) |
-| Phase 3A.2 top-level formal verification | **Local PASS after FV-04–FV-06 corrections, pending independent re-review:** T01–T10 and TS01–TS12 at `FIFO_DEPTH` 1/3/4, including separate conditional timing tasks; 84/84 cover goals reached; fail-closed evidence | [PHASE3A_TOP_REPORT.md](docs/PHASE3A_TOP_REPORT.md), [PHASE3A_TOP_REVIEW.md](docs/PHASE3A_TOP_REVIEW.md), [results.json](reports/phase3a/top/results.json), [review ZIP v2](SiliconPilot-V_Phase3A2_Review_v2.zip) |
-| Mutations, Phase 3A.3 data ordering, and later Phase 3 work | Not implemented; requires separate authorization | Later Phase 3 |
+| Phase 3A.2 top-level formal verification | **Approved, merged to `main`, and main CI Run #13 (`52219208842`) PASS:** all four jobs, all 15 formal tasks, zero validation errors; 84/84 cover goals, 64 unique VCDs | [PHASE3A_TOP_REPORT.md](docs/PHASE3A_TOP_REPORT.md), [PHASE3A_TOP_REVIEW.md](docs/PHASE3A_TOP_REVIEW.md), [results.json](reports/phase3a/top/results.json) |
+| Phase 3A.3 payload integrity and ordering | **Stage B implemented locally, pending independent review and hosted CI:** Strategy C, 19/19 tasks PASS, 42 curated cover VCDs, zero validation errors | [PHASE3A_INTEGRITY_REPORT.md](docs/PHASE3A_INTEGRITY_REPORT.md), [results.json](reports/phase3a/integrity/results.json), [reports/phase3a/integrity/README.md](reports/phase3a/integrity/README.md) |
+| Mutations and later Phase 3 work | Not implemented; requires separate authorization | Later Phase 3 |
 | AI diagnosis, repair, and independent holdout | Not implemented; holdout policy reserved | Phase 4 |
 | Technology-specific synthesis, timing, release | Not performed; generic Yosys check only | Phase 5 |
 
@@ -111,22 +113,25 @@ in the pinned environment (see [PHASE1_REVIEW.md](docs/PHASE1_REVIEW.md)).
 │   ├── PHASE3A_FIFO_REVIEW.md Review FV-01–FV-03 disposition and corrected revalidation
 │   ├── PHASE3A_TOP_REPORT.md  Top-level T01–T10/TS01–TS12, timing, evidence and limits
 │   ├── PHASE3A_TOP_REVIEW.md  Conditional-PASS findings FV-04–FV-06 and corrected revalidation
-│   ├── learning/              Worked learning notes, including Phases 3A.1/3A.2
+│   ├── PHASE3A_INTEGRITY_PLAN.md    Approved Strategy C integrity design and Stage A cost probes
+│   ├── PHASE3A_INTEGRITY_REPORT.md  Stage B payload integrity/order proof report and evidence
+│   ├── learning/              Worked learning notes, including Phases 3A.1–3A.3
 │   └── archive/               Superseded proposal, retained for history
 ├── rtl/                       Frozen approved synthesizable RTL
 ├── reference/                 Independent Python golden model and package
 ├── verification/              Cocotb framework, unit tests, Phase 1 tests, smoke
 ├── formal/fifo/               Phase 3A.1 FIFO formal wrapper, sby tasks, docs
 ├── formal/top/                Phase 3A.2 actual-top safety/timing harness and automation
+├── formal/integrity/          Phase 3A.3 FIFO ordering, comb proof, cutpoint transport, validator
 ├── synthesis/                 Future synthesis scripts and timing constraints
 ├── benchmarks/                Future RTL mutation benchmarks
 ├── holdout/                   Reserved independent holdout policy
 ├── agent/                     Future AI diagnosis and repair code
 ├── experiments/               Future reproducible experiment definitions
-├── reports/                   Phase 1, Phase 2, Phase 3A.1 and local Phase 3A.2 evidence
+├── reports/                   Phase 1/2 and Phase 3A.1/3A.2/3A.3 curated evidence
 ├── scripts/                   Setup, environment, RTL validation, runners, checks
 ├── toolchain.json             Pinned Windows EDA archives and SHA-256 digests
-├── .github/workflows/ci.yml   Python checks, EDA smoke, Phase 1/2, FIFO formal and top-level formal jobs
+├── .github/workflows/ci.yml   Python/EDA, Phase 1/2, formal FIFO/top and four integrity shard jobs
 ├── Makefile                   Task runner for Linux, WSL, and CI
 ├── pyproject.toml             Pytest configuration
 └── requirements-dev.txt       Pinned Python development dependencies
@@ -150,12 +155,16 @@ is committed because a license has not been selected.
 | [docs/PHASE3A_FIFO_REVIEW.md](docs/PHASE3A_FIFO_REVIEW.md) | Phase 3A.1 review findings FV-01–FV-03, correction details, and corrected local revalidation results |
 | [docs/PHASE3A_TOP_REPORT.md](docs/PHASE3A_TOP_REPORT.md) | Phase 3A.2 local actual-top formal report: property matrix, proofs, covers, regressions, evidence and limitations |
 | [docs/PHASE3A_TOP_REVIEW.md](docs/PHASE3A_TOP_REVIEW.md) | Phase 3A.2 independent review corrections: FV-04 witness completeness, FV-05 cover semantics, FV-06 per-property XML validation and revalidation |
+| [docs/PHASE3A_INTEGRITY_PLAN.md](docs/PHASE3A_INTEGRITY_PLAN.md) | Phase 3A.3 approved Strategy C design, soundness composition, covers, measured Stage A costs and risks |
+| [docs/PHASE3A_INTEGRITY_REPORT.md](docs/PHASE3A_INTEGRITY_REPORT.md) | Phase 3A.3 Stage B payload integrity/order results, validator, evidence, sensitivity sanity checks and limits |
 | [docs/learning/phase-02-functional-verification.md](docs/learning/phase-02-functional-verification.md) | Worked explanation of golden model, cocotb scheduling, driver/monitor/scoreboard, coverage, and failure reproduction |
 | [docs/learning/phase-03a-fifo-formal.md](docs/learning/phase-03a-fifo-formal.md) | Worked explanation of assertions/assumptions/covers, BMC, k-induction, strengthening invariants, vacuity and solver limits |
 | [docs/learning/phase-03a-top-formal.md](docs/learning/phase-03a-top-formal.md) | Ghost accounting, why it is not data ordering, stalls/recovery, conditional timing, sampled edges, induction and counterexample reading |
+| [docs/learning/phase-03a3-integrity.md](docs/learning/phase-03a3-integrity.md) | Symbolic single-transaction tracking, location mapping, cutpoint composition, and why BMC sits beside induction |
 | [reports/phase2/README.md](reports/phase2/README.md) | Phase 2 evidence tables, per-seed results, coverage, performance, and reproduction commands |
 | [reports/phase3a/fifo/README.md](reports/phase3a/fifo/README.md) | Phase 3A.1 formal task table, runtime, cover steps, witness index and reproduced commands |
 | [reports/phase3a/top/README.md](reports/phase3a/top/README.md) | Phase 3A.2 formal task table, runtime, cover/witness index, evidence validation and reproduction |
+| [reports/phase3a/integrity/README.md](reports/phase3a/integrity/README.md) | Phase 3A.3 task table, curated cover VCDs, evidence manifest and telemetry index |
 | [docs/learning/README.md](docs/learning/README.md) | Learning contract and index of worked notes |
 
 The previous proposal is retained as a **non-authoritative** historical
@@ -189,6 +198,8 @@ py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe scripts\run_phase2_tests.py --full
 .\.venv\Scripts\python.exe scripts\run_phase3a_fifo_formal.py --mode all
 .\.venv\Scripts\python.exe scripts\run_phase3a_top_formal.py --all
+.\.venv\Scripts\python.exe scripts\run_phase3a_integrity_formal.py --baseline-check
+.\.venv\Scripts\python.exe scripts\run_phase3a_integrity_formal.py --job all
 ```
 
 `run_phase2_tests.py --quick` runs the unit gates and a short cocotb random
@@ -207,6 +218,14 @@ tests also run as part of `python -m pytest`.
 `run_phase3a_top_formal.py --all` is the Phase 3A.2 top-level closure command;
 `--baseline-check` verifies the approved baseline and immutable tag evidence.
 Its automated validation tests run as part of `python -m pytest`.
+
+`run_phase3a_integrity_formal.py --job {comb,d1,d3,d4,all}` runs the approved
+Phase 3A.3 Strategy C integrity gate (standalone comb proof, FIFO ordering
+lemma and cutpoint transport per depth); `all` also curates the 42 per-goal
+cover VCDs and `SHA256SUMS.txt`. `--baseline-check` verifies the merged
+Phase 3A.2 baseline, frozen RTL and immutable tags; `--validate-only`
+revalidates curated results and hashes without solvers. Its synthetic negative
+validator tests run as part of `python -m pytest`.
 
 Single-case reproduction, for example:
 
@@ -235,9 +254,10 @@ pending for Phase 5. Phase 2 passed its local functional-verification gate,
 addressed review findings DV-01–DV-04 locally, is approved and frozen as
 `v0.2.0-functional-dv`, and did not modify the hardware contract or frozen
 RTL. Phase 3A.1 is an approved, merged FIFO-only formal subset with successful
-hosted feature and main-branch CI. Phase 3A.2 top-level formal work is local
-and its FV-04–FV-06 correction set is pending independent re-review; mutations,
-AI repair, holdout, and timing/PPA remain not started.
+hosted feature and main-branch CI. Phase 3A.2 is approved, merged at `6a83821`,
+and validated by main-branch Run #13. Phase 3A.3 Stage B is implemented and
+locally validated on `phase3a3-formal-integrity`, pending independent review
+and hosted CI; mutations, AI repair, holdout, and timing/PPA remain not started.
 
 ## License
 

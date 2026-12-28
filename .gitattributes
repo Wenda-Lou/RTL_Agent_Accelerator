@@ -15,3 +15,6 @@ reports/phase3a/top/diagnostics/**/*.vcd binary -eol
 # Reviewed diagnostic Sby config/engine-log bytes are hash-referenced evidence.
 reports/phase3a/top/diagnostics/induction_missing_pointer_bounds_d1/config.sby binary -eol
 reports/phase3a/top/diagnostics/induction_missing_pointer_bounds_d1/logfile_induction.txt binary -eol
+
+# Curated Phase 3A.3 per-goal cover witnesses are hash-referenced byte evidence.
+reports/phase3a/integrity/witnesses/**/*.vcd binary -eol

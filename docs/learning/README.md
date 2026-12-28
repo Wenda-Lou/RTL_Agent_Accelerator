@@ -10,16 +10,17 @@ golden model and cocotb verification framework local acceptance gate.
 Phase 3A.1 adds the first formal environment, for the frozen synchronous
 FIFO; it is approved, merged to `main`, and hosted-CI validated. Phase 3A.2
 extends formal verification to the actual top-level pipeline, streaming
-protocol and conditional timing; that work is local and pending independent
-review. These notes distinguish conceptual explanations from the evidence
+protocol and conditional timing; it is approved, merged at `6a83821`, and
+validated by main CI Run #13. Phase 3A.3 Stage B adds payload integrity and
+ordering, locally validated pending independent review. These notes distinguish conceptual explanations from the evidence
 recorded in [PHASE1_REPORT.md](../PHASE1_REPORT.md),
 [PHASE2_REPORT.md](../PHASE2_REPORT.md),
 [PHASE3A_FIFO_REPORT.md](../PHASE3A_FIFO_REPORT.md), and
-[PHASE3A_TOP_REPORT.md](../PHASE3A_TOP_REPORT.md); review corrections
+[PHASE3A_TOP_REPORT.md](../PHASE3A_TOP_REPORT.md), and
+[PHASE3A_INTEGRITY_REPORT.md](../PHASE3A_INTEGRITY_REPORT.md); review corrections
 FV-01–FV-03 are recorded in
 [PHASE3A_FIFO_REVIEW.md](../PHASE3A_FIFO_REVIEW.md). Mutation benchmarks,
-Phase 3A.3 data ordering, AI repair, holdout and timing/PPA are still future
-work.
+AI repair, holdout and timing/PPA are still future work.
 
 Phase 1 worked notes: [phase-01-pipeline-and-flow-control.md](phase-01-pipeline-and-flow-control.md).
 
@@ -28,6 +29,8 @@ Phase 2 worked notes: [phase-02-functional-verification.md](phase-02-functional-
 Phase 3A.1 worked notes: [phase-03a-fifo-formal.md](phase-03a-fifo-formal.md).
 
 Phase 3A.2 worked notes: [phase-03a-top-formal.md](phase-03a-top-formal.md).
+
+Phase 3A.3 Stage B worked notes: [phase-03a3-integrity.md](phase-03a3-integrity.md).
 
 ## Per-phase learning cycle
 

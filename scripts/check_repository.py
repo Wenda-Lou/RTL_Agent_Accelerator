@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check Phase 3A.2 repository hygiene without running accelerator simulations."""
+"""Check Phase 3A.3 repository hygiene without running accelerator simulations."""
 
 from __future__ import annotations
 
@@ -31,11 +31,14 @@ REQUIRED_FILES = (
     "docs/PHASE3A_FIFO_REVIEW.md",
     "docs/PHASE3A_TOP_REPORT.md",
     "docs/PHASE3A_TOP_REVIEW.md",
+    "docs/PHASE3A_INTEGRITY_PLAN.md",
+    "docs/PHASE3A_INTEGRITY_REPORT.md",
     "docs/learning/README.md",
     "docs/learning/phase-01-pipeline-and-flow-control.md",
     "docs/learning/phase-02-functional-verification.md",
     "docs/learning/phase-03a-fifo-formal.md",
     "docs/learning/phase-03a-top-formal.md",
+    "docs/learning/phase-03a3-integrity.md",
     "docs/archive/proposal-v0.md",
     "reports/phase2/README.md",
     "reports/phase2/regression_results.json",
@@ -45,6 +48,10 @@ REQUIRED_FILES = (
     "reports/phase3a/top/README.md",
     "reports/phase3a/top/results.json",
     "reports/phase3a/top/PROPERTY_INVENTORY.md",
+    "reports/phase3a/integrity/README.md",
+    "reports/phase3a/integrity/results.json",
+    "reports/phase3a/integrity/instrumentation.json",
+    "reports/phase3a/integrity/SHA256SUMS.txt",
     "reports/phase1/README.md",
     "reports/phase1/waveforms/README.md",
     "reports/phase1/waveforms/normal.vcd",
@@ -59,6 +66,7 @@ REQUIRED_FILES = (
     "scripts/run_phase2_tests.py",
     "scripts/run_phase3a_fifo_formal.py",
     "scripts/run_phase3a_top_formal.py",
+    "scripts/run_phase3a_integrity_formal.py",
     "scripts/run_smoke.py",
     "reference/__init__.py",
     "reference/siliconpilot_ref/__init__.py",
@@ -72,6 +80,17 @@ REQUIRED_FILES = (
     "formal/top/top_formal.sv",
     "formal/top/top_results.py",
     "formal/top/top_instrumentation.py",
+    "formal/integrity/README.md",
+    "formal/integrity/fifo_ordering.sby",
+    "formal/integrity/fifo_ordering_formal.sv",
+    "formal/integrity/top_integrity.sby",
+    "formal/integrity/top_integrity_formal.sv",
+    "formal/integrity/top_transport.sby",
+    "formal/integrity/comb_integrity.sby",
+    "formal/integrity/comb_integrity_formal.sv",
+    "formal/integrity/integrity_results.py",
+    "formal/integrity/integrity_instrumentation.py",
+    "tests/test_phase3a3_integrity_validation.py",
     "verification/directed/tb_sync_fifo.sv",
     "verification/directed/tb_arithmetic_datapath.sv",
     "verification/directed/tb_dot_product_top.sv",
@@ -173,6 +192,13 @@ def validate() -> list[str]:
     top_witnesses = list((ROOT / "reports" / "phase3a" / "top" / "witnesses").rglob("*.vcd"))
     if not top_witnesses:
         errors.append("missing curated top-level formal witness traces")
+    integrity_witnesses = list(
+        (ROOT / "reports" / "phase3a" / "integrity" / "witnesses").rglob("*.vcd")
+    )
+    if len(integrity_witnesses) != 42:
+        errors.append(
+            f"expected 42 curated Phase 3A.3 cover VCD copies, found {len(integrity_witnesses)}"
+        )
 
     agent_sources = sorted(
         path.relative_to(ROOT).as_posix()
@@ -181,7 +207,7 @@ def validate() -> list[str]:
     )
     if agent_sources:
         errors.append(
-            "Phase 3A.2 must not contain AI agent code yet: "
+            "Phase 3A.3 must not contain AI agent code yet: "
             + ", ".join(agent_sources)
         )
 
@@ -191,14 +217,14 @@ def validate() -> list[str]:
 def main() -> int:
     errors = validate()
     if errors:
-        print("Phase 3A.2 repository checks failed:")
+        print("Phase 3A.3 repository checks failed:")
         for error in errors:
             print(f"  - {error}")
         return 1
 
     print(
-        "Phase 3A.2 repository checks passed: required RTL, reference model, "
-        "cocotb framework, FIFO and top-level formal environments, tests, "
+        "Phase 3A.3 repository checks passed: required RTL, reference model, "
+        "cocotb framework, FIFO/top-level/integrity formal environments, tests, "
         "documents, and evidence files are present and nonempty."
     )
     print(

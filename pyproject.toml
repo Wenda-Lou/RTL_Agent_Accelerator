@@ -4,6 +4,6 @@
 
 [tool.pytest.ini_options]
 minversion = "9.0"
-testpaths = ["verification/infrastructure", "verification/unit"]
+testpaths = ["verification/infrastructure", "verification/unit", "tests"]
 pythonpath = ["."]
 addopts = ["-ra", "--strict-markers", "--strict-config"]

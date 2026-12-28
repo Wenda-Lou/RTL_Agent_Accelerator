@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+<testsuite timestamp="2026-12-28T01:43:51" hostname="host" package="fifo_ordering" id="0" name="cover_d4" tests="29" errors="0" failures="0" time="0" skipped="26">
+<properties>
+<property name="os" value="Windows"/>
+<property name="expect" value="PASS"/>
+<property name="status" value="PASS"/>
+</properties>
+<testcase classname="cover_d4" name="build execution" time="0">
+</testcase>
+<testcase classname="cover_d4" name="Property COVER in fifo_ordering_formal at fifo_ordering_formal.sv:198.17-200.69" time="0" type="COVER" location="fifo_ordering_formal.sv:198.17-200.69" id="CV_F01_tracking_started" tracefile="engine_0\trace0.vcd">
+</testcase>
+<testcase classname="cover_d4" name="Property COVER in fifo_ordering_formal at fifo_ordering_formal.sv:201.17-203.52" time="0" type="COVER" location="fifo_ordering_formal.sv:201.17-203.52" id="CV_F02_tracked_delivery_at_head" tracefile="engine_0\trace0.vcd">
+</testcase>
+<testcase classname="cover_d4" name="Property COVER in fifo_ordering_formal at fifo_ordering_formal.sv:204.17-206.60" time="0" type="COVER" location="fifo_ordering_formal.sv:204.17-206.60" id="CV_F03_tracked_ahead_max" tracefile="engine_0\trace1.vcd">
+</testcase>
+<testcase classname="cover_d4" name="Property ASSERT in fifo_ordering_formal at fifo_ordering_formal.sv:119.17-119.72" time="0" type="ASSERT" location="fifo_ordering_formal.sv:119.17-119.72" id="L01_tracked_head_data">
+<skipped />
+</testcase>
+<testcase classname="cover_d4" name="Property ASSERT in fifo_ordering_formal at fifo_ordering_formal.sv:118.17-118.60" time="0" type="ASSERT" location="fifo_ordering_formal.sv:118.17-118.60" id="L01_tracked_head_valid">
+<skipped />
+</testcase>
+<testcase classname="cover_d4" name="Property ASSERT in fifo_ordering_formal at fifo_ordering_formal.sv:122.17-122.83" time="0" type="ASSERT" location="fifo_ordering_formal.sv:122.17-122.83" id="L02_tracked_ahead_lt_count">
+<skipped />
+</testcase>
+<testcase classname="cover_d4" name="Property ASSERT in fifo_ordering_formal at fifo_ordering_formal.sv:125.17-125.63" time="0" type="ASSERT" location="fifo_ordering_formal.sv:125.17-125.63" id="L03_reset_ends_tracking">
+<skipped />
+</testcase>
+<testcase classname="cover_d4" name="Property ASSERT in fifo_ordering_formal at fifo_ordering_formal.sv:129.13-129.70" time="0" type="ASSERT" location="fifo_ordering_formal.sv:129.13-129.70" id="S_F01_count_bound">
+<skipped />
+</testcase>
+<testcase classname="cover_d4" name="Property ASSERT in fifo_ordering_formal at fifo_ordering_formal.sv:131.17-131.60" time="0" type="ASSERT" location="fifo_ordering_formal.sv:131.17-131.60" id="S_F02_no_underflow">
+<skipped />
+</testcase>
+<testcase classname="cover_d4" name="Property ASSERT in fifo_ordering_formal at fifo_ordering_formal.sv:134.17-134.58" time="0" type="ASSERT" location="fifo_ordering_formal.sv:134.17-134.58" id="S_F03_no_overflow">
+<skipped />
+</testcase>
+<testcase classname="cover_d4" name="Property ASSERT in fifo_ordering_formal at fifo_ordering_formal.sv:136.13-136.79" time="0" type="ASSERT" location="fifo_ordering_formal.sv:136.13-136.79" id="S_F04_read_pointer_bound">
+<skipped />
+</testcase>
+<testcase classname="cover_d4" name="Property ASSERT in fifo_ordering_formal at fifo_ordering_formal.sv:137.13-137.81" time="0" type="ASSERT" location="fifo_ordering_formal.sv:137.13-137.81" id="S_F05_write_pointer_bound">
+<skipped />
+</testcase>
+<testcase classname="cover_d4" name="Property ASSERT in fifo_ordering_formal at fifo_ordering_formal.sv:138.13-139.82" time="0" type="ASSERT" location="fifo_ordering_formal.sv:138.13-139.82" id="S_F06_pointer_count_relation">
+<skipped />
+</testcase>
+<testcase classname="cover_d4" name="Property ASSERT in fifo_ordering_formal at fifo_ordering_formal.sv:140.13-142.68" time="0" type="ASSERT" location="fifo_ordering_formal.sv:140.13-142.68" id="S_F07_partial_pointers_differ">
+<skipped />
+</testcase>
+<testcase classname="cover_d4" name="Property ASSERT in fifo_ordering_formal at fifo_ordering_formal.sv:143.13-145.68" time="0" type="ASSERT" location="fifo_ordering_formal.sv:143.13-145.68" id="S_F08_empty_full_pointers_equal">
+<skipped />
+</testcase>
+<testcase classname="cover_d4" name="Property ASSERT in fifo_ordering_formal at fifo_ordering_formal.sv:147.17-148.65" time="0" type="ASSERT" location="fifo_ordering_formal.sv:147.17-148.65" id="S_F10_tracked_memory_location">
+<skipped />
+</testcase>
+<testcase classname="cover_d4" name="Property ASSERT in fifo_ordering_formal at fifo_ordering_formal.sv:151.13-151.77" time="0" type="ASSERT" location="fifo_ordering_formal.sv:151.13-151.77" id="S_F11_push_matches_external">
+<skipped />
+</testcase>
+<testcase classname="cover_d4" name="Property ASSERT in fifo_ordering_formal at fifo_ordering_formal.sv:152.13-152.74" time="0" type="ASSERT" location="fifo_ordering_formal.sv:152.13-152.74" id="S_F12_pop_matches_external">
+<skipped />
+</testcase>
+<testcase classname="cover_d4" name="Property ASSERT in fifo_ordering_formal at fifo_ordering_formal.sv:153.13-155.75" time="0" type="ASSERT" location="fifo_ordering_formal.sv:153.13-155.75" id="S_F13_ready_equation">
+<skipped />
+</testcase>
+<testcase classname="cover_d4" name="Property ASSERT in fifo_ordering_formal at fifo_ordering_formal.sv:156.13-157.73" time="0" type="ASSERT" location="fifo_ordering_formal.sv:156.13-157.73" id="S_F14_valid_equation">
+<skipped />
+</testcase>
+<testcase classname="cover_d4" name="Property ASSERT in fifo_ordering_formal at fifo_ordering_formal.sv:160.28-161.83" time="0" type="ASSERT" location="fifo_ordering_formal.sv:160.28-161.83" id="S_F15_push_only_increments">
+<skipped />
+</testcase>
+<testcase classname="cover_d4" name="Property ASSERT in fifo_ordering_formal at fifo_ordering_formal.sv:162.28-163.83" time="0" type="ASSERT" location="fifo_ordering_formal.sv:162.28-163.83" id="S_F16_pop_only_decrements">
+<skipped />
+</testcase>
+<testcase classname="cover_d4" name="Property ASSERT in fifo_ordering_formal at fifo_ordering_formal.sv:164.28-165.74" time="0" type="ASSERT" location="fifo_ordering_formal.sv:164.28-165.74" id="S_F17_simultaneous_holds">
+<skipped />
+</testcase>
+<testcase classname="cover_d4" name="Property ASSERT in fifo_ordering_formal at fifo_ordering_formal.sv:166.30-167.74" time="0" type="ASSERT" location="fifo_ordering_formal.sv:166.30-167.74" id="S_F18_idle_holds">
+<skipped />
+</testcase>
+<testcase classname="cover_d4" name="Property ASSERT in fifo_ordering_formal at fifo_ordering_formal.sv:172.21-173.77" time="0" type="ASSERT" location="fifo_ordering_formal.sv:172.21-173.77" id="S_F19_write_ptr_advances">
+<skipped />
+</testcase>
+<testcase classname="cover_d4" name="Property ASSERT in fifo_ordering_formal at fifo_ordering_formal.sv:175.21-176.82" time="0" type="ASSERT" location="fifo_ordering_formal.sv:175.21-176.82" id="S_F20_write_ptr_holds">
+<skipped />
+</testcase>
+<testcase classname="cover_d4" name="Property ASSERT in fifo_ordering_formal at fifo_ordering_formal.sv:179.21-180.75" time="0" type="ASSERT" location="fifo_ordering_formal.sv:179.21-180.75" id="S_F21_read_ptr_advances">
+<skipped />
+</testcase>
+<testcase classname="cover_d4" name="Property ASSERT in fifo_ordering_formal at fifo_ordering_formal.sv:182.21-183.80" time="0" type="ASSERT" location="fifo_ordering_formal.sv:182.21-183.80" id="S_F22_read_ptr_holds">
+<skipped />
+</testcase>
+<testcase classname="cover_d4" name="Property ASSERT in fifo_ordering_formal at fifo_ordering_formal.sv:187.17-189.57" time="0" type="ASSERT" location="fifo_ordering_formal.sv:187.17-189.57" id="S_F23_reset_clears_control">
+<skipped />
+</testcase>
+<system-out>SBY  1:43:50 [reports/generated/phase3a/integrity/jobs/all/tasks/fifo_cover_d4] Removing directory '<workspace>\reports\generated\phase3a\integrity\jobs\all\tasks\fifo_cover_d4'.
+SBY  1:43:50 [reports/generated/phase3a/integrity/jobs/all/tasks/fifo_cover_d4] Copy '<workspace>\rtl\sync_fifo.sv' to '<workspace>\reports\generated\phase3a\integrity\jobs\all\tasks\fifo_cover_d4\src\sync_fifo.sv'.
+SBY  1:43:50 [reports/generated/phase3a/integrity/jobs/all/tasks/fifo_cover_d4] Copy '<workspace>\formal\integrity\fifo_ordering_formal.sv' to '<workspace>\reports\generated\phase3a\integrity\jobs\all\tasks\fifo_cover_d4\src\fifo_ordering_formal.sv'.
+SBY  1:43:50 [reports/generated/phase3a/integrity/jobs/all/tasks/fifo_cover_d4] engine_0: smtbmc z3
+SBY  1:43:50 [reports/generated/phase3a/integrity/jobs/all/tasks/fifo_cover_d4] base: starting process &quot;cd reports/generated/phase3a/integrity/jobs/all/tasks/fifo_cover_d4/src&amp; yosys -ql ../model/design.log ../model/design.ys&quot;
+SBY  1:43:50 [reports/generated/phase3a/integrity/jobs/all/tasks/fifo_cover_d4] base: finished (returncode=0)
+SBY  1:43:50 [reports/generated/phase3a/integrity/jobs/all/tasks/fifo_cover_d4] prep: starting process &quot;cd reports/generated/phase3a/integrity/jobs/all/tasks/fifo_cover_d4/model&amp; yosys -ql design_prep.log design_prep.ys&quot;
+SBY  1:43:50 [reports/generated/phase3a/integrity/jobs/all/tasks/fifo_cover_d4] prep: finished (returncode=0)
+SBY  1:43:50 [reports/generated/phase3a/integrity/jobs/all/tasks/fifo_cover_d4] smt2: starting process &quot;cd reports/generated/phase3a/integrity/jobs/all/tasks/fifo_cover_d4/model&amp; yosys -ql design_smt2.log design_smt2.ys&quot;
+SBY  1:43:50 [reports/generated/phase3a/integrity/jobs/all/tasks/fifo_cover_d4] smt2: finished (returncode=0)
+SBY  1:43:50 [reports/generated/phase3a/integrity/jobs/all/tasks/fifo_cover_d4] engine_0: starting process &quot;cd reports/generated/phase3a/integrity/jobs/all/tasks/fifo_cover_d4&amp; yosys-smtbmc -s z3 --presat -c --noprogress -t 50  --append 0 --dump-vcd engine_0/trace%.vcd --dump-yw engine_0/trace%.yw --dump-vlogtb engine_0/trace%_tb.v --dump-smtc engine_0/trace%.smtc model/design_smt2.smt2&quot;
+SBY  1:43:51 [reports/generated/phase3a/integrity/jobs/all/tasks/fifo_cover_d4] engine_0: ##   0:00:00  Solver: z3
+SBY  1:43:51 [reports/generated/phase3a/integrity/jobs/all/tasks/fifo_cover_d4] engine_0: ##   0:00:00  Checking cover reachability in step 0..
+SBY  1:43:51 [reports/generated/phase3a/integrity/jobs/all/tasks/fifo_cover_d4] engine_0: ##   0:00:00  Checking cover reachability in step 1..
+SBY  1:43:51 [reports/generated/phase3a/integrity/jobs/all/tasks/fifo_cover_d4] engine_0: ##   0:00:00  Checking cover reachability in step 2..
+SBY  1:43:51 [reports/generated/phase3a/integrity/jobs/all/tasks/fifo_cover_d4] engine_0: ##   0:00:00  Checking cover reachability in step 3..
+SBY  1:43:51 [reports/generated/phase3a/integrity/jobs/all/tasks/fifo_cover_d4] engine_0: ##   0:00:00  Reached cover statement in step 3 at fifo_ordering_formal: CV_F01_tracking_started
+SBY  1:43:51 [reports/generated/phase3a/integrity/jobs/all/tasks/fifo_cover_d4] engine_0: ##   0:00:00  Reached cover statement in step 3 at fifo_ordering_formal: CV_F02_tracked_delivery_at_head
+SBY  1:43:51 [reports/generated/phase3a/integrity/jobs/all/tasks/fifo_cover_d4] engine_0: ##   0:00:00  Writing trace to VCD file: engine_0/trace0.vcd
+SBY  1:43:51 [reports/generated/phase3a/integrity/jobs/all/tasks/fifo_cover_d4] engine_0: ##   0:00:00  Writing trace to Verilog testbench: engine_0/trace0_tb.v
+SBY  1:43:51 [reports/generated/phase3a/integrity/jobs/all/tasks/fifo_cover_d4] engine_0: ##   0:00:00  Writing trace to constraints file: engine_0/trace0.smtc
+SBY  1:43:51 [reports/generated/phase3a/integrity/jobs/all/tasks/fifo_cover_d4] engine_0: ##   0:00:00  Writing trace to Yosys witness file: engine_0/trace0.yw
+SBY  1:43:51 [reports/generated/phase3a/integrity/jobs/all/tasks/fifo_cover_d4] engine_0: ##   0:00:00  Checking cover reachability in step 3..
+SBY  1:43:51 [reports/generated/phase3a/integrity/jobs/all/tasks/fifo_cover_d4] engine_0: ##   0:00:00  Checking cover reachability in step 4..
+SBY  1:43:51 [reports/generated/phase3a/integrity/jobs/all/tasks/fifo_cover_d4] engine_0: ##   0:00:00  Checking cover reachability in step 5..
+SBY  1:43:51 [reports/generated/phase3a/integrity/jobs/all/tasks/fifo_cover_d4] engine_0: ##   0:00:00  Checking cover reachability in step 6..
+SBY  1:43:51 [reports/generated/phase3a/integrity/jobs/all/tasks/fifo_cover_d4] engine_0: ##   0:00:00  Reached cover statement in step 6 at fifo_ordering_formal: CV_F03_tracked_ahead_max
+SBY  1:43:51 [reports/generated/phase3a/integrity/jobs/all/tasks/fifo_cover_d4] engine_0: ##   0:00:00  Writing trace to VCD file: engine_0/trace1.vcd
+SBY  1:43:51 [reports/generated/phase3a/integrity/jobs/all/tasks/fifo_cover_d4] engine_0: ##   0:00:00  Writing trace to Verilog testbench: engine_0/trace1_tb.v
+SBY  1:43:51 [reports/generated/phase3a/integrity/jobs/all/tasks/fifo_cover_d4] engine_0: ##   0:00:00  Writing trace to constraints file: engine_0/trace1.smtc
+SBY  1:43:51 [reports/generated/phase3a/integrity/jobs/all/tasks/fifo_cover_d4] engine_0: ##   0:00:00  Writing trace to Yosys witness file: engine_0/trace1.yw
+SBY  1:43:51 [reports/generated/phase3a/integrity/jobs/all/tasks/fifo_cover_d4] engine_0: ##   0:00:00  Status: passed
+SBY  1:43:51 [reports/generated/phase3a/integrity/jobs/all/tasks/fifo_cover_d4] engine_0: finished (returncode=0)
+SBY  1:43:51 [reports/generated/phase3a/integrity/jobs/all/tasks/fifo_cover_d4] engine_0: Status returned by engine: pass
+SBY  1:43:51 [reports/generated/phase3a/integrity/jobs/all/tasks/fifo_cover_d4] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY  1:43:51 [reports/generated/phase3a/integrity/jobs/all/tasks/fifo_cover_d4] summary: Elapsed process time unvailable on Windows
+SBY  1:43:51 [reports/generated/phase3a/integrity/jobs/all/tasks/fifo_cover_d4] summary: engine_0 (smtbmc z3) returned pass
+SBY  1:43:51 [reports/generated/phase3a/integrity/jobs/all/tasks/fifo_cover_d4] summary: cover trace: reports\generated\phase3a\integrity\jobs\all\tasks\fifo_cover_d4\engine_0\trace0.vcd
+SBY  1:43:51 [reports/generated/phase3a/integrity/jobs/all/tasks/fifo_cover_d4] summary:   reached cover statement fifo_ordering_formal.CV_F01_tracking_started at fifo_ordering_formal.sv:198.17-200.69 step 3
+SBY  1:43:51 [reports/generated/phase3a/integrity/jobs/all/tasks/fifo_cover_d4] summary:   reached cover statement fifo_ordering_formal.CV_F02_tracked_delivery_at_head at fifo_ordering_formal.sv:201.17-203.52 step 3
+SBY  1:43:51 [reports/generated/phase3a/integrity/jobs/all/tasks/fifo_cover_d4] summary: cover trace: reports\generated\phase3a\integrity\jobs\all\tasks\fifo_cover_d4\engine_0\trace1.vcd
+SBY  1:43:51 [reports/generated/phase3a/integrity/jobs/all/tasks/fifo_cover_d4] summary:   reached cover statement fifo_ordering_formal.CV_F03_tracked_ahead_max at fifo_ordering_formal.sv:204.17-206.60 step 6
+SBY  1:43:51 [reports/generated/phase3a/integrity/jobs/all/tasks/fifo_cover_d4] DONE (PASS, rc=0)
+</system-out>
+<system-err>
+</system-err>
+</testsuite>
+</testsuites>

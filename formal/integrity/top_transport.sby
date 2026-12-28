@@ -1,0 +1,49 @@
+# Phase 3A.3 Strategy C transport proof (approved blocking gate).
+# The four actual RTL lane_product nets are cut free after flattening.  The
+# checker records those cut values at tracked acceptance and proves that the
+# eventual out_data equals their independently written wide signed sum.
+# The standalone comb_integrity proof supplies the missing lane equivalence.
+
+[tasks]
+--pycode-begin--
+for mode in ("bmc", "prove", "cover"):
+    for depth in (1, 3, 4):
+        output(f"{mode}_d{depth} {mode} d{depth} cap_{mode}_d{depth}")
+--pycode-end--
+
+[options]
+bmc: mode bmc
+bmc: depth 32
+# Depth-specific approved caps are selected by explicit per-task tags below.
+prove: mode prove
+prove: depth 20
+cap_bmc_d1: timeout 360
+cap_bmc_d3: timeout 840
+cap_bmc_d4: timeout 840
+cover: mode cover
+cover: depth 50
+cap_prove_d1: timeout 180
+cap_prove_d3: timeout 240
+cap_prove_d4: timeout 240
+cap_cover_d1: timeout 90
+cap_cover_d3: timeout 90
+cap_cover_d4: timeout 90
+
+[engines]
+smtbmc z3
+
+[script]
+d1: read_slang --formal --top top_integrity_formal -DTRANSPORT_ONLY -G FIFO_DEPTH=1 sync_fifo.sv int8_multiply_lanes.sv dot_product_add_tree.sv dot_product_top.sv top_integrity_formal.sv
+d3: read_slang --formal --top top_integrity_formal -DTRANSPORT_ONLY -G FIFO_DEPTH=3 sync_fifo.sv int8_multiply_lanes.sv dot_product_add_tree.sv dot_product_top.sv top_integrity_formal.sv
+d4: read_slang --formal --top top_integrity_formal -DTRANSPORT_ONLY -G FIFO_DEPTH=4 sync_fifo.sv int8_multiply_lanes.sv dot_product_add_tree.sv dot_product_top.sv top_integrity_formal.sv
+prep -flatten -top top_integrity_formal
+tee -o cutpoints.txt select -list w:dut.lane_product*
+cutpoint w:dut.lane_product*
+opt_clean
+
+[files]
+rtl/sync_fifo.sv
+rtl/int8_multiply_lanes.sv
+rtl/dot_product_add_tree.sv
+rtl/dot_product_top.sv
+formal/integrity/top_integrity_formal.sv

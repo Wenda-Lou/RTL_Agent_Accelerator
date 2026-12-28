@@ -1,0 +1,87 @@
+SBY  1:35:44 [reports/generated/phase3a/integrity/jobs/all/tasks/transport_bmc_d1] Removing directory '<workspace>\reports\generated\phase3a\integrity\jobs\all\tasks\transport_bmc_d1'.
+SBY  1:35:44 [reports/generated/phase3a/integrity/jobs/all/tasks/transport_bmc_d1] Copy '<workspace>\rtl\sync_fifo.sv' to '<workspace>\reports\generated\phase3a\integrity\jobs\all\tasks\transport_bmc_d1\src\sync_fifo.sv'.
+SBY  1:35:44 [reports/generated/phase3a/integrity/jobs/all/tasks/transport_bmc_d1] Copy '<workspace>\rtl\int8_multiply_lanes.sv' to '<workspace>\reports\generated\phase3a\integrity\jobs\all\tasks\transport_bmc_d1\src\int8_multiply_lanes.sv'.
+SBY  1:35:44 [reports/generated/phase3a/integrity/jobs/all/tasks/transport_bmc_d1] Copy '<workspace>\rtl\dot_product_add_tree.sv' to '<workspace>\reports\generated\phase3a\integrity\jobs\all\tasks\transport_bmc_d1\src\dot_product_add_tree.sv'.
+SBY  1:35:44 [reports/generated/phase3a/integrity/jobs/all/tasks/transport_bmc_d1] Copy '<workspace>\rtl\dot_product_top.sv' to '<workspace>\reports\generated\phase3a\integrity\jobs\all\tasks\transport_bmc_d1\src\dot_product_top.sv'.
+SBY  1:35:44 [reports/generated/phase3a/integrity/jobs/all/tasks/transport_bmc_d1] Copy '<workspace>\formal\integrity\top_integrity_formal.sv' to '<workspace>\reports\generated\phase3a\integrity\jobs\all\tasks\transport_bmc_d1\src\top_integrity_formal.sv'.
+SBY  1:35:44 [reports/generated/phase3a/integrity/jobs/all/tasks/transport_bmc_d1] engine_0: smtbmc z3
+SBY  1:35:44 [reports/generated/phase3a/integrity/jobs/all/tasks/transport_bmc_d1] base: starting process "cd reports/generated/phase3a/integrity/jobs/all/tasks/transport_bmc_d1/src& yosys -ql ../model/design.log ../model/design.ys"
+SBY  1:35:44 [reports/generated/phase3a/integrity/jobs/all/tasks/transport_bmc_d1] base: finished (returncode=0)
+SBY  1:35:44 [reports/generated/phase3a/integrity/jobs/all/tasks/transport_bmc_d1] prep: starting process "cd reports/generated/phase3a/integrity/jobs/all/tasks/transport_bmc_d1/model& yosys -ql design_prep.log design_prep.ys"
+SBY  1:35:45 [reports/generated/phase3a/integrity/jobs/all/tasks/transport_bmc_d1] prep: finished (returncode=0)
+SBY  1:35:45 [reports/generated/phase3a/integrity/jobs/all/tasks/transport_bmc_d1] smt2: starting process "cd reports/generated/phase3a/integrity/jobs/all/tasks/transport_bmc_d1/model& yosys -ql design_smt2.log design_smt2.ys"
+SBY  1:35:45 [reports/generated/phase3a/integrity/jobs/all/tasks/transport_bmc_d1] smt2: finished (returncode=0)
+SBY  1:35:45 [reports/generated/phase3a/integrity/jobs/all/tasks/transport_bmc_d1] engine_0: starting process "cd reports/generated/phase3a/integrity/jobs/all/tasks/transport_bmc_d1& yosys-smtbmc -s z3 --presat --noprogress -t 32  --append 0 --dump-vcd engine_0/trace.vcd --dump-yw engine_0/trace.yw --dump-vlogtb engine_0/trace_tb.v --dump-smtc engine_0/trace.smtc model/design_smt2.smt2"
+SBY  1:35:45 [reports/generated/phase3a/integrity/jobs/all/tasks/transport_bmc_d1] engine_0: ##   0:00:00  Solver: z3
+SBY  1:35:45 [reports/generated/phase3a/integrity/jobs/all/tasks/transport_bmc_d1] engine_0: ##   0:00:00  Checking assumptions in step 0..
+SBY  1:35:45 [reports/generated/phase3a/integrity/jobs/all/tasks/transport_bmc_d1] engine_0: ##   0:00:00  Checking assertions in step 0..
+SBY  1:35:45 [reports/generated/phase3a/integrity/jobs/all/tasks/transport_bmc_d1] engine_0: ##   0:00:00  Checking assumptions in step 1..
+SBY  1:35:45 [reports/generated/phase3a/integrity/jobs/all/tasks/transport_bmc_d1] engine_0: ##   0:00:00  Checking assertions in step 1..
+SBY  1:35:45 [reports/generated/phase3a/integrity/jobs/all/tasks/transport_bmc_d1] engine_0: ##   0:00:00  Checking assumptions in step 2..
+SBY  1:35:45 [reports/generated/phase3a/integrity/jobs/all/tasks/transport_bmc_d1] engine_0: ##   0:00:00  Checking assertions in step 2..
+SBY  1:35:45 [reports/generated/phase3a/integrity/jobs/all/tasks/transport_bmc_d1] engine_0: ##   0:00:00  Checking assumptions in step 3..
+SBY  1:35:45 [reports/generated/phase3a/integrity/jobs/all/tasks/transport_bmc_d1] engine_0: ##   0:00:00  Checking assertions in step 3..
+SBY  1:35:45 [reports/generated/phase3a/integrity/jobs/all/tasks/transport_bmc_d1] engine_0: ##   0:00:00  Checking assumptions in step 4..
+SBY  1:35:45 [reports/generated/phase3a/integrity/jobs/all/tasks/transport_bmc_d1] engine_0: ##   0:00:00  Checking assertions in step 4..
+SBY  1:35:45 [reports/generated/phase3a/integrity/jobs/all/tasks/transport_bmc_d1] engine_0: ##   0:00:00  Checking assumptions in step 5..
+SBY  1:35:45 [reports/generated/phase3a/integrity/jobs/all/tasks/transport_bmc_d1] engine_0: ##   0:00:00  Checking assertions in step 5..
+SBY  1:35:45 [reports/generated/phase3a/integrity/jobs/all/tasks/transport_bmc_d1] engine_0: ##   0:00:00  Checking assumptions in step 6..
+SBY  1:35:45 [reports/generated/phase3a/integrity/jobs/all/tasks/transport_bmc_d1] engine_0: ##   0:00:00  Checking assertions in step 6..
+SBY  1:35:46 [reports/generated/phase3a/integrity/jobs/all/tasks/transport_bmc_d1] engine_0: ##   0:00:01  Checking assumptions in step 7..
+SBY  1:35:46 [reports/generated/phase3a/integrity/jobs/all/tasks/transport_bmc_d1] engine_0: ##   0:00:01  Checking assertions in step 7..
+SBY  1:35:47 [reports/generated/phase3a/integrity/jobs/all/tasks/transport_bmc_d1] engine_0: ##   0:00:02  Checking assumptions in step 8..
+SBY  1:35:47 [reports/generated/phase3a/integrity/jobs/all/tasks/transport_bmc_d1] engine_0: ##   0:00:02  Checking assertions in step 8..
+SBY  1:35:48 [reports/generated/phase3a/integrity/jobs/all/tasks/transport_bmc_d1] engine_0: ##   0:00:02  Checking assumptions in step 9..
+SBY  1:35:48 [reports/generated/phase3a/integrity/jobs/all/tasks/transport_bmc_d1] engine_0: ##   0:00:03  Checking assertions in step 9..
+SBY  1:35:48 [reports/generated/phase3a/integrity/jobs/all/tasks/transport_bmc_d1] engine_0: ##   0:00:03  Checking assumptions in step 10..
+SBY  1:35:48 [reports/generated/phase3a/integrity/jobs/all/tasks/transport_bmc_d1] engine_0: ##   0:00:03  Checking assertions in step 10..
+SBY  1:35:49 [reports/generated/phase3a/integrity/jobs/all/tasks/transport_bmc_d1] engine_0: ##   0:00:04  Checking assumptions in step 11..
+SBY  1:35:49 [reports/generated/phase3a/integrity/jobs/all/tasks/transport_bmc_d1] engine_0: ##   0:00:04  Checking assertions in step 11..
+SBY  1:35:50 [reports/generated/phase3a/integrity/jobs/all/tasks/transport_bmc_d1] engine_0: ##   0:00:04  Checking assumptions in step 12..
+SBY  1:35:50 [reports/generated/phase3a/integrity/jobs/all/tasks/transport_bmc_d1] engine_0: ##   0:00:04  Checking assertions in step 12..
+SBY  1:35:51 [reports/generated/phase3a/integrity/jobs/all/tasks/transport_bmc_d1] engine_0: ##   0:00:05  Checking assumptions in step 13..
+SBY  1:35:51 [reports/generated/phase3a/integrity/jobs/all/tasks/transport_bmc_d1] engine_0: ##   0:00:06  Checking assertions in step 13..
+SBY  1:35:52 [reports/generated/phase3a/integrity/jobs/all/tasks/transport_bmc_d1] engine_0: ##   0:00:07  Checking assumptions in step 14..
+SBY  1:35:52 [reports/generated/phase3a/integrity/jobs/all/tasks/transport_bmc_d1] engine_0: ##   0:00:07  Checking assertions in step 14..
+SBY  1:35:53 [reports/generated/phase3a/integrity/jobs/all/tasks/transport_bmc_d1] engine_0: ##   0:00:08  Checking assumptions in step 15..
+SBY  1:35:53 [reports/generated/phase3a/integrity/jobs/all/tasks/transport_bmc_d1] engine_0: ##   0:00:08  Checking assertions in step 15..
+SBY  1:35:54 [reports/generated/phase3a/integrity/jobs/all/tasks/transport_bmc_d1] engine_0: ##   0:00:09  Checking assumptions in step 16..
+SBY  1:35:55 [reports/generated/phase3a/integrity/jobs/all/tasks/transport_bmc_d1] engine_0: ##   0:00:09  Checking assertions in step 16..
+SBY  1:35:56 [reports/generated/phase3a/integrity/jobs/all/tasks/transport_bmc_d1] engine_0: ##   0:00:11  Checking assumptions in step 17..
+SBY  1:35:57 [reports/generated/phase3a/integrity/jobs/all/tasks/transport_bmc_d1] engine_0: ##   0:00:11  Checking assertions in step 17..
+SBY  1:35:58 [reports/generated/phase3a/integrity/jobs/all/tasks/transport_bmc_d1] engine_0: ##   0:00:12  Checking assumptions in step 18..
+SBY  1:35:58 [reports/generated/phase3a/integrity/jobs/all/tasks/transport_bmc_d1] engine_0: ##   0:00:13  Checking assertions in step 18..
+SBY  1:35:59 [reports/generated/phase3a/integrity/jobs/all/tasks/transport_bmc_d1] engine_0: ##   0:00:14  Checking assumptions in step 19..
+SBY  1:36:00 [reports/generated/phase3a/integrity/jobs/all/tasks/transport_bmc_d1] engine_0: ##   0:00:14  Checking assertions in step 19..
+SBY  1:36:01 [reports/generated/phase3a/integrity/jobs/all/tasks/transport_bmc_d1] engine_0: ##   0:00:15  Checking assumptions in step 20..
+SBY  1:36:02 [reports/generated/phase3a/integrity/jobs/all/tasks/transport_bmc_d1] engine_0: ##   0:00:16  Checking assertions in step 20..
+SBY  1:36:03 [reports/generated/phase3a/integrity/jobs/all/tasks/transport_bmc_d1] engine_0: ##   0:00:17  Checking assumptions in step 21..
+SBY  1:36:04 [reports/generated/phase3a/integrity/jobs/all/tasks/transport_bmc_d1] engine_0: ##   0:00:18  Checking assertions in step 21..
+SBY  1:36:05 [reports/generated/phase3a/integrity/jobs/all/tasks/transport_bmc_d1] engine_0: ##   0:00:19  Checking assumptions in step 22..
+SBY  1:36:06 [reports/generated/phase3a/integrity/jobs/all/tasks/transport_bmc_d1] engine_0: ##   0:00:21  Checking assertions in step 22..
+SBY  1:36:07 [reports/generated/phase3a/integrity/jobs/all/tasks/transport_bmc_d1] engine_0: ##   0:00:22  Checking assumptions in step 23..
+SBY  1:36:16 [reports/generated/phase3a/integrity/jobs/all/tasks/transport_bmc_d1] engine_0: ##   0:00:31  Checking assertions in step 23..
+SBY  1:36:17 [reports/generated/phase3a/integrity/jobs/all/tasks/transport_bmc_d1] engine_0: ##   0:00:32  Checking assumptions in step 24..
+SBY  1:36:20 [reports/generated/phase3a/integrity/jobs/all/tasks/transport_bmc_d1] engine_0: ##   0:00:35  Checking assertions in step 24..
+SBY  1:36:22 [reports/generated/phase3a/integrity/jobs/all/tasks/transport_bmc_d1] engine_0: ##   0:00:37  Checking assumptions in step 25..
+SBY  1:36:27 [reports/generated/phase3a/integrity/jobs/all/tasks/transport_bmc_d1] engine_0: ##   0:00:41  Checking assertions in step 25..
+SBY  1:36:28 [reports/generated/phase3a/integrity/jobs/all/tasks/transport_bmc_d1] engine_0: ##   0:00:42  Checking assumptions in step 26..
+SBY  1:36:32 [reports/generated/phase3a/integrity/jobs/all/tasks/transport_bmc_d1] engine_0: ##   0:00:46  Checking assertions in step 26..
+SBY  1:36:36 [reports/generated/phase3a/integrity/jobs/all/tasks/transport_bmc_d1] engine_0: ##   0:00:50  Checking assumptions in step 27..
+SBY  1:36:40 [reports/generated/phase3a/integrity/jobs/all/tasks/transport_bmc_d1] engine_0: ##   0:00:55  Checking assertions in step 27..
+SBY  1:36:42 [reports/generated/phase3a/integrity/jobs/all/tasks/transport_bmc_d1] engine_0: ##   0:00:57  Checking assumptions in step 28..
+SBY  1:36:47 [reports/generated/phase3a/integrity/jobs/all/tasks/transport_bmc_d1] engine_0: ##   0:01:01  Checking assertions in step 28..
+SBY  1:36:48 [reports/generated/phase3a/integrity/jobs/all/tasks/transport_bmc_d1] engine_0: ##   0:01:03  Checking assumptions in step 29..
+SBY  1:36:57 [reports/generated/phase3a/integrity/jobs/all/tasks/transport_bmc_d1] engine_0: ##   0:01:12  Checking assertions in step 29..
+SBY  1:37:03 [reports/generated/phase3a/integrity/jobs/all/tasks/transport_bmc_d1] engine_0: ##   0:01:18  Checking assumptions in step 30..
+SBY  1:37:12 [reports/generated/phase3a/integrity/jobs/all/tasks/transport_bmc_d1] engine_0: ##   0:01:26  Checking assertions in step 30..
+SBY  1:37:14 [reports/generated/phase3a/integrity/jobs/all/tasks/transport_bmc_d1] engine_0: ##   0:01:29  Checking assumptions in step 31..
+SBY  1:37:17 [reports/generated/phase3a/integrity/jobs/all/tasks/transport_bmc_d1] engine_0: ##   0:01:32  Checking assertions in step 31..
+SBY  1:37:20 [reports/generated/phase3a/integrity/jobs/all/tasks/transport_bmc_d1] engine_0: ##   0:01:34  Status: passed
+SBY  1:37:20 [reports/generated/phase3a/integrity/jobs/all/tasks/transport_bmc_d1] engine_0: finished (returncode=0)
+SBY  1:37:20 [reports/generated/phase3a/integrity/jobs/all/tasks/transport_bmc_d1] engine_0: Status returned by engine: pass
+SBY  1:37:20 [reports/generated/phase3a/integrity/jobs/all/tasks/transport_bmc_d1] summary: Elapsed clock time [H:MM:SS (secs)]: 0:01:35 (95)
+SBY  1:37:20 [reports/generated/phase3a/integrity/jobs/all/tasks/transport_bmc_d1] summary: Elapsed process time unvailable on Windows
+SBY  1:37:20 [reports/generated/phase3a/integrity/jobs/all/tasks/transport_bmc_d1] summary: engine_0 (smtbmc z3) returned pass
+SBY  1:37:20 [reports/generated/phase3a/integrity/jobs/all/tasks/transport_bmc_d1] summary: engine_0 did not produce any traces
+SBY  1:37:20 [reports/generated/phase3a/integrity/jobs/all/tasks/transport_bmc_d1] DONE (PASS, rc=0)

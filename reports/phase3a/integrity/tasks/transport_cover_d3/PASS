@@ -1,0 +1,32 @@
+Elapsed clock time [H:MM:SS (secs)]: 0:00:00 (0)
+Elapsed process time unvailable on Windows
+engine_0 (smtbmc z3) returned pass
+cover trace: engine_0\trace0.vcd
+cover trace: engine_0\trace0.yw
+  reached cover statement top_integrity_formal.CV_T01_tracked_delivery_zero_ahead at top_integrity_formal.sv:452.17-454.52 step 5
+  reached cover statement top_integrity_formal.CV_T10_tracked_delivery_minus65024 at top_integrity_formal.sv:479.17-482.66 step 5
+cover trace: engine_0\trace1.vcd
+cover trace: engine_0\trace1.yw
+  reached cover statement top_integrity_formal.CV_T09_tracked_delivery_65536 at top_integrity_formal.sv:475.17-478.66 step 5
+cover trace: engine_0\trace2.vcd
+cover trace: engine_0\trace2.yw
+  reached cover statement top_integrity_formal.CV_T04_tracked_accept_full_fifo_simultaneous_pop at top_integrity_formal.sv:460.17-462.81 step 7
+cover trace: engine_0\trace3.vcd
+cover trace: engine_0\trace3.yw
+  reached cover statement top_integrity_formal.CV_T08_tracked_delivered_after_two_output_stalls at top_integrity_formal.sv:472.17-474.83 step 7
+cover trace: engine_0\trace4.vcd
+cover trace: engine_0\trace4.yw
+  reached cover statement top_integrity_formal.CV_T02_tracked_at_max_ahead at top_integrity_formal.sv:455.17-456.79 step 7
+cover trace: engine_0\trace5.vcd
+cover trace: engine_0\trace5.yw
+  reached cover statement top_integrity_formal.CV_T05_tracked_pushed_at_last_addr at top_integrity_formal.sv:463.17-465.56 step 7
+  reached cover statement top_integrity_formal.CV_T06_tracked_popped_after_wrap at top_integrity_formal.sv:466.17-468.75 step 7
+cover trace: engine_0\trace6.vcd
+cover trace: engine_0\trace6.yw
+  reached cover statement top_integrity_formal.CV_T11_tracking_cancelled_occupied_reset_then_delivery at top_integrity_formal.sv:483.17-484.73 step 8
+cover trace: engine_0\trace7.vcd
+cover trace: engine_0\trace7.yw
+  reached cover statement top_integrity_formal.CV_T07_tracked_two_consecutive_global_stalls at top_integrity_formal.sv:469.17-471.52 step 8
+cover trace: engine_0\trace8.vcd
+cover trace: engine_0\trace8.yw
+  reached cover statement top_integrity_formal.CV_T03_tracked_delivery_after_max_ahead at top_integrity_formal.sv:457.17-459.75 step 11
