@@ -1,0 +1,11 @@
+--- a/rtl/sync_fifo.sv
++++ b/rtl/sync_fifo.sv
+@@ -45,7 +45,7 @@
+     assign push = in_valid && in_ready;
+ 
+     // Combinational read of the stored head. There is no bypass from in_data.
+-    assign out_data = memory[read_ptr];
++    assign out_data = memory[(read_ptr == LAST_ADDR) ? '0 : (read_ptr + 1'b1)];
+ 
+     always_ff @(posedge clk) begin
+         if (!rst_n) begin

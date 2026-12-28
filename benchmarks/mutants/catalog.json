@@ -1,0 +1,240 @@
+{
+  "schema": 2,
+  "baseline_commit": "2dc1f950c42d9aad678e45a9f6e58f10607776d3",
+  "description": "Phase 3B curated single-edit mutant catalog. M01-M10 are eligible; E01 is an explicitly equivalent control excluded from every kill-rate denominator.",
+  "mutants": [
+    {
+      "id": "M01",
+      "name": "weight_zero_extension",
+      "file": "rtl/int8_multiply_lanes.sv",
+      "category": "arithmetic/sign-extension",
+      "eligible": true,
+      "description": "Zero-extend signed weight operands instead of sign-extending them in the shared lane multiplier.",
+      "expected_violation": "Independent lane products and numeric output must match ref_lane/ref_dot (C_T01..C_T04, C_T08; scoreboard).",
+      "old": "            right_ext = {{8{right[7]}}, right};\n",
+      "new": "            right_ext = {8'b0, right};\n",
+      "formal": {
+        "sby": "formal/integrity/comb_integrity.sby",
+        "task": null,
+        "timeout_seconds": 120
+      },
+      "patch": "patches/M01.patch",
+      "sim_note": "",
+      "classification": "eligible",
+      "patch_sha256": "97abae1d1c11bc86e25b402a90b5d283c31151d46e24036b8a9f8afa32bf974e",
+      "anchor_sha256": "4d7cbf3f529cc3cb4f8b8e9688547925e7d8b0cd70e428b30c9b1040523ffe2b"
+    },
+    {
+      "id": "M02",
+      "name": "weight_lanes_0_1_swapped",
+      "file": "rtl/int8_multiply_lanes.sv",
+      "category": "arithmetic/lane-permutation",
+      "eligible": true,
+      "description": "Swap the decoded weight bytes of lanes 0 and 1.",
+      "expected_violation": "Lane products equal ref_lane_i (C_T01,C_T02,C_T08; numeric scoreboard).",
+      "old": "    assign w0 = in_data[39:32];\n    assign w1 = in_data[47:40];\n",
+      "new": "    assign w0 = in_data[47:40];\n    assign w1 = in_data[39:32];\n",
+      "formal": {
+        "sby": "formal/integrity/comb_integrity.sby",
+        "task": null,
+        "timeout_seconds": 120
+      },
+      "patch": "patches/M02.patch",
+      "sim_note": "",
+      "classification": "eligible",
+      "patch_sha256": "6426b708018a93d54162a0c915afc20173da34daff6b2b0cb9e3daea0db86bca",
+      "anchor_sha256": "9590c8b9a56487c0140d6a7d45b4d8fb21386f7602a73b4df8f9bef2cfb82fa6"
+    },
+    {
+      "id": "M03",
+      "name": "lane0_adder_input_zero_extended",
+      "file": "rtl/dot_product_add_tree.sv",
+      "category": "arithmetic/add-tree-width",
+      "eligible": true,
+      "description": "Zero-extend lane-0 product into the 17-bit pair adder instead of sign-extending it.",
+      "expected_violation": "Adder tree equals independent wide signed sum for all signed-16 inputs (C_T05; numeric outputs).",
+      "old": "    assign product0_ext = {product0[15], product0};\n",
+      "new": "    assign product0_ext = {1'b0, product0};\n",
+      "formal": {
+        "sby": "formal/integrity/comb_integrity.sby",
+        "task": null,
+        "timeout_seconds": 120
+      },
+      "patch": "patches/M03.patch",
+      "sim_note": "",
+      "classification": "eligible",
+      "patch_sha256": "6b1e4186cc748ab532b6c2b993e9a15ed5f3149b44f163f81dfc62ca78806a46",
+      "anchor_sha256": "37c3b32e85437304358b863baf74cc24e4d4e9da397d78e96f4c8ee80b60735d"
+    },
+    {
+      "id": "M04",
+      "name": "stage1_products_update_during_stall",
+      "file": "rtl/dot_product_top.sv",
+      "category": "pipeline/flow-control",
+      "eligible": true,
+      "description": "Update the four stage-1 product registers on every active edge, even when the global advance is low; valid bits keep the advance guard.",
+      "expected_violation": "Stage-1 captured lanes remain stable while tracked under stall (S_T07 recorded lane; numeric scoreboard).",
+      "old": "    always_ff @(posedge clk) begin\n        if (!rst_n) begin\n            stage1_valid <= 1'b0;\n            stage2_valid <= 1'b0;\n        end else if (advance) begin\n            stage1_valid <= in_valid && in_ready;\n            product0_q <= lane_product0;\n            product1_q <= lane_product1;\n            product2_q <= lane_product2;\n            product3_q <= lane_product3;\n            stage2_valid <= stage1_valid;\n            sum_q <= sum_comb;\n        end\n    end\n",
+      "new": "    always_ff @(posedge clk) begin\n        if (!rst_n) begin\n            stage1_valid <= 1'b0;\n            stage2_valid <= 1'b0;\n        end else begin\n            if (advance) begin\n                stage1_valid <= in_valid && in_ready;\n                stage2_valid <= stage1_valid;\n                sum_q <= sum_comb;\n            end\n            product0_q <= lane_product0;\n            product1_q <= lane_product1;\n            product2_q <= lane_product2;\n            product3_q <= lane_product3;\n        end\n    end\n",
+      "formal": {
+        "sby": "formal/integrity/top_transport.sby",
+        "task": "bmc_d4",
+        "timeout_seconds": 300
+      },
+      "patch": "patches/M04.patch",
+      "sim_note": "",
+      "classification": "eligible",
+      "patch_sha256": "7bd9a45a50900a16b4cc4f0923761eb430a001ae5cc1569751c84d3162bb3aca",
+      "anchor_sha256": "2cc4c47b934826725f45c9e9649c48c6ee42d5bb90486532017b00433400c1a7"
+    },
+    {
+      "id": "M05",
+      "name": "advance_ignores_fifo_backpressure",
+      "file": "rtl/dot_product_top.sv",
+      "category": "pipeline/flow-control",
+      "eligible": true,
+      "description": "Hold advance permanently asserted so stage-2 state advances even when stage2_valid is high and the FIFO is not ready.",
+      "expected_violation": "Top-level safety/accounting/location assertions (top_transport BMC; numeric output mismatch).",
+      "old": "    assign advance = !stage2_valid || fifo_in_ready;\n",
+      "new": "    assign advance = 1'b1;\n",
+      "formal": {
+        "sby": "formal/integrity/top_transport.sby",
+        "task": "bmc_d4",
+        "timeout_seconds": 300
+      },
+      "patch": "patches/M05.patch",
+      "sim_note": "",
+      "classification": "eligible",
+      "patch_sha256": "cc06757d03241690cb9760e4756267c29aa1a65e8715fa9433f7563d67d68f96",
+      "anchor_sha256": "d8902c4bc1bf2b6e5ebd2487d0e54fbe2444de1a04b2dc404cb35457d21facc6"
+    },
+    {
+      "id": "M06",
+      "name": "fifo_head_reads_next_entry",
+      "file": "rtl/sync_fifo.sv",
+      "category": "fifo/pointer-addressing",
+      "eligible": true,
+      "description": "Read the FIFO output from the next address (wrapped) instead of read_ptr.",
+      "expected_violation": "FIFO tracked-head data (L01_tracked_head_data; numeric scoreboard).",
+      "old": "    assign out_data = memory[read_ptr];\n",
+      "new": "    assign out_data = memory[(read_ptr == LAST_ADDR) ? '0 : (read_ptr + 1'b1)];\n",
+      "formal": {
+        "sby": "formal/integrity/fifo_ordering.sby",
+        "task": "bmc_d4",
+        "timeout_seconds": 120
+      },
+      "patch": "patches/M06.patch",
+      "sim_note": "",
+      "classification": "eligible",
+      "patch_sha256": "344a6a01788b3410446cbfe3a17788af5ddab46d09d5d4ef0b6895316306c554",
+      "anchor_sha256": "6ebb66e8c751a0fc4a6202ae038c6f7b4c188dc36ddc1f29bd746cc7bd4bc3aa"
+    },
+    {
+      "id": "M07",
+      "name": "read_pointer_wrap_off_by_one",
+      "file": "rtl/sync_fifo.sv",
+      "category": "fifo/non-power-of-two-wrap",
+      "eligible": true,
+      "description": "Use DEPTH-2 as the read-pointer wrap address instead of LAST_ADDR (an off-by-one wrap; evaluated at DEPTH=3).",
+      "expected_violation": "FIFO ordering/location properties at DEPTH=3 (L/S_F; numeric scoreboard).",
+      "old": "            if (pop) begin\n                if (read_ptr == LAST_ADDR) begin\n",
+      "new": "            if (pop) begin\n                if (read_ptr == ADDR_WIDTH'(DEPTH - 2)) begin\n",
+      "formal": {
+        "sby": "formal/integrity/fifo_ordering.sby",
+        "task": "bmc_d3",
+        "timeout_seconds": 120
+      },
+      "patch": "patches/M07.patch",
+      "sim_note": "",
+      "classification": "eligible",
+      "patch_sha256": "184fe1379cb3362b4f2d90f3795ca4e3afd14ac7b9e757b49bd58c31811284c7",
+      "anchor_sha256": "c4ec56fb5f9d2c3ec7fea1d9e51b226fee3a8ee5b1b7a0c68922b99d27571abb"
+    },
+    {
+      "id": "M08",
+      "name": "full_simultaneous_push_pop_blocked",
+      "file": "rtl/sync_fifo.sv",
+      "category": "fifo/throughput-handshake",
+      "eligible": true,
+      "description": "Drop the pop term from in_ready so a full FIFO refuses a replacement write even when a simultaneous pop frees a slot.",
+      "expected_violation": "Ready equation S02_ready_equation in Phase3A1; directed performance/T05 in Phase3A2; scoreboard if stalls mishandled.",
+      "old": "    assign in_ready = rst_n && ((count != FULL_COUNT) || pop);\n",
+      "new": "    assign in_ready = rst_n && (count != FULL_COUNT);\n",
+      "formal": {
+        "sby": "formal/fifo/fifo.sby",
+        "task": "bmc_d4",
+        "timeout_seconds": 180
+      },
+      "patch": "patches/M08.patch",
+      "sim_note": "",
+      "classification": "eligible",
+      "patch_sha256": "aa463426e89c7573fc56dedd9eab4080f52f3ed48e1171f2c9981b9598608b06",
+      "anchor_sha256": "d534d7be59513f5bba860c4b9592d13f0cca67c994db783ca4d159ef400f16e9"
+    },
+    {
+      "id": "M09",
+      "name": "in_ready_mask_removed_during_reset",
+      "file": "rtl/dot_product_top.sv",
+      "category": "reset/handshake-contract",
+      "eligible": true,
+      "description": "Remove the combinational rst_n mask from in_ready.",
+      "expected_violation": "T01_reset_masks_interface in Phase3A2 (in_ready must be low while reset is active).",
+      "old": "    assign in_ready = rst_n && advance;\n",
+      "new": "    assign in_ready = advance;\n",
+      "formal": {
+        "sby": "formal/top/top.sby",
+        "task": "bmc_d1",
+        "timeout_seconds": 180
+      },
+      "patch": "patches/M09.patch",
+      "sim_note": "",
+      "classification": "eligible",
+      "patch_sha256": "7d3d833bb7d1c1ebae68f3b0297327203735c62151035610fd2e1635f91d1cc3",
+      "anchor_sha256": "b8cbe5e923af4115b399a8d130deb05f3708e46706194bcff9f6e334e8b6de32"
+    },
+    {
+      "id": "M10",
+      "name": "stage2_valid_not_cleared_on_reset",
+      "file": "rtl/dot_product_top.sv",
+      "category": "reset/state-clearing",
+      "eligible": true,
+      "description": "Do not clear stage2_valid in the synchronous reset branch.",
+      "expected_violation": "T01_post_reset_clears_pipeline_valids in Phase3A2; scoreboard/reset test.",
+      "old": "        if (!rst_n) begin\n            stage1_valid <= 1'b0;\n            stage2_valid <= 1'b0;\n        end else if (advance) begin\n",
+      "new": "        if (!rst_n) begin\n            stage1_valid <= 1'b0;\n        end else if (advance) begin\n",
+      "formal": {
+        "sby": "formal/top/top.sby",
+        "task": "bmc_d1",
+        "timeout_seconds": 180
+      },
+      "patch": "patches/M10.patch",
+      "sim_note": "",
+      "classification": "eligible",
+      "patch_sha256": "c829b7df55a7c44d38bb3b5c433cda0f3bc9ac811255f00375e3bc0c98938075",
+      "anchor_sha256": "514208d2451660cb3343690a08c281239c007666b4a0d5fcd3ff2cbe68d8983f"
+    },
+    {
+      "id": "E01",
+      "name": "adder_final_operands_commuted",
+      "file": "rtl/dot_product_add_tree.sv",
+      "category": "equivalent/commutative-addition",
+      "eligible": false,
+      "classification": "equivalent",
+      "equivalence_reason": "Two\u2019s-complement addition is commutative for equal-width signed operands: sum23_ext + sum01_ext is bit-for-bit identical to sum01_ext + sum23_ext for every input; X/Z propagation is symmetric as well.",
+      "description": "Commute the operands of the final 18-bit adder.",
+      "expected_violation": "None: equivalent control; must compile, pass simulation, and pass the targeted unbounded combinational proof; excluded from all kill-rate denominators.",
+      "old": "    assign result = sum01_ext + sum23_ext;\n",
+      "new": "    assign result = sum23_ext + sum01_ext;\n",
+      "formal": {
+        "sby": "formal/integrity/comb_integrity.sby",
+        "task": null,
+        "timeout_seconds": 180
+      },
+      "patch": "patches/E01.patch",
+      "sim_note": "equivalent control",
+      "patch_sha256": "84f2a0676268051f2dcbd6957d964cdb458454ac9b4cbb08b1df67a1531a4df2",
+      "anchor_sha256": "60babb7ab62aae962124c551009fdfbf6417ddb23e6edd458d74a780d25b0011"
+    }
+  ],
+  "stage": "Phase3B Stage B finalized catalog"
+}

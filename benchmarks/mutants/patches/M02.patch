@@ -1,0 +1,13 @@
+--- a/rtl/int8_multiply_lanes.sv
++++ b/rtl/int8_multiply_lanes.sv
+@@ -39,8 +39,8 @@
+     assign x1 = in_data[15:8];
+     assign x2 = in_data[23:16];
+     assign x3 = in_data[31:24];
+-    assign w0 = in_data[39:32];
+-    assign w1 = in_data[47:40];
++    assign w0 = in_data[47:40];
++    assign w1 = in_data[39:32];
+     assign w2 = in_data[55:48];
+     assign w3 = in_data[63:56];
+ 

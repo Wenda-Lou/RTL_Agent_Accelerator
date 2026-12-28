@@ -1,0 +1,1147 @@
+{
+  "aggregate": {
+    "combined_kill_rate": 1.0,
+    "combined_killed": 10,
+    "denominator": 10,
+    "formal_kill_rate": 1.0,
+    "formal_killed": 10,
+    "sim_kill_rate": 0.9,
+    "sim_killed": 9
+  },
+  "baseline_commit": "2dc1f950c42d9aad678e45a9f6e58f10607776d3",
+  "baseline_simulation": {
+    "cases": [
+      {
+        "accepted_target": null,
+        "depth": 4,
+        "error_category": null,
+        "failure_file": null,
+        "runtime_seconds": 0.381,
+        "scenario": "directed-arithmetic",
+        "seed": null,
+        "status": "PASS"
+      },
+      {
+        "accepted_target": null,
+        "depth": 4,
+        "error_category": null,
+        "failure_file": null,
+        "runtime_seconds": 0.311,
+        "scenario": "directed-streaming",
+        "seed": null,
+        "status": "PASS"
+      },
+      {
+        "accepted_target": null,
+        "depth": 4,
+        "error_category": null,
+        "failure_file": null,
+        "runtime_seconds": 0.305,
+        "scenario": "directed-reset",
+        "seed": null,
+        "status": "PASS"
+      },
+      {
+        "accepted_target": null,
+        "depth": 4,
+        "error_category": null,
+        "failure_file": null,
+        "runtime_seconds": 0.29,
+        "scenario": "short-reset-pulse",
+        "seed": null,
+        "status": "PASS"
+      },
+      {
+        "accepted_target": null,
+        "depth": 4,
+        "error_category": null,
+        "failure_file": null,
+        "runtime_seconds": 0.298,
+        "scenario": "performance",
+        "seed": null,
+        "status": "PASS"
+      },
+      {
+        "accepted_target": 64,
+        "depth": 4,
+        "error_category": null,
+        "failure_file": null,
+        "runtime_seconds": 0.339,
+        "scenario": "random-regression",
+        "seed": 4242,
+        "status": "PASS"
+      }
+    ],
+    "failure_category": null,
+    "first_failure": null,
+    "kill_credit": false,
+    "log_directory": "reports/generated/phase3b_stagea/sim/golden",
+    "result": "PASS",
+    "scope": "existing Phase 2 representative suite at depth 4; stop at first failing scenario",
+    "wall_s": 1.925
+  },
+  "mutants": {
+    "M01": {
+      "compile": {
+        "ok": true,
+        "runs": [
+          {
+            "depth": 1,
+            "log": "reports/generated/phase3b_stagea/M01/compile_d1.log",
+            "returncode": 0
+          },
+          {
+            "depth": 3,
+            "log": "reports/generated/phase3b_stagea/M01/compile_d3.log",
+            "returncode": 0
+          },
+          {
+            "depth": 4,
+            "log": "reports/generated/phase3b_stagea/M01/compile_d4.log",
+            "returncode": 0
+          }
+        ]
+      },
+      "definition": {
+        "category": "arithmetic/sign-extension",
+        "description": "Zero-extend signed weight operands instead of sign-extending them in the shared lane multiplier.",
+        "eligible": true,
+        "expected_violation": "Independent lane products and numeric output must match ref_lane/ref_dot (C_T01..C_T04, C_T08; scoreboard).",
+        "file": "rtl/int8_multiply_lanes.sv",
+        "formal": {
+          "sby": "formal/integrity/comb_integrity.sby",
+          "task": null,
+          "timeout_seconds": 120
+        },
+        "id": "M01",
+        "name": "weight_zero_extension",
+        "new": "            right_ext = {8'b0, right};\n",
+        "old": "            right_ext = {{8{right[7]}}, right};\n",
+        "patch": "patches/M01.patch",
+        "sim_note": ""
+      },
+      "eligibility": "eligible",
+      "formal": {
+        "cex_step": 0,
+        "cex_vcd": "reports/generated/phase3b_stagea/M01/work/engine_0/trace.vcd",
+        "console_log": "reports/generated/phase3b_stagea/M01/sby-console.log",
+        "failed_assertions": [
+          "C_T01_lane_product0_matches_ref",
+          "C_T02_lane_product1_matches_ref",
+          "C_T03_lane_product2_matches_ref",
+          "C_T04_lane_product3_matches_ref",
+          "C_T08_reference_dot_matches_lane_sum"
+        ],
+        "failed_summary_lines": [
+          "SBY 16:46:25 [work] summary:   failed assertion comb_integrity_formal.C_T01_lane_product0_matches_ref at comb_integrity_formal.sv:88.9-89.61",
+          "SBY 16:46:25 [work] summary:   failed assertion comb_integrity_formal.C_T03_lane_product2_matches_ref at comb_integrity_formal.sv:92.9-93.61",
+          "SBY 16:46:25 [work] summary:   failed assertion comb_integrity_formal.C_T08_reference_dot_matches_lane_sum at comb_integrity_formal.sv:106.9-107.79",
+          "SBY 16:46:25 [work] summary:   failed assertion comb_integrity_formal.C_T01_lane_product0_matches_ref at comb_integrity_formal.sv:88.9-89.61",
+          "SBY 16:46:25 [work] summary:   failed assertion comb_integrity_formal.C_T02_lane_product1_matches_ref at comb_integrity_formal.sv:90.9-91.61",
+          "SBY 16:46:25 [work] summary:   failed assertion comb_integrity_formal.C_T04_lane_product3_matches_ref at comb_integrity_formal.sv:94.9-95.61",
+          "SBY 16:46:25 [work] summary:   failed assertion comb_integrity_formal.C_T08_reference_dot_matches_lane_sum at comb_integrity_formal.sv:106.9-107.79"
+        ],
+        "result": "FAIL_WITH_CEX",
+        "returncode": 2,
+        "sby": "formal/integrity/comb_integrity.sby",
+        "task": "default",
+        "timeout_seconds": 120,
+        "wall_s": 0.715
+      },
+      "formal_kill_credit": true,
+      "semantic_distinct_observed": true,
+      "simulation": {
+        "cases": [
+          {
+            "accepted_target": null,
+            "depth": 4,
+            "error_category": "arithmetic_mismatch",
+            "failure_file": "reports/generated/phase3b_stagea/sim/M01/failures/directed-arithmetic-d4.json",
+            "mismatch": {
+              "accepted_cycle": 13,
+              "actual": -2490,
+              "expected": 70,
+              "message": "output mismatch for transaction 3: expected 70, got -2490",
+              "observed_cycle": 16,
+              "tx_id": 3
+            },
+            "runtime_seconds": 0.388,
+            "scenario": "directed-arithmetic",
+            "seed": null,
+            "status": "FAIL"
+          }
+        ],
+        "failure_category": "arithmetic_mismatch",
+        "first_failure": {
+          "accepted_target": null,
+          "depth": 4,
+          "error_category": "arithmetic_mismatch",
+          "failure_file": "reports/generated/phase3b_stagea/sim/M01/failures/directed-arithmetic-d4.json",
+          "mismatch": {
+            "accepted_cycle": 13,
+            "actual": -2490,
+            "expected": 70,
+            "message": "output mismatch for transaction 3: expected 70, got -2490",
+            "observed_cycle": 16,
+            "tx_id": 3
+          },
+          "runtime_seconds": 0.388,
+          "scenario": "directed-arithmetic",
+          "seed": null,
+          "status": "FAIL"
+        },
+        "kill_credit": true,
+        "log_directory": "reports/generated/phase3b_stagea/sim/M01",
+        "result": "FAIL",
+        "scope": "existing Phase 2 representative suite at depth 4; stop at first failing scenario",
+        "wall_s": 0.389
+      }
+    },
+    "M02": {
+      "compile": {
+        "ok": true,
+        "runs": [
+          {
+            "depth": 1,
+            "log": "reports/generated/phase3b_stagea/M02/compile_d1.log",
+            "returncode": 0
+          },
+          {
+            "depth": 3,
+            "log": "reports/generated/phase3b_stagea/M02/compile_d3.log",
+            "returncode": 0
+          },
+          {
+            "depth": 4,
+            "log": "reports/generated/phase3b_stagea/M02/compile_d4.log",
+            "returncode": 0
+          }
+        ]
+      },
+      "definition": {
+        "category": "arithmetic/lane-permutation",
+        "description": "Swap the decoded weight bytes of lanes 0 and 1.",
+        "eligible": true,
+        "expected_violation": "Lane products equal ref_lane_i (C_T01,C_T02,C_T08; numeric scoreboard).",
+        "file": "rtl/int8_multiply_lanes.sv",
+        "formal": {
+          "sby": "formal/integrity/comb_integrity.sby",
+          "task": null,
+          "timeout_seconds": 120
+        },
+        "id": "M02",
+        "name": "weight_lanes_0_1_swapped",
+        "new": "    assign w0 = in_data[47:40];\n    assign w1 = in_data[39:32];\n",
+        "old": "    assign w0 = in_data[39:32];\n    assign w1 = in_data[47:40];\n",
+        "patch": "patches/M02.patch",
+        "sim_note": ""
+      },
+      "eligibility": "eligible",
+      "formal": {
+        "cex_step": 0,
+        "cex_vcd": "reports/generated/phase3b_stagea/M02/work/engine_0/trace.vcd",
+        "console_log": "reports/generated/phase3b_stagea/M02/sby-console.log",
+        "failed_assertions": [
+          "C_T01_lane_product0_matches_ref",
+          "C_T02_lane_product1_matches_ref",
+          "C_T08_reference_dot_matches_lane_sum"
+        ],
+        "failed_summary_lines": [
+          "SBY 16:46:26 [work] summary:   failed assertion comb_integrity_formal.C_T01_lane_product0_matches_ref at comb_integrity_formal.sv:88.9-89.61",
+          "SBY 16:46:26 [work] summary:   failed assertion comb_integrity_formal.C_T08_reference_dot_matches_lane_sum at comb_integrity_formal.sv:106.9-107.79",
+          "SBY 16:46:26 [work] summary:   failed assertion comb_integrity_formal.C_T02_lane_product1_matches_ref at comb_integrity_formal.sv:90.9-91.61",
+          "SBY 16:46:26 [work] summary:   failed assertion comb_integrity_formal.C_T08_reference_dot_matches_lane_sum at comb_integrity_formal.sv:106.9-107.79"
+        ],
+        "result": "FAIL_WITH_CEX",
+        "returncode": 2,
+        "sby": "formal/integrity/comb_integrity.sby",
+        "task": "default",
+        "timeout_seconds": 120,
+        "wall_s": 0.681
+      },
+      "formal_kill_credit": true,
+      "semantic_distinct_observed": true,
+      "simulation": {
+        "cases": [
+          {
+            "accepted_target": null,
+            "depth": 4,
+            "error_category": "arithmetic_mismatch",
+            "failure_file": "reports/generated/phase3b_stagea/sim/M02/failures/directed-arithmetic-d4.json",
+            "mismatch": {
+              "accepted_cycle": 8,
+              "actual": 69,
+              "expected": 70,
+              "message": "output mismatch for transaction 2: expected 70, got 69",
+              "observed_cycle": 11,
+              "tx_id": 2
+            },
+            "runtime_seconds": 0.342,
+            "scenario": "directed-arithmetic",
+            "seed": null,
+            "status": "FAIL"
+          }
+        ],
+        "failure_category": "arithmetic_mismatch",
+        "first_failure": {
+          "accepted_target": null,
+          "depth": 4,
+          "error_category": "arithmetic_mismatch",
+          "failure_file": "reports/generated/phase3b_stagea/sim/M02/failures/directed-arithmetic-d4.json",
+          "mismatch": {
+            "accepted_cycle": 8,
+            "actual": 69,
+            "expected": 70,
+            "message": "output mismatch for transaction 2: expected 70, got 69",
+            "observed_cycle": 11,
+            "tx_id": 2
+          },
+          "runtime_seconds": 0.342,
+          "scenario": "directed-arithmetic",
+          "seed": null,
+          "status": "FAIL"
+        },
+        "kill_credit": true,
+        "log_directory": "reports/generated/phase3b_stagea/sim/M02",
+        "result": "FAIL",
+        "scope": "existing Phase 2 representative suite at depth 4; stop at first failing scenario",
+        "wall_s": 0.342
+      }
+    },
+    "M03": {
+      "compile": {
+        "ok": true,
+        "runs": [
+          {
+            "depth": 1,
+            "log": "reports/generated/phase3b_stagea/M03/compile_d1.log",
+            "returncode": 0
+          },
+          {
+            "depth": 3,
+            "log": "reports/generated/phase3b_stagea/M03/compile_d3.log",
+            "returncode": 0
+          },
+          {
+            "depth": 4,
+            "log": "reports/generated/phase3b_stagea/M03/compile_d4.log",
+            "returncode": 0
+          }
+        ]
+      },
+      "definition": {
+        "category": "arithmetic/add-tree-width",
+        "description": "Zero-extend lane-0 product into the 17-bit pair adder instead of sign-extending it.",
+        "eligible": true,
+        "expected_violation": "Adder tree equals independent wide signed sum for all signed-16 inputs (C_T05; numeric outputs).",
+        "file": "rtl/dot_product_add_tree.sv",
+        "formal": {
+          "sby": "formal/integrity/comb_integrity.sby",
+          "task": null,
+          "timeout_seconds": 120
+        },
+        "id": "M03",
+        "name": "lane0_adder_input_zero_extended",
+        "new": "    assign product0_ext = {1'b0, product0};\n",
+        "old": "    assign product0_ext = {product0[15], product0};\n",
+        "patch": "patches/M03.patch",
+        "sim_note": ""
+      },
+      "eligibility": "eligible",
+      "formal": {
+        "cex_step": 0,
+        "cex_vcd": "reports/generated/phase3b_stagea/M03/work/engine_0/trace.vcd",
+        "console_log": "reports/generated/phase3b_stagea/M03/sby-console.log",
+        "failed_assertions": [
+          "C_T05_sum_comb_matches_reference_sum"
+        ],
+        "failed_summary_lines": [
+          "SBY 16:46:27 [work] summary:   failed assertion comb_integrity_formal.C_T05_sum_comb_matches_reference_sum at comb_integrity_formal.sv:96.9-99.59",
+          "SBY 16:46:27 [work] summary:   failed assertion comb_integrity_formal.C_T05_sum_comb_matches_reference_sum at comb_integrity_formal.sv:96.9-99.59"
+        ],
+        "result": "FAIL_WITH_CEX",
+        "returncode": 2,
+        "sby": "formal/integrity/comb_integrity.sby",
+        "task": "default",
+        "timeout_seconds": 120,
+        "wall_s": 0.673
+      },
+      "formal_kill_credit": true,
+      "semantic_distinct_observed": true,
+      "simulation": {
+        "cases": [
+          {
+            "accepted_target": null,
+            "depth": 4,
+            "error_category": "arithmetic_mismatch",
+            "failure_file": "reports/generated/phase3b_stagea/sim/M03/failures/directed-arithmetic-d4.json",
+            "mismatch": {
+              "accepted_cycle": 18,
+              "actual": -65518,
+              "expected": 18,
+              "message": "output mismatch for transaction 4: expected 18, got -65518",
+              "observed_cycle": 21,
+              "tx_id": 4
+            },
+            "runtime_seconds": 0.406,
+            "scenario": "directed-arithmetic",
+            "seed": null,
+            "status": "FAIL"
+          }
+        ],
+        "failure_category": "arithmetic_mismatch",
+        "first_failure": {
+          "accepted_target": null,
+          "depth": 4,
+          "error_category": "arithmetic_mismatch",
+          "failure_file": "reports/generated/phase3b_stagea/sim/M03/failures/directed-arithmetic-d4.json",
+          "mismatch": {
+            "accepted_cycle": 18,
+            "actual": -65518,
+            "expected": 18,
+            "message": "output mismatch for transaction 4: expected 18, got -65518",
+            "observed_cycle": 21,
+            "tx_id": 4
+          },
+          "runtime_seconds": 0.406,
+          "scenario": "directed-arithmetic",
+          "seed": null,
+          "status": "FAIL"
+        },
+        "kill_credit": true,
+        "log_directory": "reports/generated/phase3b_stagea/sim/M03",
+        "result": "FAIL",
+        "scope": "existing Phase 2 representative suite at depth 4; stop at first failing scenario",
+        "wall_s": 0.406
+      }
+    },
+    "M04": {
+      "compile": {
+        "ok": true,
+        "runs": [
+          {
+            "depth": 1,
+            "log": "reports/generated/phase3b_stagea/M04/compile_d1.log",
+            "returncode": 0
+          },
+          {
+            "depth": 3,
+            "log": "reports/generated/phase3b_stagea/M04/compile_d3.log",
+            "returncode": 0
+          },
+          {
+            "depth": 4,
+            "log": "reports/generated/phase3b_stagea/M04/compile_d4.log",
+            "returncode": 0
+          }
+        ]
+      },
+      "definition": {
+        "category": "pipeline/flow-control",
+        "description": "Update the four stage-1 product registers on every active edge, even when the global advance is low; valid bits keep the advance guard.",
+        "eligible": true,
+        "expected_violation": "Stage-1 captured lanes remain stable while tracked under stall (S_T07 recorded lane; numeric scoreboard).",
+        "file": "rtl/dot_product_top.sv",
+        "formal": {
+          "sby": "formal/integrity/top_transport.sby",
+          "task": "bmc_d4",
+          "timeout_seconds": 300
+        },
+        "id": "M04",
+        "name": "stage1_products_update_during_stall",
+        "new": "    always_ff @(posedge clk) begin\n        if (!rst_n) begin\n            stage1_valid <= 1'b0;\n            stage2_valid <= 1'b0;\n        end else begin\n            if (advance) begin\n                stage1_valid <= in_valid && in_ready;\n                stage2_valid <= stage1_valid;\n                sum_q <= sum_comb;\n            end\n            product0_q <= lane_product0;\n            product1_q <= lane_product1;\n            product2_q <= lane_product2;\n            product3_q <= lane_product3;\n        end\n    end\n",
+        "old": "    always_ff @(posedge clk) begin\n        if (!rst_n) begin\n            stage1_valid <= 1'b0;\n            stage2_valid <= 1'b0;\n        end else if (advance) begin\n            stage1_valid <= in_valid && in_ready;\n            product0_q <= lane_product0;\n            product1_q <= lane_product1;\n            product2_q <= lane_product2;\n            product3_q <= lane_product3;\n            stage2_valid <= stage1_valid;\n            sum_q <= sum_comb;\n        end\n    end\n",
+        "patch": "patches/M04.patch",
+        "sim_note": ""
+      },
+      "eligibility": "eligible",
+      "formal": {
+        "cex_step": 9,
+        "cex_vcd": "reports/generated/phase3b_stagea/M04/work/engine_0/trace.vcd",
+        "console_log": "reports/generated/phase3b_stagea/M04/sby-console.log",
+        "failed_assertions": [
+          "S_T07_tracked_stage1_recorded_lane1"
+        ],
+        "failed_summary_lines": [
+          "SBY 16:46:35 [work] summary:   failed assertion top_integrity_formal.S_T07_tracked_stage1_recorded_lane1 at top_integrity_formal.sv:397.21-398.73 step 9"
+        ],
+        "result": "FAIL_WITH_CEX",
+        "returncode": 2,
+        "sby": "formal/integrity/top_transport.sby",
+        "task": "bmc_d4",
+        "timeout_seconds": 300,
+        "wall_s": 6.929
+      },
+      "formal_kill_credit": true,
+      "semantic_distinct_observed": true,
+      "simulation": {
+        "cases": [
+          {
+            "accepted_target": null,
+            "depth": 4,
+            "error_category": null,
+            "failure_file": null,
+            "runtime_seconds": 0.391,
+            "scenario": "directed-arithmetic",
+            "seed": null,
+            "status": "PASS"
+          },
+          {
+            "accepted_target": null,
+            "depth": 4,
+            "error_category": "protocol_violation",
+            "failure_file": "reports/generated/phase3b_stagea/sim/M04/failures/directed-streaming-d4.json",
+            "mismatch": {
+              "message": "compute-stage product0_q changed while the global pipeline was stalled"
+            },
+            "runtime_seconds": 0.326,
+            "scenario": "directed-streaming",
+            "seed": null,
+            "status": "FAIL"
+          }
+        ],
+        "failure_category": "protocol_violation",
+        "first_failure": {
+          "accepted_target": null,
+          "depth": 4,
+          "error_category": "protocol_violation",
+          "failure_file": "reports/generated/phase3b_stagea/sim/M04/failures/directed-streaming-d4.json",
+          "mismatch": {
+            "message": "compute-stage product0_q changed while the global pipeline was stalled"
+          },
+          "runtime_seconds": 0.326,
+          "scenario": "directed-streaming",
+          "seed": null,
+          "status": "FAIL"
+        },
+        "kill_credit": true,
+        "log_directory": "reports/generated/phase3b_stagea/sim/M04",
+        "result": "FAIL",
+        "scope": "existing Phase 2 representative suite at depth 4; stop at first failing scenario",
+        "wall_s": 0.717
+      }
+    },
+    "M05": {
+      "compile": {
+        "ok": true,
+        "runs": [
+          {
+            "depth": 1,
+            "log": "reports/generated/phase3b_stagea/M05/compile_d1.log",
+            "returncode": 0
+          },
+          {
+            "depth": 3,
+            "log": "reports/generated/phase3b_stagea/M05/compile_d3.log",
+            "returncode": 0
+          },
+          {
+            "depth": 4,
+            "log": "reports/generated/phase3b_stagea/M05/compile_d4.log",
+            "returncode": 0
+          }
+        ]
+      },
+      "definition": {
+        "category": "pipeline/flow-control",
+        "description": "Hold advance permanently asserted so stage-2 state advances even when stage2_valid is high and the FIFO is not ready.",
+        "eligible": true,
+        "expected_violation": "Top-level safety/accounting/location assertions (top_transport BMC; numeric output mismatch).",
+        "file": "rtl/dot_product_top.sv",
+        "formal": {
+          "sby": "formal/integrity/top_transport.sby",
+          "task": "bmc_d4",
+          "timeout_seconds": 300
+        },
+        "id": "M05",
+        "name": "advance_ignores_fifo_backpressure",
+        "new": "    assign advance = 1'b1;\n",
+        "old": "    assign advance = !stage2_valid || fifo_in_ready;\n",
+        "patch": "patches/M05.patch",
+        "sim_note": ""
+      },
+      "eligibility": "eligible",
+      "formal": {
+        "cex_step": 8,
+        "cex_vcd": "reports/generated/phase3b_stagea/M05/work/engine_0/trace.vcd",
+        "console_log": "reports/generated/phase3b_stagea/M05/sby-console.log",
+        "failed_assertions": [
+          "S_T04_ghost_next_in_range"
+        ],
+        "failed_summary_lines": [
+          "SBY 16:46:40 [work] summary:   failed assertion top_integrity_formal.S_T04_ghost_next_in_range at top_integrity_formal.sv:365.13-366.59 step 8"
+        ],
+        "result": "FAIL_WITH_CEX",
+        "returncode": 2,
+        "sby": "formal/integrity/top_transport.sby",
+        "task": "bmc_d4",
+        "timeout_seconds": 300,
+        "wall_s": 4.406
+      },
+      "formal_kill_credit": true,
+      "semantic_distinct_observed": true,
+      "simulation": {
+        "cases": [
+          {
+            "accepted_target": null,
+            "depth": 4,
+            "error_category": null,
+            "failure_file": null,
+            "runtime_seconds": 0.366,
+            "scenario": "directed-arithmetic",
+            "seed": null,
+            "status": "PASS"
+          },
+          {
+            "accepted_target": null,
+            "depth": 4,
+            "error_category": "protocol_violation",
+            "failure_file": "reports/generated/phase3b_stagea/sim/M05/failures/directed-streaming-d4.json",
+            "mismatch": {
+              "message": "post-edge in_ready did not match the advance equation"
+            },
+            "runtime_seconds": 0.307,
+            "scenario": "directed-streaming",
+            "seed": null,
+            "status": "FAIL"
+          }
+        ],
+        "failure_category": "protocol_violation",
+        "first_failure": {
+          "accepted_target": null,
+          "depth": 4,
+          "error_category": "protocol_violation",
+          "failure_file": "reports/generated/phase3b_stagea/sim/M05/failures/directed-streaming-d4.json",
+          "mismatch": {
+            "message": "post-edge in_ready did not match the advance equation"
+          },
+          "runtime_seconds": 0.307,
+          "scenario": "directed-streaming",
+          "seed": null,
+          "status": "FAIL"
+        },
+        "kill_credit": true,
+        "log_directory": "reports/generated/phase3b_stagea/sim/M05",
+        "result": "FAIL",
+        "scope": "existing Phase 2 representative suite at depth 4; stop at first failing scenario",
+        "wall_s": 0.673
+      }
+    },
+    "M06": {
+      "compile": {
+        "ok": true,
+        "runs": [
+          {
+            "depth": 1,
+            "log": "reports/generated/phase3b_stagea/M06/compile_d1.log",
+            "returncode": 0
+          },
+          {
+            "depth": 3,
+            "log": "reports/generated/phase3b_stagea/M06/compile_d3.log",
+            "returncode": 0
+          },
+          {
+            "depth": 4,
+            "log": "reports/generated/phase3b_stagea/M06/compile_d4.log",
+            "returncode": 0
+          }
+        ]
+      },
+      "definition": {
+        "category": "fifo/pointer-addressing",
+        "description": "Read the FIFO output from the next address (wrapped) instead of read_ptr.",
+        "eligible": true,
+        "expected_violation": "FIFO tracked-head data (L01_tracked_head_data; numeric scoreboard).",
+        "file": "rtl/sync_fifo.sv",
+        "formal": {
+          "sby": "formal/integrity/fifo_ordering.sby",
+          "task": "bmc_d4",
+          "timeout_seconds": 120
+        },
+        "id": "M06",
+        "name": "fifo_head_reads_next_entry",
+        "new": "    assign out_data = memory[(read_ptr == LAST_ADDR) ? '0 : (read_ptr + 1'b1)];\n",
+        "old": "    assign out_data = memory[read_ptr];\n",
+        "patch": "patches/M06.patch",
+        "sim_note": ""
+      },
+      "eligibility": "eligible",
+      "formal": {
+        "cex_step": 3,
+        "cex_vcd": "reports/generated/phase3b_stagea/M06/work/engine_0/trace.vcd",
+        "console_log": "reports/generated/phase3b_stagea/M06/sby-console.log",
+        "failed_assertions": [
+          "L01_tracked_head_data"
+        ],
+        "failed_summary_lines": [
+          "SBY 16:46:41 [work] summary:   failed assertion fifo_ordering_formal.L01_tracked_head_data at fifo_ordering_formal.sv:119.17-119.72 step 3"
+        ],
+        "result": "FAIL_WITH_CEX",
+        "returncode": 2,
+        "sby": "formal/integrity/fifo_ordering.sby",
+        "task": "bmc_d4",
+        "timeout_seconds": 120,
+        "wall_s": 0.557
+      },
+      "formal_kill_credit": true,
+      "semantic_distinct_observed": true,
+      "simulation": {
+        "cases": [
+          {
+            "accepted_target": null,
+            "depth": 4,
+            "error_category": "protocol_violation",
+            "failure_file": "reports/generated/phase3b_stagea/sim/M06/failures/directed-arithmetic-d4.json",
+            "mismatch": {
+              "message": "out_data is unresolved while out_valid is asserted"
+            },
+            "runtime_seconds": 0.38,
+            "scenario": "directed-arithmetic",
+            "seed": null,
+            "status": "FAIL"
+          }
+        ],
+        "failure_category": "protocol_violation",
+        "first_failure": {
+          "accepted_target": null,
+          "depth": 4,
+          "error_category": "protocol_violation",
+          "failure_file": "reports/generated/phase3b_stagea/sim/M06/failures/directed-arithmetic-d4.json",
+          "mismatch": {
+            "message": "out_data is unresolved while out_valid is asserted"
+          },
+          "runtime_seconds": 0.38,
+          "scenario": "directed-arithmetic",
+          "seed": null,
+          "status": "FAIL"
+        },
+        "kill_credit": true,
+        "log_directory": "reports/generated/phase3b_stagea/sim/M06",
+        "result": "FAIL",
+        "scope": "existing Phase 2 representative suite at depth 4; stop at first failing scenario",
+        "wall_s": 0.38
+      }
+    },
+    "M07": {
+      "compile": {
+        "ok": true,
+        "runs": [
+          {
+            "depth": 1,
+            "log": "reports/generated/phase3b_stagea/M07/compile_d1.log",
+            "returncode": 0
+          },
+          {
+            "depth": 3,
+            "log": "reports/generated/phase3b_stagea/M07/compile_d3.log",
+            "returncode": 0
+          },
+          {
+            "depth": 4,
+            "log": "reports/generated/phase3b_stagea/M07/compile_d4.log",
+            "returncode": 0
+          }
+        ]
+      },
+      "definition": {
+        "category": "fifo/non-power-of-two-wrap",
+        "description": "Use DEPTH-2 as the read-pointer wrap address instead of LAST_ADDR (an off-by-one wrap; evaluated at DEPTH=3).",
+        "eligible": true,
+        "expected_violation": "FIFO ordering/location properties at DEPTH=3 (L/S_F; numeric scoreboard).",
+        "file": "rtl/sync_fifo.sv",
+        "formal": {
+          "sby": "formal/integrity/fifo_ordering.sby",
+          "task": "bmc_d3",
+          "timeout_seconds": 120
+        },
+        "id": "M07",
+        "name": "read_pointer_wrap_off_by_one",
+        "new": "            if (pop) begin\n                if (read_ptr == ADDR_WIDTH'(DEPTH - 2)) begin\n",
+        "old": "            if (pop) begin\n                if (read_ptr == LAST_ADDR) begin\n",
+        "patch": "patches/M07.patch",
+        "sim_note": ""
+      },
+      "eligibility": "eligible",
+      "formal": {
+        "cex_step": 5,
+        "cex_vcd": "reports/generated/phase3b_stagea/M07/work/engine_0/trace.vcd",
+        "console_log": "reports/generated/phase3b_stagea/M07/sby-console.log",
+        "failed_assertions": [
+          "S_F06_pointer_count_relation",
+          "S_F07_partial_pointers_differ",
+          "S_F21_read_ptr_advances"
+        ],
+        "failed_summary_lines": [
+          "SBY 16:46:42 [work] summary:   failed assertion fifo_ordering_formal.S_F06_pointer_count_relation at fifo_ordering_formal.sv:138.13-139.82 step 5",
+          "SBY 16:46:42 [work] summary:   failed assertion fifo_ordering_formal.S_F07_partial_pointers_differ at fifo_ordering_formal.sv:140.13-142.68 step 5",
+          "SBY 16:46:42 [work] summary:   failed assertion fifo_ordering_formal.S_F21_read_ptr_advances at fifo_ordering_formal.sv:179.21-180.75 step 5"
+        ],
+        "result": "FAIL_WITH_CEX",
+        "returncode": 2,
+        "sby": "formal/integrity/fifo_ordering.sby",
+        "task": "bmc_d3",
+        "timeout_seconds": 120,
+        "wall_s": 0.664
+      },
+      "formal_kill_credit": true,
+      "semantic_distinct_observed": true,
+      "simulation": {
+        "cases": [
+          {
+            "accepted_target": null,
+            "depth": 4,
+            "error_category": "arithmetic_mismatch",
+            "failure_file": "reports/generated/phase3b_stagea/sim/M07/failures/directed-arithmetic-d4.json",
+            "mismatch": {
+              "accepted_cycle": 18,
+              "actual": 0,
+              "expected": 18,
+              "message": "output mismatch for transaction 4: expected 18, got 0",
+              "observed_cycle": 21,
+              "tx_id": 4
+            },
+            "runtime_seconds": 0.336,
+            "scenario": "directed-arithmetic",
+            "seed": null,
+            "status": "FAIL"
+          }
+        ],
+        "failure_category": "arithmetic_mismatch",
+        "first_failure": {
+          "accepted_target": null,
+          "depth": 4,
+          "error_category": "arithmetic_mismatch",
+          "failure_file": "reports/generated/phase3b_stagea/sim/M07/failures/directed-arithmetic-d4.json",
+          "mismatch": {
+            "accepted_cycle": 18,
+            "actual": 0,
+            "expected": 18,
+            "message": "output mismatch for transaction 4: expected 18, got 0",
+            "observed_cycle": 21,
+            "tx_id": 4
+          },
+          "runtime_seconds": 0.336,
+          "scenario": "directed-arithmetic",
+          "seed": null,
+          "status": "FAIL"
+        },
+        "kill_credit": true,
+        "log_directory": "reports/generated/phase3b_stagea/sim/M07",
+        "result": "FAIL",
+        "scope": "existing Phase 2 representative suite at depth 4; stop at first failing scenario",
+        "wall_s": 0.336
+      }
+    },
+    "M08": {
+      "compile": {
+        "ok": true,
+        "runs": [
+          {
+            "depth": 1,
+            "log": "reports/generated/phase3b_stagea/M08/compile_d1.log",
+            "returncode": 0
+          },
+          {
+            "depth": 3,
+            "log": "reports/generated/phase3b_stagea/M08/compile_d3.log",
+            "returncode": 0
+          },
+          {
+            "depth": 4,
+            "log": "reports/generated/phase3b_stagea/M08/compile_d4.log",
+            "returncode": 0
+          }
+        ]
+      },
+      "definition": {
+        "category": "fifo/throughput-handshake",
+        "description": "Drop the pop term from in_ready so a full FIFO refuses a replacement write even when a simultaneous pop frees a slot.",
+        "eligible": true,
+        "expected_violation": "Ready equation S02_ready_equation in Phase3A1; directed performance/T05 in Phase3A2; scoreboard if stalls mishandled.",
+        "file": "rtl/sync_fifo.sv",
+        "formal": {
+          "sby": "formal/fifo/fifo.sby",
+          "task": "bmc_d4",
+          "timeout_seconds": 180
+        },
+        "id": "M08",
+        "name": "full_simultaneous_push_pop_blocked",
+        "new": "    assign in_ready = rst_n && (count != FULL_COUNT);\n",
+        "old": "    assign in_ready = rst_n && ((count != FULL_COUNT) || pop);\n",
+        "patch": "patches/M08.patch",
+        "sim_note": ""
+      },
+      "eligibility": "eligible",
+      "formal": {
+        "cex_step": 6,
+        "cex_vcd": "reports/generated/phase3b_stagea/M08/work/engine_0/trace.vcd",
+        "console_log": "reports/generated/phase3b_stagea/M08/sby-console.log",
+        "failed_assertions": [
+          "S02_ready_equation"
+        ],
+        "failed_summary_lines": [
+          "SBY 16:46:44 [work] summary:   failed assertion fifo_formal.S02_ready_equation at fifo_formal.sv:256.13-258.76 step 6"
+        ],
+        "result": "FAIL_WITH_CEX",
+        "returncode": 2,
+        "sby": "formal/fifo/fifo.sby",
+        "task": "bmc_d4",
+        "timeout_seconds": 180,
+        "wall_s": 0.691
+      },
+      "formal_kill_credit": true,
+      "semantic_distinct_observed": true,
+      "simulation": {
+        "cases": [
+          {
+            "accepted_target": null,
+            "depth": 4,
+            "error_category": null,
+            "failure_file": null,
+            "runtime_seconds": 0.348,
+            "scenario": "directed-arithmetic",
+            "seed": null,
+            "status": "PASS"
+          },
+          {
+            "accepted_target": null,
+            "depth": 4,
+            "error_category": "protocol_violation",
+            "failure_file": "reports/generated/phase3b_stagea/sim/M08/failures/directed-streaming-d4.json",
+            "mismatch": {
+              "message": "fifo_in_ready did not match occupancy/pop rule"
+            },
+            "runtime_seconds": 0.302,
+            "scenario": "directed-streaming",
+            "seed": null,
+            "status": "FAIL"
+          }
+        ],
+        "failure_category": "protocol_violation",
+        "first_failure": {
+          "accepted_target": null,
+          "depth": 4,
+          "error_category": "protocol_violation",
+          "failure_file": "reports/generated/phase3b_stagea/sim/M08/failures/directed-streaming-d4.json",
+          "mismatch": {
+            "message": "fifo_in_ready did not match occupancy/pop rule"
+          },
+          "runtime_seconds": 0.302,
+          "scenario": "directed-streaming",
+          "seed": null,
+          "status": "FAIL"
+        },
+        "kill_credit": true,
+        "log_directory": "reports/generated/phase3b_stagea/sim/M08",
+        "result": "FAIL",
+        "scope": "existing Phase 2 representative suite at depth 4; stop at first failing scenario",
+        "wall_s": 0.65
+      }
+    },
+    "M09": {
+      "compile": {
+        "ok": true,
+        "runs": [
+          {
+            "depth": 1,
+            "log": "reports/generated/phase3b_stagea/M09/compile_d1.log",
+            "returncode": 0
+          },
+          {
+            "depth": 3,
+            "log": "reports/generated/phase3b_stagea/M09/compile_d3.log",
+            "returncode": 0
+          },
+          {
+            "depth": 4,
+            "log": "reports/generated/phase3b_stagea/M09/compile_d4.log",
+            "returncode": 0
+          }
+        ]
+      },
+      "definition": {
+        "category": "reset/handshake-contract",
+        "description": "Remove the combinational rst_n mask from in_ready.",
+        "eligible": true,
+        "expected_violation": "T01_reset_masks_interface in Phase3A2 (in_ready must be low while reset is active).",
+        "file": "rtl/dot_product_top.sv",
+        "formal": {
+          "sby": "formal/top/top.sby",
+          "task": "bmc_d1",
+          "timeout_seconds": 180
+        },
+        "id": "M09",
+        "name": "in_ready_mask_removed_during_reset",
+        "new": "    assign in_ready = advance;\n",
+        "old": "    assign in_ready = rst_n && advance;\n",
+        "patch": "patches/M09.patch",
+        "sim_note": ""
+      },
+      "eligibility": "eligible",
+      "formal": {
+        "cex_step": 1,
+        "cex_vcd": "reports/generated/phase3b_stagea/M09/work/engine_0/trace.vcd",
+        "console_log": "reports/generated/phase3b_stagea/M09/sby-console.log",
+        "failed_assertions": [
+          "T01_reset_masks_interface"
+        ],
+        "failed_summary_lines": [
+          "SBY 16:46:45 [work] summary:   failed assertion top_formal.T01_reset_masks_interface at top_formal.sv:307.13-307.73 step 1"
+        ],
+        "result": "FAIL_WITH_CEX",
+        "returncode": 2,
+        "sby": "formal/top/top.sby",
+        "task": "bmc_d1",
+        "timeout_seconds": 180,
+        "wall_s": 0.649
+      },
+      "formal_kill_credit": true,
+      "semantic_distinct_observed": true,
+      "simulation": {
+        "cases": [
+          {
+            "accepted_target": null,
+            "depth": 4,
+            "error_category": "protocol_violation",
+            "failure_file": "reports/generated/phase3b_stagea/sim/M09/failures/directed-arithmetic-d4.json",
+            "mismatch": {
+              "message": "in_ready must be masked low while rst_n is asserted"
+            },
+            "runtime_seconds": 0.324,
+            "scenario": "directed-arithmetic",
+            "seed": null,
+            "status": "FAIL"
+          }
+        ],
+        "failure_category": "protocol_violation",
+        "first_failure": {
+          "accepted_target": null,
+          "depth": 4,
+          "error_category": "protocol_violation",
+          "failure_file": "reports/generated/phase3b_stagea/sim/M09/failures/directed-arithmetic-d4.json",
+          "mismatch": {
+            "message": "in_ready must be masked low while rst_n is asserted"
+          },
+          "runtime_seconds": 0.324,
+          "scenario": "directed-arithmetic",
+          "seed": null,
+          "status": "FAIL"
+        },
+        "kill_credit": true,
+        "log_directory": "reports/generated/phase3b_stagea/sim/M09",
+        "result": "FAIL",
+        "scope": "existing Phase 2 representative suite at depth 4; stop at first failing scenario",
+        "wall_s": 0.324
+      }
+    },
+    "M10": {
+      "compile": {
+        "ok": true,
+        "runs": [
+          {
+            "depth": 1,
+            "log": "reports/generated/phase3b_stagea/M10/compile_d1.log",
+            "returncode": 0
+          },
+          {
+            "depth": 3,
+            "log": "reports/generated/phase3b_stagea/M10/compile_d3.log",
+            "returncode": 0
+          },
+          {
+            "depth": 4,
+            "log": "reports/generated/phase3b_stagea/M10/compile_d4.log",
+            "returncode": 0
+          }
+        ]
+      },
+      "definition": {
+        "category": "reset/state-clearing",
+        "description": "Do not clear stage2_valid in the synchronous reset branch.",
+        "eligible": true,
+        "expected_violation": "T01_post_reset_clears_pipeline_valids in Phase3A2; scoreboard/reset test.",
+        "file": "rtl/dot_product_top.sv",
+        "formal": {
+          "sby": "formal/top/top.sby",
+          "task": "bmc_d1",
+          "timeout_seconds": 180
+        },
+        "id": "M10",
+        "name": "stage2_valid_not_cleared_on_reset",
+        "new": "        if (!rst_n) begin\n            stage1_valid <= 1'b0;\n        end else if (advance) begin\n",
+        "old": "        if (!rst_n) begin\n            stage1_valid <= 1'b0;\n            stage2_valid <= 1'b0;\n        end else if (advance) begin\n",
+        "patch": "patches/M10.patch",
+        "sim_note": ""
+      },
+      "eligibility": "eligible",
+      "formal": {
+        "cex_step": 2,
+        "cex_vcd": "reports/generated/phase3b_stagea/M10/work/engine_0/trace.vcd",
+        "console_log": "reports/generated/phase3b_stagea/M10/sby-console.log",
+        "failed_assertions": [
+          "T01_post_reset_clears_pipeline_valids",
+          "T06_ghost_conservation"
+        ],
+        "failed_summary_lines": [
+          "SBY 16:46:46 [work] summary:   failed assertion top_formal.T01_post_reset_clears_pipeline_valids at top_formal.sv:320.17-321.69 step 2",
+          "SBY 16:46:46 [work] summary:   failed assertion top_formal.T06_ghost_conservation at top_formal.sv:420.13-424.61 step 2"
+        ],
+        "result": "FAIL_WITH_CEX",
+        "returncode": 2,
+        "sby": "formal/top/top.sby",
+        "task": "bmc_d1",
+        "timeout_seconds": 180,
+        "wall_s": 0.656
+      },
+      "formal_kill_credit": true,
+      "semantic_distinct_observed": true,
+      "simulation": {
+        "cases": [
+          {
+            "accepted_target": null,
+            "depth": 4,
+            "error_category": "testbench_infrastructure_error",
+            "failure_file": "reports/generated/phase3b_stagea/sim/M10/failures/directed-arithmetic-d4.json",
+            "mismatch": {
+              "message": "could not sample stage2_valid as a resolved 0/1 value: contains X/Z bits: Logic('X')"
+            },
+            "runtime_seconds": 0.324,
+            "scenario": "directed-arithmetic",
+            "seed": null,
+            "status": "FAIL"
+          }
+        ],
+        "failure_category": "testbench_infrastructure_error",
+        "first_failure": {
+          "accepted_target": null,
+          "depth": 4,
+          "error_category": "testbench_infrastructure_error",
+          "failure_file": "reports/generated/phase3b_stagea/sim/M10/failures/directed-arithmetic-d4.json",
+          "mismatch": {
+            "message": "could not sample stage2_valid as a resolved 0/1 value: contains X/Z bits: Logic('X')"
+          },
+          "runtime_seconds": 0.324,
+          "scenario": "directed-arithmetic",
+          "seed": null,
+          "status": "FAIL"
+        },
+        "kill_credit": false,
+        "log_directory": "reports/generated/phase3b_stagea/sim/M10",
+        "result": "FAIL",
+        "scope": "existing Phase 2 representative suite at depth 4; stop at first failing scenario",
+        "wall_s": 0.324
+      }
+    }
+  },
+  "original_rtl_hashes": {
+    "rtl/dot_product_add_tree.sv": "14434e66d9a3601786664fe1eda31205f1e9dc85667b084d75b750b6fa6f6b72",
+    "rtl/dot_product_top.sv": "d3bf7d6c1652e2837aa695d98754a485753895c6f117d989d46f3b24f34d760c",
+    "rtl/int8_multiply_lanes.sv": "d8328f100eb48b146b6b6543e82a2c266d371782936e41c5bc8e41553a11c620",
+    "rtl/sync_fifo.sv": "7fc3aa925b8f9aae5139d28cc7fc1f417f8c100bedbd1baa9dfb3153882c864b"
+  },
+  "original_rtl_unchanged_after": true,
+  "schema": 1,
+  "scope": "Fast representative simulation vs targeted formal probes; not the reviewed Stage B runner or a final mutation score.",
+  "stage": "3B Stage A exploratory prototype"
+}

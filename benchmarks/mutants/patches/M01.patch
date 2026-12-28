@@ -1,0 +1,11 @@
+--- a/rtl/int8_multiply_lanes.sv
++++ b/rtl/int8_multiply_lanes.sv
+@@ -18,7 +18,7 @@
+         logic signed [15:0] right_ext;
+         begin
+             left_ext = {{8{left[7]}}, left};
+-            right_ext = {{8{right[7]}}, right};
++            right_ext = {8'b0, right};
+             // Both operands are 16-bit signed before multiplication. Their
+             // exact product fits signed 16 bits, so the 16-bit result context
+             // is unambiguous and lossless.

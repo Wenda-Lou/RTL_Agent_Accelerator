@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check Phase 3A.3 repository hygiene without running accelerator simulations."""
+"""Check SiliconPilot repository hygiene without running accelerator simulations."""
 
 from __future__ import annotations
 
@@ -13,6 +13,7 @@ REQUIRED_FILES = (
     ".gitattributes",
     ".gitignore",
     ".github/workflows/ci.yml",
+    ".github/workflows/mutation-benchmark.yml",
     "Makefile",
     "README.md",
     "pyproject.toml",
@@ -33,12 +34,15 @@ REQUIRED_FILES = (
     "docs/PHASE3A_TOP_REVIEW.md",
     "docs/PHASE3A_INTEGRITY_PLAN.md",
     "docs/PHASE3A_INTEGRITY_REPORT.md",
+    "docs/PHASE3B_MUTATION_PLAN.md",
+    "docs/PHASE3B_MUTATION_REPORT.md",
     "docs/learning/README.md",
     "docs/learning/phase-01-pipeline-and-flow-control.md",
     "docs/learning/phase-02-functional-verification.md",
     "docs/learning/phase-03a-fifo-formal.md",
     "docs/learning/phase-03a-top-formal.md",
     "docs/learning/phase-03a3-integrity.md",
+    "docs/learning/phase-03b-mutation-benchmark.md",
     "docs/archive/proposal-v0.md",
     "reports/phase2/README.md",
     "reports/phase2/regression_results.json",
@@ -52,6 +56,9 @@ REQUIRED_FILES = (
     "reports/phase3a/integrity/results.json",
     "reports/phase3a/integrity/instrumentation.json",
     "reports/phase3a/integrity/SHA256SUMS.txt",
+    "reports/phase3b/README.md",
+    "reports/phase3b/results.json",
+    "reports/phase3b/SHA256SUMS.txt",
     "reports/phase1/README.md",
     "reports/phase1/waveforms/README.md",
     "reports/phase1/waveforms/normal.vcd",
@@ -67,6 +74,7 @@ REQUIRED_FILES = (
     "scripts/run_phase3a_fifo_formal.py",
     "scripts/run_phase3a_top_formal.py",
     "scripts/run_phase3a_integrity_formal.py",
+    "scripts/run_phase3b_mutations.py",
     "scripts/run_smoke.py",
     "reference/__init__.py",
     "reference/siliconpilot_ref/__init__.py",
@@ -90,6 +98,11 @@ REQUIRED_FILES = (
     "formal/integrity/comb_integrity_formal.sv",
     "formal/integrity/integrity_results.py",
     "formal/integrity/integrity_instrumentation.py",
+    "benchmarks/mutants/__init__.py",
+    "benchmarks/mutants/catalog.json",
+    "benchmarks/mutants/mutation_results.py",
+    "benchmarks/mutants/stagea_results.json",
+    "tests/test_phase3b_mutation_validation.py",
     "tests/test_phase3a3_integrity_validation.py",
     "verification/directed/tb_sync_fifo.sv",
     "verification/directed/tb_arithmetic_datapath.sv",
@@ -199,6 +212,16 @@ def validate() -> list[str]:
         errors.append(
             f"expected 42 curated Phase 3A.3 cover VCD copies, found {len(integrity_witnesses)}"
         )
+    mutation_witnesses = list((ROOT / "reports" / "phase3b" / "witnesses").glob("*.vcd"))
+    if len(mutation_witnesses) != 10:
+        errors.append(
+            f"expected 10 curated Phase 3B CEX VCDs, found {len(mutation_witnesses)}"
+        )
+    mutation_patches = list((ROOT / "benchmarks" / "mutants" / "patches").glob("*.patch"))
+    if len(mutation_patches) != 11:
+        errors.append(
+            f"expected 11 Phase 3B mutant patches (M01-M10 and E01), found {len(mutation_patches)}"
+        )
 
     agent_sources = sorted(
         path.relative_to(ROOT).as_posix()
@@ -217,15 +240,19 @@ def validate() -> list[str]:
 def main() -> int:
     errors = validate()
     if errors:
-        print("Phase 3A.3 repository checks failed:")
+        print("SiliconPilot repository checks failed:")
         for error in errors:
             print(f"  - {error}")
         return 1
 
     print(
-        "Phase 3A.3 repository checks passed: required RTL, reference model, "
+        "SiliconPilot repository checks passed: required RTL, reference model, "
         "cocotb framework, FIFO/top-level/integrity formal environments, tests, "
         "documents, and evidence files are present and nonempty."
+    )
+    print(
+        "Phase 3B mutation-benchmark required definitions, validator, workflow, "
+        "curated evidence, and CEX witnesses are also present."
     )
     print(
         "This is repository hygiene only; it is not a substitute for "

@@ -1,0 +1,11 @@
+--- a/rtl/dot_product_add_tree.sv
++++ b/rtl/dot_product_add_tree.sv
+@@ -18,7 +18,7 @@
+     logic signed [17:0] sum01_ext;
+     logic signed [17:0] sum23_ext;
+ 
+-    assign product0_ext = {product0[15], product0};
++    assign product0_ext = {1'b0, product0};
+     assign product1_ext = {product1[15], product1};
+     assign product2_ext = {product2[15], product2};
+     assign product3_ext = {product3[15], product3};

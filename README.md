@@ -8,31 +8,27 @@ architecture, functional and formal verification, synthesis, timing analysis,
 and reproducible experiments are the primary work. AI-assisted RTL diagnosis
 and repair are a later, secondary differentiator built on that foundation.
 
-> **Current status: Phase 2 is approved and frozen as
-> `v0.2.0-functional-dv`. Phase 3A.1 is approved, merged, and validated by its
-> main-branch GitHub Actions Run #11 (2026-12-26). Phase 3A.2 is approved,
-> merged to `main` at `6a83821bb287429dec7d2eae924eebcbc4abefb1`, and validated
-> by its new main-branch GitHub Actions Run #13 (`52219208842`), all four jobs
-> PASS. Phase 3A.3 Stage B — payload integrity and ordering — is implemented
-> locally, pending independent review and hosted CI.**
-> The Phase 1 RTL remains frozen and unchanged through Phase 3A.3. Phase 3A.1
-> proved FIFO F01–F08 plus strengthening at depths 1, 3, and 4 (51 cover goals,
-> 40 VCD witnesses). Phase 3A.2 proved actual-top T01–T10 and strengthening
-> (84 cover goals, 64 unique VCDs). Phase 3A.3 Stage B locally proves payload
-> ordering and end-to-end arithmetic identity with an independent wide-signed
-> reference: 19 Strategy C tasks, 42 curated cover-VCD copies, zero validation
-> errors. Mutations, AI repair, independent holdout, and synthesis/timing
-> analysis remain future work.
+> **Current status: `v0.3.0-formal` is frozen at `2dc1f950c42d9aad678e45a9f6e58f10607776d3`**
+> (annotated tag object `3868f763737e7fcfa24528d8fdc203a3b5fc10a6`). Phase 3A.3 was
+> fast-forward merged to `main`, passed main-branch GitHub Actions Run #16
+> (`52384983801`, all eight jobs), and proved 43/43 formal tasks with 0 validation
+> errors. **Phase 3B Stage B is local PASS pending independent review and commit
+> on `phase3b-mutation-benchmark`:** ten eligible mutants plus equivalent control
+> E01, curated witnesses/results, fail-closed validator and 30 new validator tests.
+> The Phase 1 RTL remains frozen and unchanged. Mutant edits exist only in ignored
+> scratch copies; AI repair, independent holdout, and synthesis/timing analysis
+> remain future work.
 
 Phase 3A.1's feature branch `phase3a-fifo-formal` is preserved at the same
 commit as its baseline. Its feature-branch CI Run #10 and main Run #11 both
 passed all three jobs. Phase 3A.2 was fast-forward merged to `main`, passed
-main-branch Run #13 with all four jobs, and its branch remains preserved. Its
-v2 review evidence is in
-[PHASE3A_TOP_REPORT.md](docs/PHASE3A_TOP_REPORT.md) and
-[PHASE3A_TOP_REVIEW.md](docs/PHASE3A_TOP_REVIEW.md). Phase 3A.3 Stage B is
-uncommitted on local branch `phase3a3-formal-integrity`; see
-[PHASE3A_INTEGRITY_REPORT.md](docs/PHASE3A_INTEGRITY_REPORT.md).
+main-branch Run #13 with all four jobs, and its branch remains preserved.
+Phase 3A.3 was committed on `phase3a3-formal-integrity`, fast-forward merged to
+`main`, and validated by main-branch Run #16 with all eight jobs. Its milestone
+is annotated tag `v0.3.0-formal`; see [PHASE3A_INTEGRITY_REPORT.md](docs/PHASE3A_INTEGRITY_REPORT.md).
+Phase 3B Stage B is uncommitted on local `phase3b-mutation-benchmark`; see
+[PHASE3B_MUTATION_REPORT.md](docs/PHASE3B_MUTATION_REPORT.md) and
+[reports/phase3b/README.md](reports/phase3b/README.md).
 
 ## Project objective
 
@@ -79,16 +75,16 @@ remain outside the MVP.
 
 | Area | Current status | Evidence or next gate |
 | --- | --- | --- |
-| Repository and documentation | Phases 0–2, 3A.1 and 3A.2 approved, merged, and hosted-CI validated; 3A.3 Stage B pending review | [PHASE3A_INTEGRITY_REPORT.md](docs/PHASE3A_INTEGRITY_REPORT.md), [PHASE3A_TOP_REVIEW.md](docs/PHASE3A_TOP_REVIEW.md), [PHASE2_REPORT.md](docs/PHASE2_REPORT.md) |
+| Repository and documentation | Phases 0–3A approved, merged, and hosted-CI validated; `v0.3.0-formal` frozen at `2dc1f95`; Phase 3B Stage B local PASS pending review | [PHASE3A_INTEGRITY_REPORT.md](docs/PHASE3A_INTEGRITY_REPORT.md), [PHASE3B_MUTATION_REPORT.md](docs/PHASE3B_MUTATION_REPORT.md), [PHASE2_REPORT.md](docs/PHASE2_REPORT.md) |
 | Local EDA environment | Persistent hash-pinned `.tools` environment on this host | [DEVELOPMENT.md](docs/DEVELOPMENT.md), [toolchain.json](toolchain.json) |
-| Accelerator RTL | Frozen at baseline; unchanged by Phases 2 through 3A.3 | [PHASE3A_INTEGRITY_REPORT.md](docs/PHASE3A_INTEGRITY_REPORT.md), [PHASE3A_TOP_REPORT.md](docs/PHASE3A_TOP_REPORT.md) |
+| Accelerator RTL | Frozen at baseline; unchanged by Phases 2 through 3A.3 and the `v0.3.0-formal` milestone | [PHASE3A_INTEGRITY_REPORT.md](docs/PHASE3A_INTEGRITY_REPORT.md), [PHASE3B_MUTATION_REPORT.md](docs/PHASE3B_MUTATION_REPORT.md) |
 | Phase 1 directed verification | 26/26 checks pass | [PHASE1_REPORT.md](docs/PHASE1_REPORT.md) |
 | Independent golden model | Implemented; 49 unit tests pass | [reference/README.md](reference/README.md) |
 | Phase 2 functional verification | **Approved and frozen:** local PASS with 15,000 randomized accepted/completed transactions, 73/73 corrected coverage bins, directed/performance/reset and 6 black-box-only runs pass | [reports/phase2/README.md](reports/phase2/README.md), [regression_results.json](reports/phase2/regression_results.json), [PHASE2_REVIEW.md](docs/PHASE2_REVIEW.md) |
 | Phase 3A.1 FIFO formal verification | **Approved, merged, and main CI Run #11 PASS:** F01–F08 plus S01–S12 proven at depths 1/3/4 (width 18); all 51 cover goals reached; 40 VCD witnesses | [PHASE3A_FIFO_REVIEW.md](docs/PHASE3A_FIFO_REVIEW.md), [PHASE3A_FIFO_REPORT.md](docs/PHASE3A_FIFO_REPORT.md), [results.json](reports/phase3a/fifo/results.json) |
 | Phase 3A.2 top-level formal verification | **Approved, merged to `main`, and main CI Run #13 (`52219208842`) PASS:** all four jobs, all 15 formal tasks, zero validation errors; 84/84 cover goals, 64 unique VCDs | [PHASE3A_TOP_REPORT.md](docs/PHASE3A_TOP_REPORT.md), [PHASE3A_TOP_REVIEW.md](docs/PHASE3A_TOP_REVIEW.md), [results.json](reports/phase3a/top/results.json) |
-| Phase 3A.3 payload integrity and ordering | **Stage B implemented locally, pending independent review and hosted CI:** Strategy C, 19/19 tasks PASS, 42 curated cover VCDs, zero validation errors | [PHASE3A_INTEGRITY_REPORT.md](docs/PHASE3A_INTEGRITY_REPORT.md), [results.json](reports/phase3a/integrity/results.json), [reports/phase3a/integrity/README.md](reports/phase3a/integrity/README.md) |
-| Mutations and later Phase 3 work | Not implemented; requires separate authorization | Later Phase 3 |
+| Phase 3A.3 payload integrity and ordering | **Approved, merged, and main CI Run #16 (`52384983801`) PASS:** all eight jobs, 43/43 total formal tasks, zero validation errors; `v0.3.0-formal` frozen | [PHASE3A_INTEGRITY_REPORT.md](docs/PHASE3A_INTEGRITY_REPORT.md), [results.json](reports/phase3a/integrity/results.json), [reports/phase3a/integrity/README.md](reports/phase3a/integrity/README.md) |
+| Phase 3B mutation benchmark | **Stage B local PASS pending independent review; uncommitted:** 10 eligible + E01 equivalent control, 9/10 sim, 10/10 formal, 10/10 combined; 10 CEX VCDs; 30 new validator tests | [PHASE3B_MUTATION_REPORT.md](docs/PHASE3B_MUTATION_REPORT.md), [reports/phase3b/README.md](reports/phase3b/README.md), [results.json](reports/phase3b/results.json) |
 | AI diagnosis, repair, and independent holdout | Not implemented; holdout policy reserved | Phase 4 |
 | Technology-specific synthesis, timing, release | Not performed; generic Yosys check only | Phase 5 |
 
@@ -227,6 +223,14 @@ Phase 3A.2 baseline, frozen RTL and immutable tags; `--validate-only`
 revalidates curated results and hashes without solvers. Its synthetic negative
 validator tests run as part of `python -m pytest`.
 
+`python scripts/run_phase3b_mutations.py --baseline-check` verifies the frozen
+`v0.3.0-formal` base/tags/RTL hashes; `--job all` runs the isolated mutation
+matrix, curates witnesses/results/manifest under `reports/phase3b/`, and
+self-validates; `--validate-only` rechecks all rules without solvers. Its 30
+validator tests run in `python -m pytest`. The optional workflow
+`.github/workflows/mutation-benchmark.yml` is manual-only and is not part of
+required push CI.
+
 Single-case reproduction, for example:
 
 ```powershell
@@ -255,9 +259,11 @@ addressed review findings DV-01–DV-04 locally, is approved and frozen as
 `v0.2.0-functional-dv`, and did not modify the hardware contract or frozen
 RTL. Phase 3A.1 is an approved, merged FIFO-only formal subset with successful
 hosted feature and main-branch CI. Phase 3A.2 is approved, merged at `6a83821`,
-and validated by main-branch Run #13. Phase 3A.3 Stage B is implemented and
-locally validated on `phase3a3-formal-integrity`, pending independent review
-and hosted CI; mutations, AI repair, holdout, and timing/PPA remain not started.
+and validated by main-branch Run #13. Phase 3A.3 is approved, merged, validated
+by main-branch Run #16, and frozen as annotated `v0.3.0-formal` at `2dc1f95`.
+Phase 3B Stage B is locally validated and uncommitted on
+`phase3b-mutation-benchmark`, pending independent review; AI repair, holdout,
+and timing/PPA remain not started.
 
 ## License
 

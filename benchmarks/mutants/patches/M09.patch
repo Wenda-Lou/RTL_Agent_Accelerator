@@ -1,0 +1,11 @@
+--- a/rtl/dot_product_top.sv
++++ b/rtl/dot_product_top.sv
+@@ -40,7 +40,7 @@
+     logic advance;
+ 
+     assign advance = !stage2_valid || fifo_in_ready;
+-    assign in_ready = rst_n && advance;
++    assign in_ready = advance;
+     assign fifo_in_valid = stage2_valid;
+ 
+     int8_multiply_lanes u_multiply_lanes (

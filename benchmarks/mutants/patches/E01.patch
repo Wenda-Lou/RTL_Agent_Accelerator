@@ -1,0 +1,11 @@
+--- a/rtl/dot_product_add_tree.sv
++++ b/rtl/dot_product_add_tree.sv
+@@ -28,7 +28,7 @@
+ 
+     assign sum01_ext = {sum01[16], sum01};
+     assign sum23_ext = {sum23[16], sum23};
+-    assign result = sum01_ext + sum23_ext;
++    assign result = sum23_ext + sum01_ext;
+ endmodule
+ 
+ `default_nettype wire

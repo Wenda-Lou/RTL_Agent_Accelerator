@@ -11,16 +11,18 @@ Phase 3A.1 adds the first formal environment, for the frozen synchronous
 FIFO; it is approved, merged to `main`, and hosted-CI validated. Phase 3A.2
 extends formal verification to the actual top-level pipeline, streaming
 protocol and conditional timing; it is approved, merged at `6a83821`, and
-validated by main CI Run #13. Phase 3A.3 Stage B adds payload integrity and
-ordering, locally validated pending independent review. These notes distinguish conceptual explanations from the evidence
+validated by main CI Run #13. Phase 3A.3 is approved, merged, hosted-CI validated, and frozen in
+`v0.3.0-formal`; it proves payload integrity and ordering. Phase 3B Stage B
+adds a mutation benchmark, locally validated pending independent review. These
+notes distinguish conceptual explanations from the evidence
 recorded in [PHASE1_REPORT.md](../PHASE1_REPORT.md),
 [PHASE2_REPORT.md](../PHASE2_REPORT.md),
 [PHASE3A_FIFO_REPORT.md](../PHASE3A_FIFO_REPORT.md), and
 [PHASE3A_TOP_REPORT.md](../PHASE3A_TOP_REPORT.md), and
-[PHASE3A_INTEGRITY_REPORT.md](../PHASE3A_INTEGRITY_REPORT.md); review corrections
+[PHASE3A_INTEGRITY_REPORT.md](../PHASE3A_INTEGRITY_REPORT.md) and
+[PHASE3B_MUTATION_REPORT.md](../PHASE3B_MUTATION_REPORT.md); review corrections
 FV-01–FV-03 are recorded in
-[PHASE3A_FIFO_REVIEW.md](../PHASE3A_FIFO_REVIEW.md). Mutation benchmarks,
-AI repair, holdout and timing/PPA are still future work.
+[PHASE3A_FIFO_REVIEW.md](../PHASE3A_FIFO_REVIEW.md). AI repair, holdout and timing/PPA are still future work.
 
 Phase 1 worked notes: [phase-01-pipeline-and-flow-control.md](phase-01-pipeline-and-flow-control.md).
 
@@ -31,6 +33,8 @@ Phase 3A.1 worked notes: [phase-03a-fifo-formal.md](phase-03a-fifo-formal.md).
 Phase 3A.2 worked notes: [phase-03a-top-formal.md](phase-03a-top-formal.md).
 
 Phase 3A.3 Stage B worked notes: [phase-03a3-integrity.md](phase-03a3-integrity.md).
+
+Phase 3B mutation-benchmark worked notes: [phase-03b-mutation-benchmark.md](phase-03b-mutation-benchmark.md).
 
 ## Per-phase learning cycle
 

@@ -51,3 +51,5 @@ reports/generated/
 
 # Curated Phase 3A.3 payload-ordering/integrity cover witnesses.
 !reports/phase3a/integrity/witnesses/**/*.vcd
+# Curated Phase 3B per-mutant formal counterexample witnesses.
+!reports/phase3b/witnesses/*.vcd

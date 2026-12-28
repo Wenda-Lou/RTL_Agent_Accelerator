@@ -18,3 +18,5 @@ reports/phase3a/top/diagnostics/induction_missing_pointer_bounds_d1/logfile_indu
 
 # Curated Phase 3A.3 per-goal cover witnesses are hash-referenced byte evidence.
 reports/phase3a/integrity/witnesses/**/*.vcd binary -eol
+# Curated Phase 3B formal counterexample VCDs are exact byte evidence.
+reports/phase3b/witnesses/*.vcd binary -eol

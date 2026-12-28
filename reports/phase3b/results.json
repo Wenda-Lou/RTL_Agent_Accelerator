@@ -1,0 +1,1311 @@
+{
+  "aggregates": {
+    "combined": {
+      "denominator": 10,
+      "killed_ids": [
+        "M01",
+        "M02",
+        "M03",
+        "M04",
+        "M05",
+        "M06",
+        "M07",
+        "M08",
+        "M09",
+        "M10"
+      ],
+      "numerator": 10,
+      "rate_percent": 100.0
+    },
+    "eligible_ids": [
+      "M01",
+      "M02",
+      "M03",
+      "M04",
+      "M05",
+      "M06",
+      "M07",
+      "M08",
+      "M09",
+      "M10"
+    ],
+    "excluded_ids": [
+      "E01"
+    ],
+    "formal": {
+      "denominator": 10,
+      "killed_ids": [
+        "M01",
+        "M02",
+        "M03",
+        "M04",
+        "M05",
+        "M06",
+        "M07",
+        "M08",
+        "M09",
+        "M10"
+      ],
+      "numerator": 10,
+      "rate_percent": 100.0
+    },
+    "simulation": {
+      "denominator": 10,
+      "killed_ids": [
+        "M01",
+        "M02",
+        "M03",
+        "M04",
+        "M05",
+        "M06",
+        "M07",
+        "M08",
+        "M09"
+      ],
+      "numerator": 9,
+      "rate_percent": 90.0
+    }
+  },
+  "baseline": {
+    "base_commit": "2dc1f950c42d9aad678e45a9f6e58f10607776d3",
+    "baseline_is_ancestor": true,
+    "branch": "phase3b-mutation-benchmark",
+    "errors": [],
+    "frozen_rtl_sha256": {
+      "rtl/dot_product_add_tree.sv": "14434e66d9a3601786664fe1eda31205f1e9dc85667b084d75b750b6fa6f6b72",
+      "rtl/dot_product_top.sv": "d3bf7d6c1652e2837aa695d98754a485753895c6f117d989d46f3b24f34d760c",
+      "rtl/int8_multiply_lanes.sv": "d8328f100eb48b146b6b6543e82a2c266d371782936e41c5bc8e41553a11c620",
+      "rtl/sync_fifo.sv": "7fc3aa925b8f9aae5139d28cc7fc1f417f8c100bedbd1baa9dfb3153882c864b"
+    },
+    "head": "2dc1f950c42d9aad678e45a9f6e58f10607776d3",
+    "head_is_base": true,
+    "status": "PASS",
+    "tags": {
+      "v0.1.0-rtl-baseline": {
+        "object": "86de572482104ba4edc400ace473f568332ae4a3",
+        "peeled": "6f0c747687567446040885524c32b017dd200eb4",
+        "type": "tag"
+      },
+      "v0.2.0-functional-dv": {
+        "object": "4a4ce95c29c7189c10a89664d78be3bc877f98fd",
+        "peeled": "ec04fafbc98006e872ac620d6e71b259bbe251b6",
+        "type": "tag"
+      },
+      "v0.3.0-formal": {
+        "object": "3868f763737e7fcfa24528d8fdc203a3b5fc10a6",
+        "peeled": "2dc1f950c42d9aad678e45a9f6e58f10607776d3",
+        "type": "tag"
+      }
+    },
+    "tracked_worktree_clean": true
+  },
+  "baseline_simulation": {
+    "cases": [
+      {
+        "accepted_target": null,
+        "depth": 4,
+        "error_category": null,
+        "runtime_seconds": 0.382,
+        "scenario": "directed-arithmetic",
+        "seed": null,
+        "status": "PASS"
+      },
+      {
+        "accepted_target": null,
+        "depth": 4,
+        "error_category": null,
+        "runtime_seconds": 0.359,
+        "scenario": "directed-streaming",
+        "seed": null,
+        "status": "PASS"
+      },
+      {
+        "accepted_target": null,
+        "depth": 4,
+        "error_category": null,
+        "runtime_seconds": 0.317,
+        "scenario": "directed-reset",
+        "seed": null,
+        "status": "PASS"
+      },
+      {
+        "accepted_target": null,
+        "depth": 4,
+        "error_category": null,
+        "runtime_seconds": 0.344,
+        "scenario": "short-reset-pulse",
+        "seed": null,
+        "status": "PASS"
+      },
+      {
+        "accepted_target": null,
+        "depth": 4,
+        "error_category": null,
+        "runtime_seconds": 0.353,
+        "scenario": "performance",
+        "seed": null,
+        "status": "PASS"
+      },
+      {
+        "accepted_target": 64,
+        "depth": 4,
+        "error_category": null,
+        "runtime_seconds": 0.354,
+        "scenario": "random-regression",
+        "seed": 4242,
+        "status": "PASS"
+      }
+    ],
+    "console_log": "reports/generated/phase3b/golden/simulation-console.log",
+    "failure_category": null,
+    "first_failure": null,
+    "kill_credit": false,
+    "log_directory": "reports/generated/phase3b/sim/golden",
+    "process_returncode": 0,
+    "status": "PASS",
+    "wall_seconds": 2.326
+  },
+  "catalog": {
+    "path": "benchmarks/mutants/catalog.json",
+    "sha256": "9d54acf1b4d1f795dc74533b427df7896df416dc6363deadf4f2dfbfb1ba21f9"
+  },
+  "evidence": {
+    "curated_manifest_entries": 12,
+    "total_vcd_bytes": 101190,
+    "unique_vcd_sha256_count": 10,
+    "vcd_count": 10
+  },
+  "generated_utc": "2026-12-28T21:55:10.204871+00:00",
+  "mutants": {
+    "E01": {
+      "category": "equivalent/commutative-addition",
+      "classification": "equivalent",
+      "compile": {
+        "runs": [
+          {
+            "depth": 1,
+            "log": "reports/generated/phase3b/mutants/E01/compile_d1.log",
+            "returncode": 0,
+            "status": "PASS"
+          },
+          {
+            "depth": 3,
+            "log": "reports/generated/phase3b/mutants/E01/compile_d3.log",
+            "returncode": 0,
+            "status": "PASS"
+          },
+          {
+            "depth": 4,
+            "log": "reports/generated/phase3b/mutants/E01/compile_d4.log",
+            "returncode": 0,
+            "status": "PASS"
+          }
+        ],
+        "status": "PASS",
+        "wall_seconds": 0.089
+      },
+      "formal": {
+        "cex_step": null,
+        "cex_vcd": null,
+        "cex_vcd_sha256": null,
+        "cex_vcd_size": null,
+        "console_log": "reports/generated/phase3b/mutants/E01/sby-console.log",
+        "failed_assertions": [],
+        "failed_summary_lines": [],
+        "kill_credit": false,
+        "raw_cex_vcd": null,
+        "returncode": 0,
+        "sby": "formal/integrity/comb_integrity.sby",
+        "status": "PASS",
+        "task": "comb",
+        "timeout_seconds": 180,
+        "wall_seconds": 0.855
+      },
+      "id": "E01",
+      "included_in_kill_rate_denominator": false,
+      "name": "adder_final_operands_commuted",
+      "original_rtl_unchanged_after": true,
+      "original_rtl_unchanged_before": true,
+      "patch": "patches/E01.patch",
+      "patch_sha256": "84f2a0676268051f2dcbd6957d964cdb458454ac9b4cbb08b1df67a1531a4df2",
+      "rtl_hash_checks": {
+        "after_compile": true,
+        "after_formal": true,
+        "after_simulation": true,
+        "before": true
+      },
+      "simulation": {
+        "cases": [
+          {
+            "accepted_target": null,
+            "depth": 4,
+            "error_category": null,
+            "runtime_seconds": 0.373,
+            "scenario": "directed-arithmetic",
+            "seed": null,
+            "status": "PASS"
+          },
+          {
+            "accepted_target": null,
+            "depth": 4,
+            "error_category": null,
+            "runtime_seconds": 0.306,
+            "scenario": "directed-streaming",
+            "seed": null,
+            "status": "PASS"
+          },
+          {
+            "accepted_target": null,
+            "depth": 4,
+            "error_category": null,
+            "runtime_seconds": 0.297,
+            "scenario": "directed-reset",
+            "seed": null,
+            "status": "PASS"
+          },
+          {
+            "accepted_target": null,
+            "depth": 4,
+            "error_category": null,
+            "runtime_seconds": 0.283,
+            "scenario": "short-reset-pulse",
+            "seed": null,
+            "status": "PASS"
+          },
+          {
+            "accepted_target": null,
+            "depth": 4,
+            "error_category": null,
+            "runtime_seconds": 0.294,
+            "scenario": "performance",
+            "seed": null,
+            "status": "PASS"
+          },
+          {
+            "accepted_target": 64,
+            "depth": 4,
+            "error_category": null,
+            "runtime_seconds": 0.347,
+            "scenario": "random-regression",
+            "seed": 4242,
+            "status": "PASS"
+          }
+        ],
+        "console_log": "reports/generated/phase3b/mutants/E01/simulation-console.log",
+        "failure_category": null,
+        "first_failure": null,
+        "kill_credit": false,
+        "log_directory": "reports/generated/phase3b/sim/E01",
+        "process_returncode": 0,
+        "status": "PASS",
+        "wall_seconds": 2.092
+      },
+      "target_file": "rtl/dot_product_add_tree.sv"
+    },
+    "M01": {
+      "category": "arithmetic/sign-extension",
+      "classification": "eligible",
+      "compile": {
+        "runs": [
+          {
+            "depth": 1,
+            "log": "reports/generated/phase3b/mutants/M01/compile_d1.log",
+            "returncode": 0,
+            "status": "PASS"
+          },
+          {
+            "depth": 3,
+            "log": "reports/generated/phase3b/mutants/M01/compile_d3.log",
+            "returncode": 0,
+            "status": "PASS"
+          },
+          {
+            "depth": 4,
+            "log": "reports/generated/phase3b/mutants/M01/compile_d4.log",
+            "returncode": 0,
+            "status": "PASS"
+          }
+        ],
+        "status": "PASS",
+        "wall_seconds": 0.107
+      },
+      "formal": {
+        "cex_step": 0,
+        "cex_vcd": "witnesses/M01.vcd",
+        "cex_vcd_sha256": "ae436b946075bee3395b3530e2e07719babc28fe5190c359bda9759d36e48099",
+        "cex_vcd_size": 2351,
+        "console_log": "reports/generated/phase3b/mutants/M01/sby-console.log",
+        "failed_assertions": [
+          "C_T01_lane_product0_matches_ref",
+          "C_T02_lane_product1_matches_ref",
+          "C_T03_lane_product2_matches_ref",
+          "C_T04_lane_product3_matches_ref",
+          "C_T08_reference_dot_matches_lane_sum"
+        ],
+        "failed_summary_lines": [
+          "SBY 16:55:14 [work] summary:   failed assertion comb_integrity_formal.C_T01_lane_product0_matches_ref at comb_integrity_formal.sv:88.9-89.61",
+          "SBY 16:55:14 [work] summary:   failed assertion comb_integrity_formal.C_T03_lane_product2_matches_ref at comb_integrity_formal.sv:92.9-93.61",
+          "SBY 16:55:14 [work] summary:   failed assertion comb_integrity_formal.C_T08_reference_dot_matches_lane_sum at comb_integrity_formal.sv:106.9-107.79",
+          "SBY 16:55:14 [work] summary:   failed assertion comb_integrity_formal.C_T01_lane_product0_matches_ref at comb_integrity_formal.sv:88.9-89.61",
+          "SBY 16:55:14 [work] summary:   failed assertion comb_integrity_formal.C_T02_lane_product1_matches_ref at comb_integrity_formal.sv:90.9-91.61",
+          "SBY 16:55:14 [work] summary:   failed assertion comb_integrity_formal.C_T04_lane_product3_matches_ref at comb_integrity_formal.sv:94.9-95.61",
+          "SBY 16:55:14 [work] summary:   failed assertion comb_integrity_formal.C_T08_reference_dot_matches_lane_sum at comb_integrity_formal.sv:106.9-107.79"
+        ],
+        "kill_credit": true,
+        "raw_cex_vcd": "reports/generated/phase3b/mutants/M01/work/engine_0/trace.vcd",
+        "returncode": 2,
+        "sby": "formal/integrity/comb_integrity.sby",
+        "status": "FAIL_WITH_CEX",
+        "task": "comb",
+        "timeout_seconds": 120,
+        "wall_seconds": 0.712
+      },
+      "id": "M01",
+      "included_in_kill_rate_denominator": true,
+      "name": "weight_zero_extension",
+      "original_rtl_unchanged_after": true,
+      "original_rtl_unchanged_before": true,
+      "patch": "patches/M01.patch",
+      "patch_sha256": "97abae1d1c11bc86e25b402a90b5d283c31151d46e24036b8a9f8afa32bf974e",
+      "rtl_hash_checks": {
+        "after_compile": true,
+        "after_formal": true,
+        "after_simulation": true,
+        "before": true
+      },
+      "simulation": {
+        "cases": [
+          {
+            "accepted_target": null,
+            "depth": 4,
+            "error_category": "arithmetic_mismatch",
+            "message": "output mismatch for transaction 3: expected 70, got -2490",
+            "runtime_seconds": 0.404,
+            "scenario": "directed-arithmetic",
+            "seed": null,
+            "status": "FAIL"
+          }
+        ],
+        "console_log": "reports/generated/phase3b/mutants/M01/simulation-console.log",
+        "failure_category": "arithmetic_mismatch",
+        "first_failure": {
+          "accepted_target": null,
+          "depth": 4,
+          "error_category": "arithmetic_mismatch",
+          "message": "output mismatch for transaction 3: expected 70, got -2490",
+          "runtime_seconds": 0.404,
+          "scenario": "directed-arithmetic",
+          "seed": null,
+          "status": "FAIL"
+        },
+        "kill_credit": true,
+        "log_directory": "reports/generated/phase3b/sim/M01",
+        "process_returncode": 0,
+        "status": "FAIL",
+        "wall_seconds": 0.615
+      },
+      "target_file": "rtl/int8_multiply_lanes.sv"
+    },
+    "M02": {
+      "category": "arithmetic/lane-permutation",
+      "classification": "eligible",
+      "compile": {
+        "runs": [
+          {
+            "depth": 1,
+            "log": "reports/generated/phase3b/mutants/M02/compile_d1.log",
+            "returncode": 0,
+            "status": "PASS"
+          },
+          {
+            "depth": 3,
+            "log": "reports/generated/phase3b/mutants/M02/compile_d3.log",
+            "returncode": 0,
+            "status": "PASS"
+          },
+          {
+            "depth": 4,
+            "log": "reports/generated/phase3b/mutants/M02/compile_d4.log",
+            "returncode": 0,
+            "status": "PASS"
+          }
+        ],
+        "status": "PASS",
+        "wall_seconds": 0.105
+      },
+      "formal": {
+        "cex_step": 0,
+        "cex_vcd": "witnesses/M02.vcd",
+        "cex_vcd_sha256": "999688f7fde362aa465d501717f87f1deb233d028c2287be2567fbe497faea28",
+        "cex_vcd_size": 2351,
+        "console_log": "reports/generated/phase3b/mutants/M02/sby-console.log",
+        "failed_assertions": [
+          "C_T01_lane_product0_matches_ref",
+          "C_T02_lane_product1_matches_ref",
+          "C_T08_reference_dot_matches_lane_sum"
+        ],
+        "failed_summary_lines": [
+          "SBY 16:55:15 [work] summary:   failed assertion comb_integrity_formal.C_T01_lane_product0_matches_ref at comb_integrity_formal.sv:88.9-89.61",
+          "SBY 16:55:15 [work] summary:   failed assertion comb_integrity_formal.C_T08_reference_dot_matches_lane_sum at comb_integrity_formal.sv:106.9-107.79",
+          "SBY 16:55:15 [work] summary:   failed assertion comb_integrity_formal.C_T02_lane_product1_matches_ref at comb_integrity_formal.sv:90.9-91.61",
+          "SBY 16:55:15 [work] summary:   failed assertion comb_integrity_formal.C_T08_reference_dot_matches_lane_sum at comb_integrity_formal.sv:106.9-107.79"
+        ],
+        "kill_credit": true,
+        "raw_cex_vcd": "reports/generated/phase3b/mutants/M02/work/engine_0/trace.vcd",
+        "returncode": 2,
+        "sby": "formal/integrity/comb_integrity.sby",
+        "status": "FAIL_WITH_CEX",
+        "task": "comb",
+        "timeout_seconds": 120,
+        "wall_seconds": 0.74
+      },
+      "id": "M02",
+      "included_in_kill_rate_denominator": true,
+      "name": "weight_lanes_0_1_swapped",
+      "original_rtl_unchanged_after": true,
+      "original_rtl_unchanged_before": true,
+      "patch": "patches/M02.patch",
+      "patch_sha256": "6426b708018a93d54162a0c915afc20173da34daff6b2b0cb9e3daea0db86bca",
+      "rtl_hash_checks": {
+        "after_compile": true,
+        "after_formal": true,
+        "after_simulation": true,
+        "before": true
+      },
+      "simulation": {
+        "cases": [
+          {
+            "accepted_target": null,
+            "depth": 4,
+            "error_category": "arithmetic_mismatch",
+            "message": "output mismatch for transaction 2: expected 70, got 69",
+            "runtime_seconds": 0.413,
+            "scenario": "directed-arithmetic",
+            "seed": null,
+            "status": "FAIL"
+          }
+        ],
+        "console_log": "reports/generated/phase3b/mutants/M02/simulation-console.log",
+        "failure_category": "arithmetic_mismatch",
+        "first_failure": {
+          "accepted_target": null,
+          "depth": 4,
+          "error_category": "arithmetic_mismatch",
+          "message": "output mismatch for transaction 2: expected 70, got 69",
+          "runtime_seconds": 0.413,
+          "scenario": "directed-arithmetic",
+          "seed": null,
+          "status": "FAIL"
+        },
+        "kill_credit": true,
+        "log_directory": "reports/generated/phase3b/sim/M02",
+        "process_returncode": 0,
+        "status": "FAIL",
+        "wall_seconds": 0.622
+      },
+      "target_file": "rtl/int8_multiply_lanes.sv"
+    },
+    "M03": {
+      "category": "arithmetic/add-tree-width",
+      "classification": "eligible",
+      "compile": {
+        "runs": [
+          {
+            "depth": 1,
+            "log": "reports/generated/phase3b/mutants/M03/compile_d1.log",
+            "returncode": 0,
+            "status": "PASS"
+          },
+          {
+            "depth": 3,
+            "log": "reports/generated/phase3b/mutants/M03/compile_d3.log",
+            "returncode": 0,
+            "status": "PASS"
+          },
+          {
+            "depth": 4,
+            "log": "reports/generated/phase3b/mutants/M03/compile_d4.log",
+            "returncode": 0,
+            "status": "PASS"
+          }
+        ],
+        "status": "PASS",
+        "wall_seconds": 0.103
+      },
+      "formal": {
+        "cex_step": 0,
+        "cex_vcd": "witnesses/M03.vcd",
+        "cex_vcd_sha256": "da62e7c72dac89a7268882252cef23bb07743e79da2fa972bdd6d8b00e7a38c6",
+        "cex_vcd_size": 2351,
+        "console_log": "reports/generated/phase3b/mutants/M03/sby-console.log",
+        "failed_assertions": [
+          "C_T05_sum_comb_matches_reference_sum"
+        ],
+        "failed_summary_lines": [
+          "SBY 16:55:17 [work] summary:   failed assertion comb_integrity_formal.C_T05_sum_comb_matches_reference_sum at comb_integrity_formal.sv:96.9-99.59",
+          "SBY 16:55:17 [work] summary:   failed assertion comb_integrity_formal.C_T05_sum_comb_matches_reference_sum at comb_integrity_formal.sv:96.9-99.59"
+        ],
+        "kill_credit": true,
+        "raw_cex_vcd": "reports/generated/phase3b/mutants/M03/work/engine_0/trace.vcd",
+        "returncode": 2,
+        "sby": "formal/integrity/comb_integrity.sby",
+        "status": "FAIL_WITH_CEX",
+        "task": "comb",
+        "timeout_seconds": 120,
+        "wall_seconds": 0.719
+      },
+      "id": "M03",
+      "included_in_kill_rate_denominator": true,
+      "name": "lane0_adder_input_zero_extended",
+      "original_rtl_unchanged_after": true,
+      "original_rtl_unchanged_before": true,
+      "patch": "patches/M03.patch",
+      "patch_sha256": "6b1e4186cc748ab532b6c2b993e9a15ed5f3149b44f163f81dfc62ca78806a46",
+      "rtl_hash_checks": {
+        "after_compile": true,
+        "after_formal": true,
+        "after_simulation": true,
+        "before": true
+      },
+      "simulation": {
+        "cases": [
+          {
+            "accepted_target": null,
+            "depth": 4,
+            "error_category": "arithmetic_mismatch",
+            "message": "output mismatch for transaction 4: expected 18, got -65518",
+            "runtime_seconds": 0.426,
+            "scenario": "directed-arithmetic",
+            "seed": null,
+            "status": "FAIL"
+          }
+        ],
+        "console_log": "reports/generated/phase3b/mutants/M03/simulation-console.log",
+        "failure_category": "arithmetic_mismatch",
+        "first_failure": {
+          "accepted_target": null,
+          "depth": 4,
+          "error_category": "arithmetic_mismatch",
+          "message": "output mismatch for transaction 4: expected 18, got -65518",
+          "runtime_seconds": 0.426,
+          "scenario": "directed-arithmetic",
+          "seed": null,
+          "status": "FAIL"
+        },
+        "kill_credit": true,
+        "log_directory": "reports/generated/phase3b/sim/M03",
+        "process_returncode": 0,
+        "status": "FAIL",
+        "wall_seconds": 0.656
+      },
+      "target_file": "rtl/dot_product_add_tree.sv"
+    },
+    "M04": {
+      "category": "pipeline/flow-control",
+      "classification": "eligible",
+      "compile": {
+        "runs": [
+          {
+            "depth": 1,
+            "log": "reports/generated/phase3b/mutants/M04/compile_d1.log",
+            "returncode": 0,
+            "status": "PASS"
+          },
+          {
+            "depth": 3,
+            "log": "reports/generated/phase3b/mutants/M04/compile_d3.log",
+            "returncode": 0,
+            "status": "PASS"
+          },
+          {
+            "depth": 4,
+            "log": "reports/generated/phase3b/mutants/M04/compile_d4.log",
+            "returncode": 0,
+            "status": "PASS"
+          }
+        ],
+        "status": "PASS",
+        "wall_seconds": 0.109
+      },
+      "formal": {
+        "cex_step": 9,
+        "cex_vcd": "witnesses/M04.vcd",
+        "cex_vcd_sha256": "1db587e8861b7dfa9d0d8de71250da05680a9750d57d045e740038684329ea3f",
+        "cex_vcd_size": 25678,
+        "console_log": "reports/generated/phase3b/mutants/M04/sby-console.log",
+        "failed_assertions": [
+          "S_T07_tracked_stage1_recorded_lane1"
+        ],
+        "failed_summary_lines": [
+          "SBY 16:55:25 [work] summary:   failed assertion top_integrity_formal.S_T07_tracked_stage1_recorded_lane1 at top_integrity_formal.sv:397.21-398.73 step 9"
+        ],
+        "kill_credit": true,
+        "raw_cex_vcd": "reports/generated/phase3b/mutants/M04/work/engine_0/trace.vcd",
+        "returncode": 2,
+        "sby": "formal/integrity/top_transport.sby",
+        "status": "FAIL_WITH_CEX",
+        "task": "bmc_d4",
+        "timeout_seconds": 300,
+        "wall_seconds": 6.74
+      },
+      "id": "M04",
+      "included_in_kill_rate_denominator": true,
+      "name": "stage1_products_update_during_stall",
+      "original_rtl_unchanged_after": true,
+      "original_rtl_unchanged_before": true,
+      "patch": "patches/M04.patch",
+      "patch_sha256": "7bd9a45a50900a16b4cc4f0923761eb430a001ae5cc1569751c84d3162bb3aca",
+      "rtl_hash_checks": {
+        "after_compile": true,
+        "after_formal": true,
+        "after_simulation": true,
+        "before": true
+      },
+      "simulation": {
+        "cases": [
+          {
+            "accepted_target": null,
+            "depth": 4,
+            "error_category": null,
+            "runtime_seconds": 0.413,
+            "scenario": "directed-arithmetic",
+            "seed": null,
+            "status": "PASS"
+          },
+          {
+            "accepted_target": null,
+            "depth": 4,
+            "error_category": "protocol_violation",
+            "message": "compute-stage product0_q changed while the global pipeline was stalled",
+            "runtime_seconds": 0.372,
+            "scenario": "directed-streaming",
+            "seed": null,
+            "status": "FAIL"
+          }
+        ],
+        "console_log": "reports/generated/phase3b/mutants/M04/simulation-console.log",
+        "failure_category": "protocol_violation",
+        "first_failure": {
+          "accepted_target": null,
+          "depth": 4,
+          "error_category": "protocol_violation",
+          "message": "compute-stage product0_q changed while the global pipeline was stalled",
+          "runtime_seconds": 0.372,
+          "scenario": "directed-streaming",
+          "seed": null,
+          "status": "FAIL"
+        },
+        "kill_credit": true,
+        "log_directory": "reports/generated/phase3b/sim/M04",
+        "process_returncode": 0,
+        "status": "FAIL",
+        "wall_seconds": 1.067
+      },
+      "target_file": "rtl/dot_product_top.sv"
+    },
+    "M05": {
+      "category": "pipeline/flow-control",
+      "classification": "eligible",
+      "compile": {
+        "runs": [
+          {
+            "depth": 1,
+            "log": "reports/generated/phase3b/mutants/M05/compile_d1.log",
+            "returncode": 0,
+            "status": "PASS"
+          },
+          {
+            "depth": 3,
+            "log": "reports/generated/phase3b/mutants/M05/compile_d3.log",
+            "returncode": 0,
+            "status": "PASS"
+          },
+          {
+            "depth": 4,
+            "log": "reports/generated/phase3b/mutants/M05/compile_d4.log",
+            "returncode": 0,
+            "status": "PASS"
+          }
+        ],
+        "status": "PASS",
+        "wall_seconds": 0.11
+      },
+      "formal": {
+        "cex_step": 8,
+        "cex_vcd": "witnesses/M05.vcd",
+        "cex_vcd_sha256": "01a4dc6707b678e90eb55d789d29dfbd719a05a5c82df7e161946e55aa4ce3ed",
+        "cex_vcd_size": 23545,
+        "console_log": "reports/generated/phase3b/mutants/M05/sby-console.log",
+        "failed_assertions": [
+          "S_T04_ghost_next_in_range"
+        ],
+        "failed_summary_lines": [
+          "SBY 16:55:30 [work] summary:   failed assertion top_integrity_formal.S_T04_ghost_next_in_range at top_integrity_formal.sv:365.13-366.59 step 8"
+        ],
+        "kill_credit": true,
+        "raw_cex_vcd": "reports/generated/phase3b/mutants/M05/work/engine_0/trace.vcd",
+        "returncode": 2,
+        "sby": "formal/integrity/top_transport.sby",
+        "status": "FAIL_WITH_CEX",
+        "task": "bmc_d4",
+        "timeout_seconds": 300,
+        "wall_seconds": 3.977
+      },
+      "id": "M05",
+      "included_in_kill_rate_denominator": true,
+      "name": "advance_ignores_fifo_backpressure",
+      "original_rtl_unchanged_after": true,
+      "original_rtl_unchanged_before": true,
+      "patch": "patches/M05.patch",
+      "patch_sha256": "cc06757d03241690cb9760e4756267c29aa1a65e8715fa9433f7563d67d68f96",
+      "rtl_hash_checks": {
+        "after_compile": true,
+        "after_formal": true,
+        "after_simulation": true,
+        "before": true
+      },
+      "simulation": {
+        "cases": [
+          {
+            "accepted_target": null,
+            "depth": 4,
+            "error_category": null,
+            "runtime_seconds": 0.364,
+            "scenario": "directed-arithmetic",
+            "seed": null,
+            "status": "PASS"
+          },
+          {
+            "accepted_target": null,
+            "depth": 4,
+            "error_category": "protocol_violation",
+            "message": "post-edge in_ready did not match the advance equation",
+            "runtime_seconds": 0.311,
+            "scenario": "directed-streaming",
+            "seed": null,
+            "status": "FAIL"
+          }
+        ],
+        "console_log": "reports/generated/phase3b/mutants/M05/simulation-console.log",
+        "failure_category": "protocol_violation",
+        "first_failure": {
+          "accepted_target": null,
+          "depth": 4,
+          "error_category": "protocol_violation",
+          "message": "post-edge in_ready did not match the advance equation",
+          "runtime_seconds": 0.311,
+          "scenario": "directed-streaming",
+          "seed": null,
+          "status": "FAIL"
+        },
+        "kill_credit": true,
+        "log_directory": "reports/generated/phase3b/sim/M05",
+        "process_returncode": 0,
+        "status": "FAIL",
+        "wall_seconds": 0.867
+      },
+      "target_file": "rtl/dot_product_top.sv"
+    },
+    "M06": {
+      "category": "fifo/pointer-addressing",
+      "classification": "eligible",
+      "compile": {
+        "runs": [
+          {
+            "depth": 1,
+            "log": "reports/generated/phase3b/mutants/M06/compile_d1.log",
+            "returncode": 0,
+            "status": "PASS"
+          },
+          {
+            "depth": 3,
+            "log": "reports/generated/phase3b/mutants/M06/compile_d3.log",
+            "returncode": 0,
+            "status": "PASS"
+          },
+          {
+            "depth": 4,
+            "log": "reports/generated/phase3b/mutants/M06/compile_d4.log",
+            "returncode": 0,
+            "status": "PASS"
+          }
+        ],
+        "status": "PASS",
+        "wall_seconds": 0.103
+      },
+      "formal": {
+        "cex_step": 3,
+        "cex_vcd": "witnesses/M06.vcd",
+        "cex_vcd_sha256": "353f1b78f3f68e62ecffe259c877e0ca90042da3d72e56b27080a4402ca703e6",
+        "cex_vcd_size": 5166,
+        "console_log": "reports/generated/phase3b/mutants/M06/sby-console.log",
+        "failed_assertions": [
+          "L01_tracked_head_data"
+        ],
+        "failed_summary_lines": [
+          "SBY 16:55:31 [work] summary:   failed assertion fifo_ordering_formal.L01_tracked_head_data at fifo_ordering_formal.sv:119.17-119.72 step 3"
+        ],
+        "kill_credit": true,
+        "raw_cex_vcd": "reports/generated/phase3b/mutants/M06/work/engine_0/trace.vcd",
+        "returncode": 2,
+        "sby": "formal/integrity/fifo_ordering.sby",
+        "status": "FAIL_WITH_CEX",
+        "task": "bmc_d4",
+        "timeout_seconds": 120,
+        "wall_seconds": 0.665
+      },
+      "id": "M06",
+      "included_in_kill_rate_denominator": true,
+      "name": "fifo_head_reads_next_entry",
+      "original_rtl_unchanged_after": true,
+      "original_rtl_unchanged_before": true,
+      "patch": "patches/M06.patch",
+      "patch_sha256": "344a6a01788b3410446cbfe3a17788af5ddab46d09d5d4ef0b6895316306c554",
+      "rtl_hash_checks": {
+        "after_compile": true,
+        "after_formal": true,
+        "after_simulation": true,
+        "before": true
+      },
+      "simulation": {
+        "cases": [
+          {
+            "accepted_target": null,
+            "depth": 4,
+            "error_category": "protocol_violation",
+            "message": "out_data is unresolved while out_valid is asserted",
+            "runtime_seconds": 0.376,
+            "scenario": "directed-arithmetic",
+            "seed": null,
+            "status": "FAIL"
+          }
+        ],
+        "console_log": "reports/generated/phase3b/mutants/M06/simulation-console.log",
+        "failure_category": "protocol_violation",
+        "first_failure": {
+          "accepted_target": null,
+          "depth": 4,
+          "error_category": "protocol_violation",
+          "message": "out_data is unresolved while out_valid is asserted",
+          "runtime_seconds": 0.376,
+          "scenario": "directed-arithmetic",
+          "seed": null,
+          "status": "FAIL"
+        },
+        "kill_credit": true,
+        "log_directory": "reports/generated/phase3b/sim/M06",
+        "process_returncode": 0,
+        "status": "FAIL",
+        "wall_seconds": 0.588
+      },
+      "target_file": "rtl/sync_fifo.sv"
+    },
+    "M07": {
+      "category": "fifo/non-power-of-two-wrap",
+      "classification": "eligible",
+      "compile": {
+        "runs": [
+          {
+            "depth": 1,
+            "log": "reports/generated/phase3b/mutants/M07/compile_d1.log",
+            "returncode": 0,
+            "status": "PASS"
+          },
+          {
+            "depth": 3,
+            "log": "reports/generated/phase3b/mutants/M07/compile_d3.log",
+            "returncode": 0,
+            "status": "PASS"
+          },
+          {
+            "depth": 4,
+            "log": "reports/generated/phase3b/mutants/M07/compile_d4.log",
+            "returncode": 0,
+            "status": "PASS"
+          }
+        ],
+        "status": "PASS",
+        "wall_seconds": 0.096
+      },
+      "formal": {
+        "cex_step": 5,
+        "cex_vcd": "witnesses/M07.vcd",
+        "cex_vcd_sha256": "35034a9fa6835a6409958e1477cffd85eb288b482ad58eca137a09b1b1965317",
+        "cex_vcd_size": 6520,
+        "console_log": "reports/generated/phase3b/mutants/M07/sby-console.log",
+        "failed_assertions": [
+          "S_F06_pointer_count_relation",
+          "S_F07_partial_pointers_differ",
+          "S_F21_read_ptr_advances"
+        ],
+        "failed_summary_lines": [
+          "SBY 16:55:32 [work] summary:   failed assertion fifo_ordering_formal.S_F06_pointer_count_relation at fifo_ordering_formal.sv:138.13-139.82 step 5",
+          "SBY 16:55:32 [work] summary:   failed assertion fifo_ordering_formal.S_F07_partial_pointers_differ at fifo_ordering_formal.sv:140.13-142.68 step 5",
+          "SBY 16:55:32 [work] summary:   failed assertion fifo_ordering_formal.S_F21_read_ptr_advances at fifo_ordering_formal.sv:179.21-180.75 step 5"
+        ],
+        "kill_credit": true,
+        "raw_cex_vcd": "reports/generated/phase3b/mutants/M07/work/engine_0/trace.vcd",
+        "returncode": 2,
+        "sby": "formal/integrity/fifo_ordering.sby",
+        "status": "FAIL_WITH_CEX",
+        "task": "bmc_d3",
+        "timeout_seconds": 120,
+        "wall_seconds": 0.688
+      },
+      "id": "M07",
+      "included_in_kill_rate_denominator": true,
+      "name": "read_pointer_wrap_off_by_one",
+      "original_rtl_unchanged_after": true,
+      "original_rtl_unchanged_before": true,
+      "patch": "patches/M07.patch",
+      "patch_sha256": "184fe1379cb3362b4f2d90f3795ca4e3afd14ac7b9e757b49bd58c31811284c7",
+      "rtl_hash_checks": {
+        "after_compile": true,
+        "after_formal": true,
+        "after_simulation": true,
+        "before": true
+      },
+      "simulation": {
+        "cases": [
+          {
+            "accepted_target": null,
+            "depth": 4,
+            "error_category": "arithmetic_mismatch",
+            "message": "output mismatch for transaction 4: expected 18, got 0",
+            "runtime_seconds": 0.352,
+            "scenario": "directed-arithmetic",
+            "seed": null,
+            "status": "FAIL"
+          }
+        ],
+        "console_log": "reports/generated/phase3b/mutants/M07/simulation-console.log",
+        "failure_category": "arithmetic_mismatch",
+        "first_failure": {
+          "accepted_target": null,
+          "depth": 4,
+          "error_category": "arithmetic_mismatch",
+          "message": "output mismatch for transaction 4: expected 18, got 0",
+          "runtime_seconds": 0.352,
+          "scenario": "directed-arithmetic",
+          "seed": null,
+          "status": "FAIL"
+        },
+        "kill_credit": true,
+        "log_directory": "reports/generated/phase3b/sim/M07",
+        "process_returncode": 0,
+        "status": "FAIL",
+        "wall_seconds": 0.559
+      },
+      "target_file": "rtl/sync_fifo.sv"
+    },
+    "M08": {
+      "category": "fifo/throughput-handshake",
+      "classification": "eligible",
+      "compile": {
+        "runs": [
+          {
+            "depth": 1,
+            "log": "reports/generated/phase3b/mutants/M08/compile_d1.log",
+            "returncode": 0,
+            "status": "PASS"
+          },
+          {
+            "depth": 3,
+            "log": "reports/generated/phase3b/mutants/M08/compile_d3.log",
+            "returncode": 0,
+            "status": "PASS"
+          },
+          {
+            "depth": 4,
+            "log": "reports/generated/phase3b/mutants/M08/compile_d4.log",
+            "returncode": 0,
+            "status": "PASS"
+          }
+        ],
+        "status": "PASS",
+        "wall_seconds": 0.093
+      },
+      "formal": {
+        "cex_step": 6,
+        "cex_vcd": "witnesses/M08.vcd",
+        "cex_vcd_sha256": "199c4374bc860a4ed4f27c064d0096e60073542ea390a339749c390c33955371",
+        "cex_vcd_size": 7753,
+        "console_log": "reports/generated/phase3b/mutants/M08/sby-console.log",
+        "failed_assertions": [
+          "S02_ready_equation"
+        ],
+        "failed_summary_lines": [
+          "SBY 16:55:34 [work] summary:   failed assertion fifo_formal.S02_ready_equation at fifo_formal.sv:256.13-258.76 step 6"
+        ],
+        "kill_credit": true,
+        "raw_cex_vcd": "reports/generated/phase3b/mutants/M08/work/engine_0/trace.vcd",
+        "returncode": 2,
+        "sby": "formal/fifo/fifo.sby",
+        "status": "FAIL_WITH_CEX",
+        "task": "bmc_d4",
+        "timeout_seconds": 180,
+        "wall_seconds": 0.707
+      },
+      "id": "M08",
+      "included_in_kill_rate_denominator": true,
+      "name": "full_simultaneous_push_pop_blocked",
+      "original_rtl_unchanged_after": true,
+      "original_rtl_unchanged_before": true,
+      "patch": "patches/M08.patch",
+      "patch_sha256": "aa463426e89c7573fc56dedd9eab4080f52f3ed48e1171f2c9981b9598608b06",
+      "rtl_hash_checks": {
+        "after_compile": true,
+        "after_formal": true,
+        "after_simulation": true,
+        "before": true
+      },
+      "simulation": {
+        "cases": [
+          {
+            "accepted_target": null,
+            "depth": 4,
+            "error_category": null,
+            "runtime_seconds": 0.381,
+            "scenario": "directed-arithmetic",
+            "seed": null,
+            "status": "PASS"
+          },
+          {
+            "accepted_target": null,
+            "depth": 4,
+            "error_category": "protocol_violation",
+            "message": "fifo_in_ready did not match occupancy/pop rule",
+            "runtime_seconds": 0.329,
+            "scenario": "directed-streaming",
+            "seed": null,
+            "status": "FAIL"
+          }
+        ],
+        "console_log": "reports/generated/phase3b/mutants/M08/simulation-console.log",
+        "failure_category": "protocol_violation",
+        "first_failure": {
+          "accepted_target": null,
+          "depth": 4,
+          "error_category": "protocol_violation",
+          "message": "fifo_in_ready did not match occupancy/pop rule",
+          "runtime_seconds": 0.329,
+          "scenario": "directed-streaming",
+          "seed": null,
+          "status": "FAIL"
+        },
+        "kill_credit": true,
+        "log_directory": "reports/generated/phase3b/sim/M08",
+        "process_returncode": 0,
+        "status": "FAIL",
+        "wall_seconds": 0.92
+      },
+      "target_file": "rtl/sync_fifo.sv"
+    },
+    "M09": {
+      "category": "reset/handshake-contract",
+      "classification": "eligible",
+      "compile": {
+        "runs": [
+          {
+            "depth": 1,
+            "log": "reports/generated/phase3b/mutants/M09/compile_d1.log",
+            "returncode": 0,
+            "status": "PASS"
+          },
+          {
+            "depth": 3,
+            "log": "reports/generated/phase3b/mutants/M09/compile_d3.log",
+            "returncode": 0,
+            "status": "PASS"
+          },
+          {
+            "depth": 4,
+            "log": "reports/generated/phase3b/mutants/M09/compile_d4.log",
+            "returncode": 0,
+            "status": "PASS"
+          }
+        ],
+        "status": "PASS",
+        "wall_seconds": 0.103
+      },
+      "formal": {
+        "cex_step": 1,
+        "cex_vcd": "witnesses/M09.vcd",
+        "cex_vcd_sha256": "1153d113a05c727d5d6269dcb72e77c3ae44604b43e25dd49184097ebf184bc3",
+        "cex_vcd_size": 11430,
+        "console_log": "reports/generated/phase3b/mutants/M09/sby-console.log",
+        "failed_assertions": [
+          "T01_reset_masks_interface"
+        ],
+        "failed_summary_lines": [
+          "SBY 16:55:35 [work] summary:   failed assertion top_formal.T01_reset_masks_interface at top_formal.sv:307.13-307.73 step 1"
+        ],
+        "kill_credit": true,
+        "raw_cex_vcd": "reports/generated/phase3b/mutants/M09/work/engine_0/trace.vcd",
+        "returncode": 2,
+        "sby": "formal/top/top.sby",
+        "status": "FAIL_WITH_CEX",
+        "task": "bmc_d1",
+        "timeout_seconds": 180,
+        "wall_seconds": 0.661
+      },
+      "id": "M09",
+      "included_in_kill_rate_denominator": true,
+      "name": "in_ready_mask_removed_during_reset",
+      "original_rtl_unchanged_after": true,
+      "original_rtl_unchanged_before": true,
+      "patch": "patches/M09.patch",
+      "patch_sha256": "7d3d833bb7d1c1ebae68f3b0297327203735c62151035610fd2e1635f91d1cc3",
+      "rtl_hash_checks": {
+        "after_compile": true,
+        "after_formal": true,
+        "after_simulation": true,
+        "before": true
+      },
+      "simulation": {
+        "cases": [
+          {
+            "accepted_target": null,
+            "depth": 4,
+            "error_category": "protocol_violation",
+            "message": "in_ready must be masked low while rst_n is asserted",
+            "runtime_seconds": 0.346,
+            "scenario": "directed-arithmetic",
+            "seed": null,
+            "status": "FAIL"
+          }
+        ],
+        "console_log": "reports/generated/phase3b/mutants/M09/simulation-console.log",
+        "failure_category": "protocol_violation",
+        "first_failure": {
+          "accepted_target": null,
+          "depth": 4,
+          "error_category": "protocol_violation",
+          "message": "in_ready must be masked low while rst_n is asserted",
+          "runtime_seconds": 0.346,
+          "scenario": "directed-arithmetic",
+          "seed": null,
+          "status": "FAIL"
+        },
+        "kill_credit": true,
+        "log_directory": "reports/generated/phase3b/sim/M09",
+        "process_returncode": 0,
+        "status": "FAIL",
+        "wall_seconds": 0.54
+      },
+      "target_file": "rtl/dot_product_top.sv"
+    },
+    "M10": {
+      "category": "reset/state-clearing",
+      "classification": "eligible",
+      "compile": {
+        "runs": [
+          {
+            "depth": 1,
+            "log": "reports/generated/phase3b/mutants/M10/compile_d1.log",
+            "returncode": 0,
+            "status": "PASS"
+          },
+          {
+            "depth": 3,
+            "log": "reports/generated/phase3b/mutants/M10/compile_d3.log",
+            "returncode": 0,
+            "status": "PASS"
+          },
+          {
+            "depth": 4,
+            "log": "reports/generated/phase3b/mutants/M10/compile_d4.log",
+            "returncode": 0,
+            "status": "PASS"
+          }
+        ],
+        "status": "PASS",
+        "wall_seconds": 0.096
+      },
+      "formal": {
+        "cex_step": 2,
+        "cex_vcd": "witnesses/M10.vcd",
+        "cex_vcd_sha256": "ed62124a2b3c1f28d7dca8e773411dbcbc8b4181bfab64f941522c6ae2021d0e",
+        "cex_vcd_size": 14045,
+        "console_log": "reports/generated/phase3b/mutants/M10/sby-console.log",
+        "failed_assertions": [
+          "T01_post_reset_clears_pipeline_valids",
+          "T06_ghost_conservation"
+        ],
+        "failed_summary_lines": [
+          "SBY 16:55:37 [work] summary:   failed assertion top_formal.T01_post_reset_clears_pipeline_valids at top_formal.sv:320.17-321.69 step 2",
+          "SBY 16:55:37 [work] summary:   failed assertion top_formal.T06_ghost_conservation at top_formal.sv:420.13-424.61 step 2"
+        ],
+        "kill_credit": true,
+        "raw_cex_vcd": "reports/generated/phase3b/mutants/M10/work/engine_0/trace.vcd",
+        "returncode": 2,
+        "sby": "formal/top/top.sby",
+        "status": "FAIL_WITH_CEX",
+        "task": "bmc_d1",
+        "timeout_seconds": 180,
+        "wall_seconds": 0.655
+      },
+      "id": "M10",
+      "included_in_kill_rate_denominator": true,
+      "name": "stage2_valid_not_cleared_on_reset",
+      "original_rtl_unchanged_after": true,
+      "original_rtl_unchanged_before": true,
+      "patch": "patches/M10.patch",
+      "patch_sha256": "c829b7df55a7c44d38bb3b5c433cda0f3bc9ac811255f00375e3bc0c98938075",
+      "rtl_hash_checks": {
+        "after_compile": true,
+        "after_formal": true,
+        "after_simulation": true,
+        "before": true
+      },
+      "simulation": {
+        "cases": [
+          {
+            "accepted_target": null,
+            "depth": 4,
+            "error_category": "testbench_infrastructure_error",
+            "message": "could not sample stage2_valid as a resolved 0/1 value: contains X/Z bits: Logic('X')",
+            "runtime_seconds": 0.358,
+            "scenario": "directed-arithmetic",
+            "seed": null,
+            "status": "FAIL"
+          }
+        ],
+        "console_log": "reports/generated/phase3b/mutants/M10/simulation-console.log",
+        "failure_category": "testbench_infrastructure_error",
+        "first_failure": {
+          "accepted_target": null,
+          "depth": 4,
+          "error_category": "testbench_infrastructure_error",
+          "message": "could not sample stage2_valid as a resolved 0/1 value: contains X/Z bits: Logic('X')",
+          "runtime_seconds": 0.358,
+          "scenario": "directed-arithmetic",
+          "seed": null,
+          "status": "FAIL"
+        },
+        "kill_credit": false,
+        "log_directory": "reports/generated/phase3b/sim/M10",
+        "process_returncode": 0,
+        "status": "FAIL",
+        "wall_seconds": 0.576
+      },
+      "target_file": "rtl/dot_product_top.sv"
+    }
+  },
+  "original_rtl_hashes_after": {
+    "rtl/dot_product_add_tree.sv": "14434e66d9a3601786664fe1eda31205f1e9dc85667b084d75b750b6fa6f6b72",
+    "rtl/dot_product_top.sv": "d3bf7d6c1652e2837aa695d98754a485753895c6f117d989d46f3b24f34d760c",
+    "rtl/int8_multiply_lanes.sv": "d8328f100eb48b146b6b6543e82a2c266d371782936e41c5bc8e41553a11c620",
+    "rtl/sync_fifo.sv": "7fc3aa925b8f9aae5139d28cc7fc1f417f8c100bedbd1baa9dfb3153882c864b"
+  },
+  "original_rtl_unchanged_after": true,
+  "run_wall_seconds": 30.671,
+  "schema": 1,
+  "stage": "Phase3B Stage B",
+  "tools": {
+    "python": "3.12.14",
+    "sby": "SBY v0.72",
+    "yosys": "Yosys 0.72+113 (git sha1 9e486d9dc, Release, GNU /usr/bin/x86_64-w64-mingw32-g++ 15.2.1)",
+    "z3": "Z3 version 4.15.5 - 64 bit"
+  }
+}

@@ -12,7 +12,7 @@ overrides engineering quality.
 | **0. Repository reinitialization** | Audit, clean structure, documentation, development infrastructure, toolchain smoke tests | **Complete; reviewed before Phase 1** |
 | **1. Specification and microarchitecture** | Approve the hardware contract and design, then implement it incrementally | **Complete; tested and reviewed before Phase 2** |
 | **2. Reference model and functional verification** | Independent bit-accurate model, directed and randomized tests, scoreboard | **Approved and frozen as `v0.2.0-functional-dv`** |
-| **3. Formal verification and mutation benchmarks** | Meaningful properties and controlled RTL mutations | **In progress:** Phase 3A.1 is approved/merged (main CI Run #11 PASS); Phase 3A.2 is approved, merged at `6a83821`, and main CI Run #13 (`52219208842`) PASS. Phase 3A.3 Stage B payload-integrity proof is implemented and locally validated (19/19 Strategy C tasks), pending independent review and hosted CI. RTL mutations are not started |
+| **3. Formal verification and mutation benchmarks** | Meaningful properties and controlled RTL mutations | **In progress:** Phase 3A.1 approved/merged/main Run #11 PASS; Phase 3A.2 approved/merged/main Run #13 PASS; Phase 3A.3 approved/merged/main Run #16 PASS and frozen as `v0.3.0-formal` at `2dc1f95`. Phase 3B Stage B mutation benchmark is local PASS pending independent review and uncommitted |
 | **4. AI-assisted diagnosis and repair** | Automated repair loop evaluated against baselines and a protected holdout | Not started |
 | **5. Synthesis, timing, experiments, release** | Reproducible PPA analysis, final experiments, documentation, release | Not started |
 
@@ -31,8 +31,9 @@ evidence is in [PHASE3A_INTEGRITY_REPORT.md](PHASE3A_INTEGRITY_REPORT.md) and
 defined in [.github/workflows/ci.yml](../.github/workflows/ci.yml). Hosted CI
 results are claimed only where separately observed and recorded: Phase 3A.1
 feature Run #10 and main Run #11 passed all three jobs; Phase 3A.2 main Run #13
-passed all four jobs. Phase 3A.3 has four new approved local jobs, not yet
-committed or hosted-CI executed.
+passed all four jobs. Phase 3A.3 was committed, fast-forward merged, and
+validated by main-branch Run #16 (`52384983801`) with all eight jobs; the
+annotated milestone is `v0.3.0-formal`. Phase 3B Stage B is local pending review.
 
 ## How every subsequent phase works
 
@@ -54,9 +55,10 @@ Phase 1 decisions D-01 through D-07 were approved by the project owner on
 FIFO formal verification. It is approved, committed as `ce91d8b…`, merged to
 `main`, and hosted-CI validated (Run #10 feature and Run #11 main).
 Phase 3A.2 was approved, fast-forward merged to `main`, and validated by
-main-branch Run #13. Phase 3A.3 payload integrity and ordering is authorized
-as the next local Stage B; it is pending independent review and hosted CI.
-Mutations, AI repair, holdout, and timing work remain future gates.
+main-branch Run #13. Phase 3A.3 was approved, merged, passed main Run #16,
+and frozen as `v0.3.0-formal`. Phase 3B Stage B mutation benchmarking is local
+PASS pending independent review and is not committed. AI repair, holdout,
+and timing work remain future gates.
 
 ## Phase 0 — Repository reinitialization
 
@@ -186,9 +188,9 @@ merged into `main`, and validated by new main-branch GitHub Actions Run #11.
 F01–F08 and S01–S12 were proven for `DATA_WIDTH=18`, depths 1, 3, and 4; all
 17 cover labels at all depths (51 configuration-specific goals) were reached,
 with 40 current VCD witnesses. The original 32-trace v1 set is preserved as
-historical evidence. No mutation manifest exists yet. Phase 3A.2 is approved
-and merged; Phase 3A.3 Stage B provides the local full payload-ordering and
-end-to-end arithmetic-identity proof, pending review. See
+historical evidence. Phase 3A.2 is approved and merged; Phase 3A.3 is approved,
+merged, passed main Run #16, and frozen in `v0.3.0-formal`. Phase 3B Stage B
+provides the local mutation-benchmark evidence pending review. See
 [PHASE3A_FIFO_REVIEW.md](PHASE3A_FIFO_REVIEW.md),
 [PHASE3A_FIFO_REPORT.md](PHASE3A_FIFO_REPORT.md), and
 [reports/phase3a/fifo/results.json](../reports/phase3a/fifo/results.json).
@@ -205,16 +207,24 @@ approved, fast-forward merged to `main` at `6a83821`, and validated by
 main-branch Run #13 (`52219208842`); it does not itself claim arithmetic
 equivalence or FIFO data ordering.
 
-**Phase 3A.3 Stage B status (2026-12-28, local):** Strategy C is approved:
-standalone combinational equivalence, standalone FIFO ordering lemma, and
-cutpoint transport, each at depths 1/3/4 where applicable. The new
-fail-closed runner reports 19/19 tasks PASS, zero validation errors, 42
-per-goal curated cover VCDs, and four new depth-sharded CI jobs are prepared
-but not hosted. Details are in
+**Phase 3A.3 final status:** approved, fast-forward merged, and validated by
+main-branch Run #16 (`52384983801`) with all eight jobs and 43/43 formal tasks.
+The annotated milestone `v0.3.0-formal` peels to `2dc1f95`. Strategy C proved
+payload ordering and end-to-end arithmetic identity: 19/19 tasks, zero
+validation errors, 42 per-goal curated cover VCDs. Details are in
 [PHASE3A_INTEGRITY_REPORT.md](PHASE3A_INTEGRITY_REPORT.md) and
-[reports/phase3a/integrity/](../reports/phase3a/integrity/README.md). This
-work is uncommitted on `phase3a3-formal-integrity`, pending independent
-review. Strategy M remains an exploratory timed-out probe, not a gate.
+[reports/phase3a/integrity/](../reports/phase3a/integrity/README.md). Strategy M
+remains an exploratory timed-out probe, not a gate.
+
+**Phase 3B Stage B status (2026-12-28, local):** pending independent review.
+Ten eligible single-edit mutants M01–M10 plus explicitly equivalent E01 exercise
+the full catalog, isolated simulation, targeted formal, witness, manifest and
+validator paths. Results are simulation 9/10, formal 10/10, combined 10/10;
+M10 receives no simulation kill credit for `testbench_infrastructure_error`.
+Ten curated CEX VCDs and 12 manifest entries are under
+[reports/phase3b/](../reports/phase3b/README.md); design and limits are in
+[PHASE3B_MUTATION_REPORT.md](PHASE3B_MUTATION_REPORT.md). No commit; optional
+workflow is manual-only and required `ci.yml` is unchanged.
 
 **Work:**
 
@@ -289,22 +299,23 @@ silicon-signoff claim is made.
 
 | Future criterion | Main phase | Status now |
 | --- | --- | --- |
-| Synthesizable, functionally correct accelerator RTL | 1, 2, 5 | Partially met — Phase 1 lint/generic synthesis; Phase 2 directed/random regression pass; Phase 3A.1 and 3A.2 approved, merged and hosted-CI validated; Phase 3A.3 Stage B payload integrity local PASS pending review; STA pending |
+| Synthesizable, functionally correct accelerator RTL | 1, 2, 5 | Partially met — Phase 1 lint/generic synthesis; Phase 2 directed/random regression pass; Phase 3A.1–3A.3 approved, merged, hosted-CI validated, and frozen as `v0.3.0-formal`; Phase 3B local pending review; STA pending |
 | Bit-accurate reference model | 2 | **Met for Phase 2** — independent Python model, 49 unit tests |
 | At least 1,000 accepted randomized transactions across multiple seeds | 2 | **Met** — 15,000 accepted and completed (3 depths x 5 seeds x 1,000) |
 | Directed arithmetic and protocol boundary tests | 1, 2 | **Met** — Phase 1 26 checks and Phase 2 directed cocotb scenarios |
-| At least six meaningful formal properties | 3 | **Met for Phases 3A.1/3A.2** — FIFO F01–F08 and top-level T01–T10 (plus strengthening) proved at depths 1/3/4 and approved. Phase 3A.3 Stage B adds local payload-ordering/integrity proof (Strategy C, 19 tasks), pending review |
-| At least six meaningful RTL mutations | 3 | Not met |
+| At least six meaningful formal properties | 3 | **Met for Phases 3A.1–3A.3** — FIFO F01–F08, top-level T01–T10, and Strategy C payload-ordering/integrity (19 tasks) proved at approved depths and hosted-CI validated; frozen as `v0.3.0-formal` |
+| At least six meaningful RTL mutations | 3 | **Local Phase 3B Stage B PASS pending review** — 10 eligible single-edit mutants across arithmetic, pipeline, FIFO and reset categories plus E01 equivalent control |
 | Independent holdout verification | 4 | Not met — reserved for the later AI repair benchmark |
 | Automated AI repair experiments | 4 | Not met |
 | Synthesis and timing reports with documented assumptions | 5 | Not met |
-| Reproducible CI and experiment results | All phases | Partially met — Phase 3A.1 Runs #10/#11 and Phase 3A.2 main Run #13 pass; Phase 3A.3 adds four uncommitted, locally validated depth-sharded integrity jobs |
+| Reproducible CI and experiment results | All phases | Partially met — Phase 3A.1 main Run #11, Phase 3A.2 main Run #13, and Phase 3A.3 main Run #16 pass (all eight jobs); Phase 3B has a local pass and optional manual-only workflow, not yet hosted |
 
 These are acceptance targets for the completed MVP, not a claim that every
 row is complete. Phase 1 evidence is scoped in
 [PHASE1_REPORT.md](PHASE1_REPORT.md), Phase 2 evidence in
 [PHASE2_REPORT.md](PHASE2_REPORT.md), Phase 3A.1 FIFO formal evidence in
 [PHASE3A_FIFO_REPORT.md](PHASE3A_FIFO_REPORT.md), Phase 3A.2 evidence in
-[PHASE3A_TOP_REPORT.md](PHASE3A_TOP_REPORT.md), and Phase 3A.3 Stage B local
-evidence in [PHASE3A_INTEGRITY_REPORT.md](PHASE3A_INTEGRITY_REPORT.md).
-Mutation, holdout, AI repair, and timing work remain future.
+[PHASE3A_TOP_REPORT.md](PHASE3A_TOP_REPORT.md), Phase 3A.3 evidence in
+[PHASE3A_INTEGRITY_REPORT.md](PHASE3A_INTEGRITY_REPORT.md), and Phase 3B local
+evidence in [PHASE3B_MUTATION_REPORT.md](PHASE3B_MUTATION_REPORT.md).
+Holdout, AI repair, and timing work remain future.

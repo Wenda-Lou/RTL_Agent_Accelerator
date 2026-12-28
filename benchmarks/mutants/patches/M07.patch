@@ -1,0 +1,11 @@
+--- a/rtl/sync_fifo.sv
++++ b/rtl/sync_fifo.sv
+@@ -63,7 +63,7 @@
+             end
+ 
+             if (pop) begin
+-                if (read_ptr == LAST_ADDR) begin
++                if (read_ptr == ADDR_WIDTH'(DEPTH - 2)) begin
+                     read_ptr <= '0;
+                 end else begin
+                     read_ptr <= read_ptr + 1'b1;

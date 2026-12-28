@@ -1,0 +1,11 @@
+--- a/rtl/sync_fifo.sv
++++ b/rtl/sync_fifo.sv
+@@ -41,7 +41,7 @@
+ 
+     assign out_valid = rst_n && (count != '0);
+     assign pop = out_valid && out_ready;
+-    assign in_ready = rst_n && ((count != FULL_COUNT) || pop);
++    assign in_ready = rst_n && (count != FULL_COUNT);
+     assign push = in_valid && in_ready;
+ 
+     // Combinational read of the stored head. There is no bypass from in_data.
