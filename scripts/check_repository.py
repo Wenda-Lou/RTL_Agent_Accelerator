@@ -36,6 +36,7 @@ REQUIRED_FILES = (
     "docs/PHASE3A_INTEGRITY_REPORT.md",
     "docs/PHASE3B_MUTATION_PLAN.md",
     "docs/PHASE3B_MUTATION_REPORT.md",
+    "docs/PHASE4_REPAIR_PLAN.md",
     "docs/learning/README.md",
     "docs/learning/phase-01-pipeline-and-flow-control.md",
     "docs/learning/phase-02-functional-verification.md",
@@ -75,6 +76,7 @@ REQUIRED_FILES = (
     "scripts/run_phase3a_top_formal.py",
     "scripts/run_phase3a_integrity_formal.py",
     "scripts/run_phase3b_mutations.py",
+    "scripts/run_phase4_repair.py",
     "scripts/run_smoke.py",
     "reference/__init__.py",
     "reference/siliconpilot_ref/__init__.py",
@@ -103,6 +105,8 @@ REQUIRED_FILES = (
     "benchmarks/mutants/mutation_results.py",
     "benchmarks/mutants/stagea_results.json",
     "tests/test_phase3b_mutation_validation.py",
+    "tests/test_phase4_harness.py",
+    "tests/test_phase4_deepseek_backend.py",
     "tests/test_phase3a3_integrity_validation.py",
     "verification/directed/tb_sync_fifo.sv",
     "verification/directed/tb_arithmetic_datapath.sv",
@@ -140,10 +144,17 @@ REQUIRED_FILES = (
 
 AREA_READMES = (
     "agent/README.md",
+    "agent/__init__.py",
+    "agent/backends.py",
+    "agent/deepseek_backend.py",
+    "agent/feedback.py",
+    "agent/harness.py",
+    "agent/policy.py",
     "benchmarks/README.md",
     "experiments/README.md",
     "formal/README.md",
     "holdout/README.md",
+    "holdout/PHASE4_ISOLATION.md",
     "reference/README.md",
     "reports/README.md",
     "rtl/README.md",
@@ -223,15 +234,24 @@ def validate() -> list[str]:
             f"expected 11 Phase 3B mutant patches (M01-M10 and E01), found {len(mutation_patches)}"
         )
 
-    agent_sources = sorted(
+    allowed_agent_files = {
+        "agent/README.md",
+        "agent/__init__.py",
+        "agent/backends.py",
+        "agent/deepseek_backend.py",
+        "agent/feedback.py",
+        "agent/harness.py",
+        "agent/policy.py",
+    }
+    agent_files = {
         path.relative_to(ROOT).as_posix()
-        for path in (ROOT / "agent").rglob("*.py")
-        if path.is_file()
-    )
-    if agent_sources:
+        for path in (ROOT / "agent").rglob("*")
+        if path.is_file() and "__pycache__" not in path.parts
+    }
+    unexpected_agent_files = sorted(agent_files - allowed_agent_files)
+    if unexpected_agent_files:
         errors.append(
-            "Phase 3A.3 must not contain AI agent code yet: "
-            + ", ".join(agent_sources)
+            "unexpected files under agent/: " + ", ".join(unexpected_agent_files)
         )
 
     return errors

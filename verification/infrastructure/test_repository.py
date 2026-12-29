@@ -49,8 +49,16 @@ def test_rtl_area_contains_the_approved_phase1_modules() -> None:
     assert all((ROOT / "rtl" / name).stat().st_size > 0 for name in modules)
 
 
-def test_agent_area_contains_no_agent_code() -> None:
-    assert list((ROOT / "agent").rglob("*.py")) == []
+def test_agent_area_contains_only_reviewed_phase4_modules() -> None:
+    expected = {
+        "README.md", "__init__.py", "backends.py", "deepseek_backend.py",
+        "feedback.py", "harness.py", "policy.py",
+    }
+    actual = {
+        path.name for path in (ROOT / "agent").rglob("*")
+        if path.is_file() and "__pycache__" not in path.parts
+    }
+    assert actual == expected
 
 
 def test_python_tool_profile_works_without_hardware_tools() -> None:
