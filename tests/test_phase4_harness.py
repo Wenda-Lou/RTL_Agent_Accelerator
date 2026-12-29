@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
+import shutil
 
 import pytest
 
@@ -135,6 +136,8 @@ def test_mock_backend_is_synthetic_and_does_not_fabricate_usage() -> None:
 
 @pytest.fixture(scope="module")
 def offline_session() -> dict:
+    if shutil.which("yosys") is None or shutil.which("sby") is None:
+        pytest.skip("real EDA-backed dry-run fixture requires yosys and sby on PATH")
     bad, revert = harness.synthetic_candidate_patches("M01")
     backend = backends.OfflineOracleFreeMockBackend({"M01": [bad, revert]})
     return harness.run_backend_session(
