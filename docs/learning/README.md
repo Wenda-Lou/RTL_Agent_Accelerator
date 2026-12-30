@@ -14,19 +14,24 @@ protocol and conditional timing; it is approved, merged at `6a83821`, and
 validated by main CI Run #13. Phase 3A.3 is approved, merged, hosted-CI validated, and frozen in
 `v0.3.0-formal`; it proves payload integrity and ordering. Phase 3B is approved,
 merged and frozen as `v0.3.1-mutation-benchmark`. Phase 4 adds an offline repair
-harness with a stdlib DeepSeek adapter and a first live benchmark, locally
-curated pending review: baseline 0/10, one-shot 6/10, iterative 9/10 on the
-public dev suite; unseen holdout was not evaluated. These notes distinguish
-conceptual explanations from the evidence recorded in
+harness with a stdlib DeepSeek adapter and a first live benchmark, now approved,
+merged, validated by main CI Run #25 and tagged `v0.4.0-ai-repair`: baseline
+0/10, one-shot 6/10, iterative 9/10 on the public dev suite; unseen holdout
+was not evaluated. Phase 5 Stage B is on `phase5-synthesis-sta` pending review:
+real Nangate45 mapped area was measured, but OpenSTA is unavailable natively
+and no local timing or Fmax was measured. The opt-in Linux workflow is added
+but not yet dispatched; the project uses the MIT License. These notes distinguish conceptual explanations
+from the evidence recorded in
 [PHASE1_REPORT.md](../PHASE1_REPORT.md), [PHASE2_REPORT.md](../PHASE2_REPORT.md),
 [PHASE3A_FIFO_REPORT.md](../PHASE3A_FIFO_REPORT.md),
 [PHASE3A_TOP_REPORT.md](../PHASE3A_TOP_REPORT.md),
 [PHASE3A_INTEGRITY_REPORT.md](../PHASE3A_INTEGRITY_REPORT.md),
-[PHASE3B_MUTATION_REPORT.md](../PHASE3B_MUTATION_REPORT.md), and
-[PHASE4_REPAIR_REPORT.md](../PHASE4_REPAIR_REPORT.md); review corrections
+[PHASE3B_MUTATION_REPORT.md](../PHASE3B_MUTATION_REPORT.md),
+[PHASE4_REPAIR_REPORT.md](../PHASE4_REPAIR_REPORT.md), and
+[PHASE5_SYNTHESIS_REPORT.md](../PHASE5_SYNTHESIS_REPORT.md); review corrections
 FV-01–FV-03 are recorded in
-[PHASE3A_FIFO_REVIEW.md](../PHASE3A_FIFO_REVIEW.md). Phase 5 synthesis/STA/PPA
-is upcoming; unseen holdout remains unevaluated.
+[PHASE3A_FIFO_REVIEW.md](../PHASE3A_FIFO_REVIEW.md). Phase 5 timing/PPA and
+unseen holdout remain open.
 
 Phase 1 worked notes: [phase-01-pipeline-and-flow-control.md](phase-01-pipeline-and-flow-control.md).
 
@@ -41,6 +46,8 @@ Phase 3A.3 Stage B worked notes: [phase-03a3-integrity.md](phase-03a3-integrity.
 Phase 3B mutation-benchmark worked notes: [phase-03b-mutation-benchmark.md](phase-03b-mutation-benchmark.md).
 
 Phase 4 AI-repair worked notes: [phase-04-ai-repair.md](phase-04-ai-repair.md).
+
+Phase 5 synthesis/STA worked notes: [phase-05-synthesis-sta.md](phase-05-synthesis-sta.md).
 
 ## Per-phase learning cycle
 

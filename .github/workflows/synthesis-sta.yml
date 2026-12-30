@@ -1,0 +1,118 @@
+name: Phase 5 synthesis and OpenSTA timing (opt-in)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  synthesis-sta:
+    name: Nangate45 mapped synthesis and OpenSTA STA sweep
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      NANGATE_URL: https://raw.githubusercontent.com/The-OpenROAD-Project/OpenROAD-flow-scripts/e6d1da77a540ea5a06ab35155dd2dccda34c57bf/flow/platforms/nangate45/lib/NangateOpenCellLibrary_typical.lib
+      NANGATE_SHA256: 8d540a4d4cf6d09d27c87ad067857a9c0c2eeb023ab7a56e058cd3113db4e9b1
+      OPENSTA_COMMIT: f62d2fb3918d1cb31e0ac0d30d20f09a652e05a3
+      OPENSTA_ARCHIVE_URL: https://codeload.github.com/parallaxsw/OpenSTA/tar.gz/f62d2fb3918d1cb31e0ac0d30d20f09a652e05a3
+      OPENSTA_ARCHIVE_SHA256: 56d20f68dc527e738c971105210509ac46bc1ad6caf7e605a30656b57d745342
+      CUDD_URL: https://github.com/davidkebo/cudd/releases/download/v3.0.0/cudd-3.0.0.tar.gz
+      CUDD_SHA256: b8e966b4562c96a03e7fbea239729587d7b395d53cadcc39a7203b49cf7eeb69
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Set up pinned OSS CAD Suite
+        uses: YosysHQ/setup-oss-cad-suite@v4
+        with:
+          version: "2026-12-23"
+          github-token: ${{ github.token }}
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Install pinned Python test dependencies
+        run: python -m pip install --requirement requirements-dev.txt
+
+      - name: Install OpenSTA build and runtime prerequisites
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            build-essential cmake git wget curl \
+            tcl-dev tcl-tclreadline swig bison flex \
+            automake autoconf libtool autotools-dev \
+            libeigen3-dev libfmt-dev zlib1g-dev
+
+      - name: Restore cached OpenSTA binary keyed by source commit
+        id: opensta-cache
+        uses: actions/cache@v4
+        with:
+          path: .tools/opensta/bin/sta
+          key: opensta-ubuntu-latest-f62d2fb3918d1cb31e0ac0d30d20f09a652e05a3-v1
+
+      - name: Download pinned sources and build OpenSTA
+        if: steps.opensta-cache.outputs.cache-hit != 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p .tools/downloads .tools/opensta
+          curl --fail --location --retry 3 --silent --show-error \
+            --output .tools/downloads/OpenSTA.tar.gz "$OPENSTA_ARCHIVE_URL"
+          printf '%s  %s\n' "$OPENSTA_ARCHIVE_SHA256" .tools/downloads/OpenSTA.tar.gz | sha256sum --check --strict -
+          curl --fail --location --retry 3 --silent --show-error \
+            --output .tools/downloads/cudd-3.0.0.tar.gz "$CUDD_URL"
+          printf '%s  %s\n' "$CUDD_SHA256" .tools/downloads/cudd-3.0.0.tar.gz | sha256sum --check --strict -
+          # Build outside the checkout so OpenSTA's Git revision probe cannot
+          # mistake the SiliconPilot repository for its own source metadata.
+          tar -xzf .tools/downloads/OpenSTA.tar.gz -C "$RUNNER_TEMP"
+          tar -xzf .tools/downloads/cudd-3.0.0.tar.gz -C "$RUNNER_TEMP"
+          (cd "$RUNNER_TEMP/cudd-3.0.0" && ./configure && make -j2)
+          cmake -S "$RUNNER_TEMP/OpenSTA-${OPENSTA_COMMIT}" -B "$RUNNER_TEMP/opensta-build" \
+            -DCMAKE_BUILD_TYPE=Release \
+            -DCUDD_DIR="$RUNNER_TEMP/cudd-3.0.0" \
+            -DCMAKE_INSTALL_PREFIX="$PWD/.tools/opensta"
+          cmake --build "$RUNNER_TEMP/opensta-build" --target sta --parallel 2
+          cmake --install "$RUNNER_TEMP/opensta-build"
+
+      - name: Confirm pinned OpenSTA binary runs
+        shell: bash
+        run: |
+          set -euo pipefail
+          chmod +x .tools/opensta/bin/sta
+          echo "$PWD/.tools/opensta/bin" >> "$GITHUB_PATH"
+          .tools/opensta/bin/sta -version
+
+      - name: Fetch and SHA-256 verify pinned Nangate45 Liberty
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p .tools/nangate45
+          curl --fail --location --retry 3 --silent --show-error \
+            --output .tools/nangate45/NangateOpenCellLibrary_typical.lib "$NANGATE_URL"
+          printf '%s  %s\n' "$NANGATE_SHA256" .tools/nangate45/NangateOpenCellLibrary_typical.lib | sha256sum --check --strict -
+
+      - name: Verify frozen baseline, tags, RTL hashes and pinned library
+        run: python scripts/run_phase5_synthesis.py --baseline-check
+
+      - name: Run real Nangate45 mapped synthesis and full OpenSTA sweep
+        run: python scripts/run_phase5_synthesis.py --job all --require-sta
+
+      - name: Validate curated timing and area evidence
+        run: python scripts/run_phase5_synthesis.py --validate-only
+
+      - name: Upload curated results and full timing reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: phase5-synthesis-sta-evidence
+          path: |
+            reports/phase5/
+            reports/generated/phase5/
+          if-no-files-found: warn
+          retention-days: 14

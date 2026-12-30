@@ -1,0 +1,9 @@
+# Template rendered by scripts/run_phase5_synthesis.py into ignored scratch.
+# @@READ_ARGS@@ includes --top and the target RTL source paths.
+read_slang @@READ_ARGS@@
+synth -top @@TOP@@
+dfflibmap -liberty @@LIBERTY@@
+abc -liberty @@LIBERTY@@
+opt
+stat -liberty @@LIBERTY@@ -json
+write_verilog -noattr @@NETLIST@@

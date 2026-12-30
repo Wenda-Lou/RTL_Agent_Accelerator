@@ -1,0 +1,86 @@
+{
+  "schema": 1,
+  "decision": "D-08 Option A approved by user: real pre-layout Nangate45 mapped synthesis and OpenSTA STA where available.",
+  "library": {
+    "id": "nangate45",
+    "status": "available_local_ignored_download",
+    "name": "NangateOpenCellLibrary_typical",
+    "version": "PDKv1.3_v2010_12.Apache.CCL",
+    "technology": "45 nm open academic standard-cell library, typical corner, non-manufacturable research library",
+    "source_repository": "https://github.com/The-OpenROAD-Project/OpenROAD-flow-scripts",
+    "source_commit": "e6d1da77a540ea5a06ab35155dd2dccda34c57bf",
+    "source_commit_date_utc": "2026-12-30T02:47:16Z",
+    "file_path_in_repo": "flow/platforms/nangate45/lib/NangateOpenCellLibrary_typical.lib",
+    "library_last_changed_commit": "6c6fc7e21b2d0b5b88b1a52d0a5860ea4d88e9e5",
+    "source_url": "https://raw.githubusercontent.com/The-OpenROAD-Project/OpenROAD-flow-scripts/e6d1da77a540ea5a06ab35155dd2dccda34c57bf/flow/platforms/nangate45/lib/NangateOpenCellLibrary_typical.lib",
+    "local_path": ".tools/nangate45/NangateOpenCellLibrary_typical.lib",
+    "size_bytes": 6692032,
+    "sha256": "8d540a4d4cf6d09d27c87ad067857a9c0c2eeb023ab7a56e058cd3113db4e9b1",
+    "git_blob_sha1": "90e4afb274cfc6514c587c434c77903d554117d1",
+    "license": {
+      "upstream_file": "flow/platforms/nangate45/LICENSE",
+      "local_path": ".tools/nangate45/LICENSE",
+      "spdx_id": "Apache-2.0",
+      "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594",
+      "size_bytes": 10174,
+      "note": "Upstream platform LICENSE is Apache-2.0. The library file itself retains a legacy Nangate proprietary copyright header; platform README labels PDKv1.3_v2010_12.Apache.CCL. Both notices are preserved in the downloaded files and this provenance records the discrepancy for review."
+    },
+    "readme": {
+      "upstream_file": "flow/platforms/nangate45/README.md",
+      "local_path": ".tools/nangate45/README.md",
+      "sha256": "0e3c8a8cbe5429552764c6531dc454d64f6aa7c1f7128175b5f06070a3de578d",
+      "size_bytes": 613,
+      "summary": "The Nangate Open Cell Library is a generic open-source standard-cell library for research, testing, and EDA exploration; purposely non-manufacturable."
+    },
+    "liberty_units": {
+      "time": "1ns",
+      "capacitive_load": "1ff (1 fF)",
+      "voltage": "1V",
+      "current": "1mA",
+      "pulling_resistance": "1kohm",
+      "leakage_power": "1nW",
+      "nominal_voltage_V": 1.1,
+      "nominal_temperature_C": 25.0
+    },
+    "nand2_x1": {
+      "cell": "NAND2_X1",
+      "area_um2": 0.798
+    },
+    "ge_definition": "standard-cell area divided by NAND2_X1 area 0.798 um^2; this is a normalization convention, not a foundry signoff metric",
+    "area_unit": "um^2"
+  },
+  "opensta": {
+    "status": "not_installed_native_windows; available_via_opt_in_linux_workflow",
+    "probe_result": "no sta, opensta, or openroad executable on PATH or in pinned tools; official GitHub release query returned no assets; no native Windows distribution built",
+    "official_source": "https://github.com/parallaxsw/OpenSTA",
+    "source_mirror": "https://github.com/The-OpenROAD-Project/OpenSTA",
+    "official_master_commit_at_probe": "f62d2fb3918d1cb31e0ac0d30d20f09a652e05a3",
+    "official_master_commit_date_utc": "2026-12-29T20:02:03Z",
+    "license": "GPL-3.0-only (dual commercial license available from Parallax Software per README)",
+    "downloaded": false,
+    "native_blockers": [
+      "Official README documents CMake/Linux/macOS build, requiring C++20 compiler, SWIG, Bison, Flex, Tcl 8.6+, Eigen, CUDD, zlib.",
+      "wsl.exe is the Windows stub and reports no installed WSL distribution.",
+      "Docker, Podman, conda, mamba, micromamba, system cmake/swig/flex/bison/tclsh absent. w64devkit includes gcc/cmake/make/ninja but lacks the Tcl/SWIG/Flex/Bison/Eigen/CUDD build dependency stack.",
+      "No prebuilt release assets returned by GitHub API."
+    ],
+    "recommendation": "Run timing only through the approved opt-in Linux workflow_dispatch job. It provisions the pinned OpenSTA source build and pinned Nangate45 library; no timing was fabricated on Windows.",
+    "installed": false,
+    "source_downloaded": true,
+    "source_archive_url": "https://codeload.github.com/parallaxsw/OpenSTA/tar.gz/f62d2fb3918d1cb31e0ac0d30d20f09a652e05a3",
+    "source_archive_sha256": "56d20f68dc527e738c971105210509ac46bc1ad6caf7e605a30656b57d745342",
+    "source_archive_size_bytes": 13628141,
+    "build_dependency_cudd": {
+      "version": "3.0.0",
+      "source_url": "https://github.com/davidkebo/cudd/releases/download/v3.0.0/cudd-3.0.0.tar.gz",
+      "sha256": "b8e966b4562c96a03e7fbea239729587d7b395d53cadcc39a7203b49cf7eeb69",
+      "size_bytes": 1175302
+    },
+    "opt_in_workflow": ".github/workflows/synthesis-sta.yml",
+    "workflow_runtime": "ubuntu-latest; Python 3.12; OSS CAD Suite 2026-12-23; pinned OpenSTA source built with CMake; actions/cache@v4 keyed by commit; uploads reports/phase5 and reports/generated/phase5"
+  },
+  "downloads_performed_in_this_stage": [
+    "Nangate45 Liberty, LICENSE and platform README from pinned OpenROAD-flow-scripts commit under ignored .tools/nangate45.",
+    "OpenSTA source tarball f62d2fb... and CUDD 3.0.0 source tarball under ignored .tools/downloads for pinning/inspection; no OpenSTA binary installed on this Windows host."
+  ]
+}

@@ -1,0 +1,8 @@
+Phase 5 — primary 10.0 ns STA report: UNAVAILABLE / NOT RUN
+
+OpenSTA executable `sta` is not installed on this native Windows host.
+No WNS, TNS, slack, critical path, or Fmax is reported for any period.
+The D-08 SDC template and OpenSTA TCL are provided; a Linux workflow or manual provisioned run is required.
+Do not interpret generic Yosys ltp node counts as timing.
+
+Reason: OpenSTA `sta` executable is absent on this native Windows host; no timing was run

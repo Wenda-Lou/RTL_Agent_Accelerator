@@ -8,18 +8,20 @@ architecture, functional and formal verification, synthesis, timing analysis,
 and reproducible experiments are the primary work. AI-assisted RTL diagnosis
 and repair are a later, secondary differentiator built on that foundation.
 
-> **Current status: `v0.3.1-mutation-benchmark` is frozen at `9978ff309311857185cee5a3b0ecb97d80563425`**
-> (Phase 3B, annotated tag `e16a7b3c35c7d66dcb5cc28298033eed56d656f4`); earlier
-> `v0.3.0-formal` remains at `2dc1f95`. Phase 3B is approved, merged, and validated
-> by main CI Run #19 (all eight jobs). The Phase 4 offline repair harness and
-> DeepSeek adapter are on `main` at `b2089bf`. **The first real Phase 4 live
-> DeepSeek API benchmark has completed locally and is awaiting report curation
-> review:** baseline `0/10`, one-shot `6/10` (60%), iterative `9/10` (90%),
-> estimated total cost $0.0338 at full public acceptance. The requested model
-> was `deepseek-chat`; all responses reported snapshot `deepseek-flash`.
-> **Unseen holdout H01–H04 has not been evaluated.** The Phase 1 RTL remains
-> frozen and unchanged. AI repair results are one small public-dev run, not a
-> general repair claim; synthesis/STA/PPA is the next phase after this review.
+> **Current status: `v0.4.0-ai-repair` is frozen at `4350e20c75944861532c3e1fb113828c2696cbd7`**
+> (annotated tag object `fa0fb0aeb40211a112e303ab10ecb3f570e707ad`). Phase 4 is
+> approved, merged, and validated by main CI Run #25 (`52653187787`, all eight
+> jobs): first live DeepSeek run baseline `0/10`, one-shot `6/10`, iterative
+> `9/10`, estimated cost $0.0338, with no unseen holdout evaluated.
+> **Phase 5 Stage B is implemented on `phase5-synthesis-sta`, pending review
+> and main merge.** D-08 Option A (Nangate45 + OpenSTA) is approved and the
+> project now uses the **MIT License** (`Copyright (c) 2026 Wenda Lou`). Real
+> Nangate45 pre-layout mapped area was measured: top depths 1/3/4 are
+> **2,697.506 / 3,059.532 / 3,238.550 µm²** (3,380.333 / 3,834.000 / 4,058.333
+> GE). **OpenSTA is not installed on this native Windows host**, so local
+> timing results remain explicitly unavailable. An opt-in Linux
+> `workflow_dispatch` workflow is added but not yet dispatched; it will provide
+> real OpenSTA timing/Fmax evidence. The Phase 1 RTL is frozen and unchanged.
 
 Phase 3A.1's feature branch `phase3a-fifo-formal` is preserved at the same
 commit as its baseline. Its feature-branch CI Run #10 and main Run #11 both
@@ -30,12 +32,14 @@ Phase 3A.3 was committed on `phase3a3-formal-integrity`, fast-forward merged to
 is annotated tag `v0.3.0-formal`. Phase 3B was fast-forward merged, passed main
 CI Run #19, and is frozen as annotated `v0.3.1-mutation-benchmark`; see
 [PHASE3B_MUTATION_REPORT.md](docs/PHASE3B_MUTATION_REPORT.md) and
-[reports/phase3b/README.md](reports/phase3b/README.md). Phase 4 Stage B (offline
-repair harness, policy/feedback, stdlib DeepSeek adapter and CLI) is merged at
-`b2089bf`; its first live benchmark results and limitations are in
-[PHASE4_REPAIR_REPORT.md](docs/PHASE4_REPAIR_REPORT.md) and
-[reports/phase4/deepseek_chat/README.md](reports/phase4/deepseek_chat/README.md).
-That report is local/uncommitted pending review.
+[reports/phase3b/README.md](reports/phase3b/README.md). Phase 4 is complete:
+committed at `4350e20`, passed main CI Run #25, and annotated
+`v0.4.0-ai-repair`; see [PHASE4_REPAIR_REPORT.md](docs/PHASE4_REPAIR_REPORT.md)
+and [reports/phase4/deepseek_chat/README.md](reports/phase4/deepseek_chat/README.md).
+Phase 5 Stage B mapped evidence is
+[PHASE5_SYNTHESIS_REPORT.md](docs/PHASE5_SYNTHESIS_REPORT.md) and
+[reports/phase5/README.md](reports/phase5/README.md), on the feature branch
+pending review/main merge; do not read the local Windows result as STA completion.
 
 ## Project objective
 
@@ -82,9 +86,9 @@ remain outside the MVP.
 
 | Area | Current status | Evidence or next gate |
 | --- | --- | --- |
-| Repository and documentation | Phases 0–3B approved, merged, hosted-CI validated; `v0.3.1-mutation-benchmark` at `9978ff3`; Phase 4 Stage B merged at `b2089bf`; first live DeepSeek results awaiting report curation review | [PHASE3B_MUTATION_REPORT.md](docs/PHASE3B_MUTATION_REPORT.md), [PHASE4_REPAIR_REPORT.md](docs/PHASE4_REPAIR_REPORT.md), [PHASE3A_INTEGRITY_REPORT.md](docs/PHASE3A_INTEGRITY_REPORT.md) |
+| Repository and documentation | Phases 0–4 approved, merged and hosted-CI validated; `v0.4.0-ai-repair` at `4350e20`, main CI Run #25 PASS; Phase 5 Stage B mapped/STA workflow on feature branch pending review | [PHASE4_REPAIR_REPORT.md](docs/PHASE4_REPAIR_REPORT.md), [PHASE5_SYNTHESIS_REPORT.md](docs/PHASE5_SYNTHESIS_REPORT.md), [PHASE3B_MUTATION_REPORT.md](docs/PHASE3B_MUTATION_REPORT.md) |
 | Local EDA environment | Persistent hash-pinned `.tools` environment on this host | [DEVELOPMENT.md](docs/DEVELOPMENT.md), [toolchain.json](toolchain.json) |
-| Accelerator RTL | Frozen at baseline; unchanged through Phase 4 (mutants and LLM edits exist only in ignored scratch) | [PHASE4_REPAIR_REPORT.md](docs/PHASE4_REPAIR_REPORT.md), [PHASE3A_INTEGRITY_REPORT.md](docs/PHASE3A_INTEGRITY_REPORT.md), [PHASE3B_MUTATION_REPORT.md](docs/PHASE3B_MUTATION_REPORT.md) |
+| Accelerator RTL | Frozen at baseline; unchanged through Phase 5 synthesis (mutants and LLM edits exist only in ignored scratch) | [PHASE5_SYNTHESIS_REPORT.md](docs/PHASE5_SYNTHESIS_REPORT.md), [PHASE4_REPAIR_REPORT.md](docs/PHASE4_REPAIR_REPORT.md), [PHASE3A_INTEGRITY_REPORT.md](docs/PHASE3A_INTEGRITY_REPORT.md) |
 | Phase 1 directed verification | 26/26 checks pass | [PHASE1_REPORT.md](docs/PHASE1_REPORT.md) |
 | Independent golden model | Implemented; 49 unit tests pass | [reference/README.md](reference/README.md) |
 | Phase 2 functional verification | **Approved and frozen:** local PASS with 15,000 randomized accepted/completed transactions, 73/73 corrected coverage bins, directed/performance/reset and 6 black-box-only runs pass | [reports/phase2/README.md](reports/phase2/README.md), [regression_results.json](reports/phase2/regression_results.json), [PHASE2_REVIEW.md](docs/PHASE2_REVIEW.md) |
@@ -92,8 +96,8 @@ remain outside the MVP.
 | Phase 3A.2 top-level formal verification | **Approved, merged to `main`, and main CI Run #13 (`52219208842`) PASS:** all four jobs, all 15 formal tasks, zero validation errors; 84/84 cover goals, 64 unique VCDs | [PHASE3A_TOP_REPORT.md](docs/PHASE3A_TOP_REPORT.md), [PHASE3A_TOP_REVIEW.md](docs/PHASE3A_TOP_REVIEW.md), [results.json](reports/phase3a/top/results.json) |
 | Phase 3A.3 payload integrity and ordering | **Approved, merged, and main CI Run #16 (`52384983801`) PASS:** all eight jobs, 43/43 total formal tasks, zero validation errors; `v0.3.0-formal` frozen | [PHASE3A_INTEGRITY_REPORT.md](docs/PHASE3A_INTEGRITY_REPORT.md), [results.json](reports/phase3a/integrity/results.json), [reports/phase3a/integrity/README.md](reports/phase3a/integrity/README.md) |
 | Phase 3B mutation benchmark | **Approved, merged, and main CI Run #19 (`52424127099`) PASS; frozen as `v0.3.1-mutation-benchmark`:** 10 eligible + E01 equivalent control; simulation 9/10, formal 10/10, combined 10/10; 10 CEX VCDs | [PHASE3B_MUTATION_REPORT.md](docs/PHASE3B_MUTATION_REPORT.md), [reports/phase3b/README.md](reports/phase3b/README.md), [results.json](reports/phase3b/results.json) |
-| AI-assisted repair (Phase 4) | **First live DeepSeek API benchmark, local pending report review:** baseline 0/10, one-shot 6/10, iterative 9/10; full public acceptance; est. $0.0338; **no holdout evaluated** | [PHASE4_REPAIR_REPORT.md](docs/PHASE4_REPAIR_REPORT.md), [reports/phase4/deepseek_chat/README.md](reports/phase4/deepseek_chat/README.md) |
-| Technology-specific synthesis, timing, release | **Not started — upcoming Phase 5:** synthesis, STA, experiments and PPA | Phase 5 |
+| AI-assisted repair (Phase 4) | **Complete on `main` at `4350e20`, tagged `v0.4.0-ai-repair`, main CI Run #25 PASS:** first live DeepSeek benchmark baseline 0/10, one-shot 6/10, iterative 9/10; full public acceptance; est. $0.0338; **no holdout evaluated** | [PHASE4_REPAIR_REPORT.md](docs/PHASE4_REPAIR_REPORT.md), [reports/phase4/deepseek_chat/README.md](reports/phase4/deepseek_chat/README.md) |
+| Phase 5 mapped synthesis and STA | **Feature branch pending review:** real Nangate45 mapped area for 8 targets; local native-Windows timing unavailable; opt-in Linux OpenSTA workflow added but not yet dispatched | [PHASE5_SYNTHESIS_REPORT.md](docs/PHASE5_SYNTHESIS_REPORT.md), [reports/phase5/README.md](reports/phase5/README.md) |
 
 The Phase 1 directed tests and Phase 2 cocotb tests are public development
 evidence, not formal proof, RTL code coverage, independent holdout, or timing
@@ -126,22 +130,24 @@ in the pinned environment (see [PHASE1_REVIEW.md](docs/PHASE1_REVIEW.md)).
 ├── formal/fifo/               Phase 3A.1 FIFO formal wrapper, sby tasks, docs
 ├── formal/top/                Phase 3A.2 actual-top safety/timing harness and automation
 ├── formal/integrity/          Phase 3A.3 FIFO ordering, comb proof, cutpoint transport, validator
-├── synthesis/                 Future synthesis scripts and timing constraints
-├── benchmarks/                Future RTL mutation benchmarks
+├── synthesis/                 Phase 5 mapped synthesis templates, OpenSTA TCL, provenance
+├── benchmarks/                Phase 3B RTL mutation benchmark and catalog
 ├── holdout/                   Reserved independent holdout policy
-├── agent/                     Future AI diagnosis and repair code
+├── agent/                     Phase 4 AI diagnosis/repair harness and adapters
 ├── experiments/               Future reproducible experiment definitions
 ├── reports/                   Phase 1/2 and Phase 3A.1/3A.2/3A.3 curated evidence
 ├── scripts/                   Setup, environment, RTL validation, runners, checks
 ├── toolchain.json             Pinned Windows EDA archives and SHA-256 digests
 ├── .github/workflows/ci.yml   Python/EDA, Phase 1/2, formal FIFO/top and four integrity shard jobs
+├── .github/workflows/synthesis-sta.yml  Opt-in Linux mapped synthesis/OpenSTA sweep (manual only)
 ├── Makefile                   Task runner for Linux, WSL, and CI
 ├── pyproject.toml             Pytest configuration
 └── requirements-dev.txt       Pinned Python development dependencies
 ```
 
-`.tools/` is the ignored persistent local toolchain directory. No license file
-is committed because a license has not been selected.
+`.tools/` is the ignored persistent local toolchain directory. Downloaded
+vendor libraries and build tools are not committed. The project uses the MIT
+License; see [LICENSE](LICENSE).
 
 ## Start with these documents
 
@@ -248,6 +254,20 @@ The numbers above are from run `phase4-deepseek-chat`, whose recorded API
 snapshot was `deepseek-flash`; estimated costs are planning estimates, not a
 vendor invoice.
 
+Phase 5 Stage B's real pre-layout Nangate45 mapped results are in
+[PHASE5_SYNTHESIS_REPORT.md](docs/PHASE5_SYNTHESIS_REPORT.md) and
+[reports/phase5/README.md](reports/phase5/README.md); the reproducible entry
+points are `python scripts/run_phase5_synthesis.py --baseline-check`,
+`--job all`, and `--validate-only`. The Liberty is installed only under ignored
+`.tools/nangate45/`; hashes and source/license provenance are recorded in
+[synthesis/library_provenance.json](synthesis/library_provenance.json). No
+timing/Fmax was measured locally because OpenSTA is unavailable on this Windows
+host; those fields are null, not estimated. D-08 Option A is approved. The
+opt-in [synthesis-sta workflow](.github/workflows/synthesis-sta.yml) is
+`workflow_dispatch`-only and has not yet been dispatched; it installs pinned
+OpenSTA and runs the full sweep on Linux. The project is MIT licensed and no
+timing closure or v1.0.0 release tag is claimed.
+
 Single-case reproduction, for example:
 
 ```powershell
@@ -270,22 +290,20 @@ architecture decision log after human review. Passing a tool probe, lint run,
 directed test, or constrained-random regression is not formal proof or full
 verification closure.
 
-D-01 through D-07 are approved and implemented in Phase 1. D-08 remains
-pending for Phase 5. Phase 2 passed its local functional-verification gate,
-addressed review findings DV-01–DV-04 locally, is approved and frozen as
-`v0.2.0-functional-dv`, and did not modify the hardware contract or frozen
-RTL. Phase 3A.1 is an approved, merged FIFO-only formal subset with successful
-hosted feature and main-branch CI. Phase 3A.2 is approved, merged at `6a83821`,
-and validated by main-branch Run #13. Phase 3A.3 is approved, merged, validated
-by main-branch Run #16, and frozen as annotated `v0.3.0-formal` at `2dc1f95`.
-Phase 3B is approved, merged, validated by main CI Run #19, and frozen as
-`v0.3.1-mutation-benchmark` at `9978ff3`. Phase 4 Stage B is merged at `b2089bf`;
-the first live DeepSeek repair benchmark (baseline 0/10, one-shot 6/10,
-iterative 9/10, estimated $0.0338 total) is locally curated pending review.
-No unseen holdout has been evaluated. Synthesis, STA and PPA remain upcoming
-Phase 5 work.
+D-01 through D-07 are approved and implemented in Phase 1. D-08 Option A
+(Nangate45 + OpenSTA) was approved for Phase 5. Phase 2 passed local
+functional verification and is frozen as `v0.2.0-functional-dv`. Phases
+3A.1–3A.3 are approved, merged and hosted-CI validated; `v0.3.0-formal` is the
+formal milestone and `v0.3.1-mutation-benchmark` is the Phase 3B milestone.
+Phase 4 is approved, merged at `4350e20`, validated by main CI Run #25, and
+frozen as annotated `v0.4.0-ai-repair`: first live DeepSeek benchmark baseline
+0/10, one-shot 6/10, iterative 9/10, estimated $0.0338; unseen holdout was not
+evaluated. Phase 5 Stage B is implemented on `phase5-synthesis-sta` pending
+review: real mapped area exists for all eight targets, but OpenSTA is
+unavailable natively and local timing remains null. The opt-in Linux STA
+workflow is added but not yet dispatched. The project uses MIT License; no
+`v1.0.0-mvp` tag or timing closure is claimed.
 
 ## License
 
-A license has not been selected. No open-source license is granted by this
-repository yet. License selection is a human decision before public release.
+MIT License — Copyright (c) 2026 Wenda Lou. See [LICENSE](LICENSE).
