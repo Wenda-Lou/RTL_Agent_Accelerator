@@ -174,7 +174,7 @@ def run_sta(mapped: dict) -> dict:
             log = out / "sta.log"
             with log.open("w", encoding="utf-8", newline="\n") as stream:
                 try:
-                    p = subprocess.run([sta, str(tcl)], cwd=ROOT, env=env, stdout=stream, stderr=subprocess.STDOUT, timeout=180)
+                    p = subprocess.run([sta, "-exit", str(tcl)], cwd=ROOT, env=env, stdout=stream, stderr=subprocess.STDOUT, timeout=180)
                     code = p.returncode
                 except subprocess.TimeoutExpired:
                     code = 124

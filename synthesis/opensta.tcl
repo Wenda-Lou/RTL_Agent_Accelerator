@@ -11,10 +11,8 @@ read_verilog $netlist
 link_design dot_product_top
 read_sdc $sdc
 
-report_checks -path_delay max -digits 4 > [file join $out checks_max.rpt]
-report_wns -max -digits 6 > [file join $out wns.rpt]
-report_tns -max -digits 6 > [file join $out tns.rpt]
-# report_wns clamps positive slack to zero; worst_slack preserves the actual
-# positive margin needed to bracket Fmax. All three are genuine OpenSTA reports.
-report_worst_slack -max -digits 6 > [file join $out worst_slack.rpt]
+redirect [file join $out checks_max.rpt]  { report_checks -path_delay max -digits 4 }
+redirect [file join $out wns.rpt]         { report_wns -max -digits 6 }
+redirect [file join $out tns.rpt]         { report_tns -max -digits 6 }
+redirect [file join $out worst_slack.rpt] { report_worst_slack -max -digits 6 }
 exit
