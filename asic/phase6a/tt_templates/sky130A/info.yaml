@@ -1,0 +1,45 @@
+# Phase 6A Stage B Tiny Tapeout project metadata (SKY130A 1x2).
+# Derived from TinyTapeout/ttsky-verilog-template
+# 9b7c4c5441c83268b3e53596b471a4e92a3e2ab5.
+project:
+  title: "SiliconPilot-V Tiny Tapeout Feasibility Wrapper"
+  author: "Wenda Lou"
+  description: "Signed INT8 four-lane dot-product accelerator with a 24-pin byte bridge"
+  language: "SystemVerilog"
+  clock_hz: 50000000
+  tiles: "1x2"
+  top_module: "tt_um_wenda_siliconpilot"
+  source_files:
+    - "tt_um_wenda_siliconpilot.sv"
+    - "sync_fifo.sv"
+    - "int8_multiply_lanes.sv"
+    - "dot_product_add_tree.sv"
+    - "dot_product_top.sv"
+
+pinout:
+  ui[0]: "data0"
+  ui[1]: "data1"
+  ui[2]: "data2"
+  ui[3]: "data3"
+  ui[4]: "data4"
+  ui[5]: "data5"
+  ui[6]: "data6"
+  ui[7]: "data7"
+  uo[0]: "result0"
+  uo[1]: "result1"
+  uo[2]: "result2"
+  uo[3]: "result3"
+  uo[4]: "result4"
+  uo[5]: "result5"
+  uo[6]: "result6"
+  uo[7]: "result7"
+  uio[0]: "wr_en"
+  uio[1]: "rd_en"
+  uio[2]: "wr_ready"
+  uio[3]: "rd_valid"
+  uio[4]: "in_frame_start"
+  uio[5]: "out_byte0"
+  uio[6]: "diag_core_in_ready"
+  uio[7]: "diag_in_buf_valid"
+
+yaml_version: 6

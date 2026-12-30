@@ -1,0 +1,182 @@
+name: Phase 6A ASIC feasibility (opt-in LibreLane)
+
+# Stage B in-progress trigger: workflow_dispatch does not offer a brand-new
+# workflow on a feature branch until it exists on the default branch, so this
+# temporary feature-branch push trigger lets the reviewed B-01/B-02 runs start.
+# The final Stage B commit restores this to workflow_dispatch only.
+on:
+  push:
+    branches:
+      - phase6a-asic-feasibility
+    paths:
+      - .github/workflows/asic-feasibility.yml
+      - asic/phase6a/**
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: phase6a-asic-feasibility
+  cancel-in-progress: false
+
+jobs:
+  harden:
+    name: ${{ matrix.id }} / ${{ matrix.pdk }} / 1x2 / CLOCK_PERIOD=20 ns
+    runs-on: ubuntu-26.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        include:
+          - id: B-01
+            pdk: sky130A
+            template: sky130A
+            template_commit: 9b7c4c5441c83268b3e53596b471a4e92a3e2ab5
+          - id: B-02
+            pdk: ihp-sg13g2
+            template: ihp-sg13g2
+            template_commit: 3b87b05b738e62103995470f655c4d218d6407fb
+    env:
+      TT_RUN_ID: ${{ matrix.id }}
+      TT_PDK: ${{ matrix.pdk }}
+      TT_TEMPLATE: ${{ matrix.template }}
+      TT_TEMPLATE_COMMIT: ${{ matrix.template_commit }}
+      TT_SUPPORT_TOOLS_COMMIT: c32fff6af67e5c959a4ffdd608e95bfa8bf3b199
+      TT_GDS_ACTION_REFERENCE_COMMIT: cb8b42247b1281559588339aa31dc0229e10a273
+      LIBRELANE_VERSION: "3.1.0"
+      PYTHONDONTWRITEBYTECODE: "1"
+
+    steps:
+      - name: Check out the feature branch commit
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Check out pinned official Tiny Tapeout support tools
+        uses: actions/checkout@v7
+        with:
+          repository: TinyTapeout/tt-support-tools
+          ref: ${{ env.TT_SUPPORT_TOOLS_COMMIT }}
+          path: tt
+          persist-credentials: false
+
+      - name: Set up Python 3.11 for the official TT toolchain
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+
+      - name: Install pinned Tiny Tapeout requirements and LibreLane
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install --upgrade pip
+          python -m pip install --requirement tt/requirements.txt
+          python -m pip install "librelane==${LIBRELANE_VERSION}"
+          python -m pip freeze > phase6a_pip_freeze.txt
+
+      - name: Stage the reviewed Tiny Tapeout project at workspace root
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -e info.yaml
+          mkdir -p src
+          cp "asic/phase6a/tt_templates/${TT_TEMPLATE}/info.yaml" info.yaml
+          cp "asic/phase6a/tt_templates/${TT_TEMPLATE}/src/config.json" src/config.json
+          cp asic/phase6a/tt_um_wenda_siliconpilot.sv src/tt_um_wenda_siliconpilot.sv
+          for source in sync_fifo.sv int8_multiply_lanes.sv dot_product_add_tree.sv dot_product_top.sv; do
+            cp "rtl/${source}" "src/${source}"
+          done
+          sha256sum info.yaml src/config.json src/tt_um_wenda_siliconpilot.sv \
+            src/sync_fifo.sv src/int8_multiply_lanes.sv \
+            src/dot_product_add_tree.sv src/dot_product_top.sv \
+            > phase6a_input_sha256.txt
+          python tt/tt_tool.py --create-user-config --pdk "${TT_PDK}"
+          cp src/user_config.json phase6a_user_config.json
+          cp src/config_merged.json phase6a_config_merged.json
+          python - <<'PY'
+          import json
+          import os
+          import subprocess
+          from pathlib import Path
+
+          info = {
+              "schema": 1,
+              "run_label": os.environ["TT_RUN_ID"],
+              "pdk": os.environ["TT_PDK"],
+              "tile": "1x2",
+              "clock_period_ns": 20,
+              "clock_hz": 50000000,
+              "workflow_file": ".github/workflows/asic-feasibility.yml",
+              "workflow_run_id": os.environ.get("GITHUB_RUN_ID"),
+              "workflow_run_attempt": os.environ.get("GITHUB_RUN_ATTEMPT"),
+              "workflow_run_url": (
+                  f"{os.environ.get('GITHUB_SERVER_URL', 'https://github.com')}/"
+                  f"{os.environ.get('GITHUB_REPOSITORY', '')}/actions/runs/"
+                  f"{os.environ.get('GITHUB_RUN_ID', '')}"
+              ),
+              "workflow_commit_sha": os.environ.get("GITHUB_SHA"),
+              "workflow_ref": os.environ.get("GITHUB_REF"),
+              "event_name": os.environ.get("GITHUB_EVENT_NAME"),
+              "runner_os": os.environ.get("RUNNER_OS"),
+              "runner_image": os.environ.get("ImageOS"),
+              "runner_version": os.environ.get("ImageVersion"),
+              "tt_support_tools_commit": os.environ["TT_SUPPORT_TOOLS_COMMIT"],
+              "tt_template": os.environ["TT_TEMPLATE"],
+              "tt_template_commit": os.environ["TT_TEMPLATE_COMMIT"],
+              "tt_gds_action_reference_commit": os.environ["TT_GDS_ACTION_REFERENCE_COMMIT"],
+              "librelane_required_version": os.environ["LIBRELANE_VERSION"],
+          }
+          Path("phase6a_build_info.json").write_text(
+              json.dumps(info, indent=2) + "\n", encoding="utf-8"
+          )
+          fetched = subprocess.check_output(
+              ["git", "-C", "tt", "rev-parse", "HEAD"], text=True
+          ).strip()
+          if fetched != os.environ["TT_SUPPORT_TOOLS_COMMIT"]:
+              raise SystemExit(f"tt-support-tools checkout mismatch: {fetched}")
+          PY
+
+      - name: Harden with the official Dockerized LibreLane flow
+        shell: bash
+        run: |
+          set -euo pipefail
+          set -o pipefail
+          python tt/tt_tool.py --harden --pdk "${TT_PDK}" 2>&1 | tee phase6a_harden.log
+
+      - name: Capture official Tiny Tapeout summaries after success
+        if: always()
+        shell: bash
+        run: |
+          set +e
+          if [ -d runs/wokwi ]; then
+            python tt/tt_tool.py --print-warnings --pdk "${TT_PDK}" > phase6a_warnings.txt 2>&1
+            python tt/tt_tool.py --print-stats --pdk "${TT_PDK}" > phase6a_stats.txt 2>&1
+            python tt/tt_tool.py --print-cell-category --pdk "${TT_PDK}" > phase6a_cell_category.txt 2>&1
+            find runs/wokwi -maxdepth 3 -type f -printf '%p %s\n' | sort > phase6a_run_files.txt
+          fi
+          exit 0
+
+      - name: Upload full raw Stage B evidence
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: phase6a-${{ matrix.id }}-${{ matrix.pdk }}-raw
+          path: |
+            phase6a_build_info.json
+            phase6a_input_sha256.txt
+            phase6a_pip_freeze.txt
+            phase6a_user_config.json
+            phase6a_config_merged.json
+            phase6a_harden.log
+            phase6a_warnings.txt
+            phase6a_stats.txt
+            phase6a_cell_category.txt
+            phase6a_run_files.txt
+            info.yaml
+            src/*.json
+            src/*.sv
+            runs/wokwi/**
+          if-no-files-found: warn
+          retention-days: 30
