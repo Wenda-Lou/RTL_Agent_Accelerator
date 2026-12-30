@@ -32,7 +32,12 @@ def test_real_curated_phase5_results_validate() -> None:
     s = vr.load_json(ROOT / "reports" / "phase5" / "results.json")
     assert vr.validate_results(s, ROOT, require_local_library=False) == []
     assert len(s["mapped"]["targets"]) == 8
-    assert s["timing"]["status"] == "UNAVAILABLE_TOOL_MISSING"
+    assert s["timing"]["status"] == "AVAILABLE"
+    assert s["timing"]["tool_version"] == "3.2.0"
+    assert len(s["timing"]["sweep"]) == 30
+    assert s["timing"]["fmax_lower_bound_mhz"] == 500.0
+    assert s["timing"]["fmax_upper_bound_mhz"] == pytest.approx(666.666667)
+    assert s["timing"]["tool_executable"] == ".tools/opensta/bin/sta"
 
 
 def test_parse_liberty_areas_finds_units_and_nand2_area() -> None:
@@ -118,7 +123,11 @@ def test_parse_opensta_metrics_accepts_wns_tns_report_forms() -> None:
 
 
 def test_unavailable_timing_requires_empty_sweep_and_null_numbers(summary: dict) -> None:
-    timing = summary["timing"]
+    timing = {
+        "status": "UNAVAILABLE_TOOL_MISSING", "sweep": [], "reason": "fixture: sta unavailable",
+        "wns_ns": None, "tns_ns": None, "fmax_mhz": None, "critical_startpoint": None,
+        "critical_endpoint": None,
+    }
     assert vr.validate_timing(timing) == []
     bad = deepcopy(timing)
     bad["wns_ns"] = 0.0
@@ -200,7 +209,24 @@ def test_provenance_units_nand_license_and_opensta_blocker(summary: dict) -> Non
     assert "not_installed_native_windows" in prov["opensta"]["status"]
     assert prov["opensta"]["official_master_commit_at_probe"] == "f62d2fb3918d1cb31e0ac0d30d20f09a652e05a3"
     assert prov["opensta"]["source_archive_sha256"] == "56d20f68dc527e738c971105210509ac46bc1ad6caf7e605a30656b57d745342"
-    assert summary["timing"]["fmax_mhz"] is None
+    assert summary["timing"]["status"] == "AVAILABLE"
+    assert summary["timing"]["max_measured_fmax_mhz"] == 500.0
+    assert summary["timing"]["raw_artifact_fmax_upper_bound_mhz"] == 1000.0
+
+
+def test_real_curated_timing_matches_measured_boundaries(summary: dict) -> None:
+    sweep = summary["timing"]["sweep"]
+    passing = [r for r in sweep if r["status"] == "PASS"]
+    failing = [r for r in sweep if r["status"] == "NEGATIVE_SLACK"]
+    assert min(r["period_ns"] for r in passing) == 2.0
+    assert min(r["period_ns"] for r in failing) == 1.0
+    assert max(r["period_ns"] for r in failing) == 1.5
+    assert all(r["wns_ns"] == 0.0 and r["tns_ns"] == 0.0 for r in passing)
+    assert all(r["wns_ns"] < 0.0 for r in failing)
+    assert all(r["startpoint"] == "rst_n" and r["endpoint"] == "in_ready" for r in sweep)
+    assert {r["target"]: r["depth"] for r in sweep if r["period_ns"] == 10.0} == {
+        "top_d1": 9, "top_d3": 10, "top_d4": 10,
+    }
 
 
 def test_opensta_tcl_and_workflow_manual_contract() -> None:

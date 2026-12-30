@@ -1,67 +1,88 @@
-# Learning note — mapped area is real, topological depth is not timing
+# Learning note — what a real timing result taught us about constraints
 
-## What this phase is trying to teach
+## The short version
 
-Synthesis turns RTL behavior into a gate-level structure. A technology-mapped
-flow binds that structure to a standard-cell library so area has physical units
-and timing tools can calculate delays. Those are different claims from a
-generic gate count or a graph path length.
+Real Nangate45 synthesis gave us physical area. Real OpenSTA 3.2.0 gave us
+slack. The most surprising timing result is that the worst path at every
+tested period is not an internal multiplier path: it is the combinational
+input-to-output path **`rst_n` → `in_ready`**. That happens because the
+provisional SDC charges a large fraction of every clock period to external I/O
+and uncertainty.
 
-### Generic cells versus mapped cells
+## Area: generic cells are not library area
 
-Stage A used Yosys generic internal cells (`$_AND_`, `$_DFFE_PP_`, `$_NAND_`,
-etc.). They are useful for comparing RTL structure before choosing a library,
-but they have no standard-cell area or characterized delay. In Stage B,
-`dfflibmap -liberty` maps flip-flops and `abc -liberty` maps combinational
-logic to actual Nangate45 cells such as `DFF_X1`, `NAND2_X1`, `AOI21_X1` and
-`XOR2_X1`.
+Stage A counted Yosys generic internal cells; Stage B mapped them to actual
+Nangate45 library cells and looked up area in the Liberty. Top area is:
 
-The mapped top depth-4 netlist has **2,272 cells and 3,238.550 µm²** of
-standard-cell area. Dividing by NAND2_X1's 0.798 µm² gives **4,058.333 GE**.
-The raw total cell count grew relative to Stage A's 2,088 generic cells, but
-that is not a regression: a library maps logic into many AOI/OAI/XOR gates.
-The 165 flip-flops stayed exactly equal, which is a useful structural check.
+| FIFO_DEPTH | Area µm² | GE at NAND2_X1=0.798 µm² | Flip-flops |
+| ---: | ---: | ---: | ---: |
+| 1 | 2,697.506 | 3,380.333 | 103 |
+| 3 | 3,059.532 | 3,834.000 | 146 |
+| 4 | 3,238.550 | 4,058.333 | 165 |
 
-### What area does and does not say
+GE is only a normalization convention. The four multiplier lanes dominate:
+isolated `int8_multiply_lanes` is 1,788.318 µm². The 84 non-FIFO pipeline
+flip-flops stay fixed while the FIFO's storage grows with depth.
 
-The depth-1 to depth-4 area rise is real mapped cell area (2,697.506 → 3,238.550
-µm²). Most of the area is combinational, dominated by the four multiplier
-lanes. However, this is still pre-layout. No wire capacitance/resistance,
-placement/routing, buffers, CTS, SI, hold checks or power model is included.
-A small cell area is not proof of timing closure or low energy.
+## Timing: why the external path wins
 
-### Why a longest topological path is not a clock period
+For a path from an input port to an output port, the approved assumptions are:
 
-Yosys `ltp` reports a count of nodes along a graph path. It does not know each
-cell's characterized delay, input slew, output load, clock uncertainty, or
-launch/capture time. Raw `ltp` on a sequential netlist also follows feedback
-and emits loop warnings. `ltp -noff` removes FF arcs and is a useful structural
-diagnostic, but its 39 nodes still cannot be converted to ns. OpenSTA would
-need to read the library timing tables and SDC constraints to calculate actual
-arrival/required times and slack. We did not have OpenSTA locally, so the only
-honest timing result is **unavailable, not measured**.
+```text
+input delay   = 0.20*T
+output delay  = 0.20*T
+uncertainty   = 0.05*T
+arrival       = 0.20*T + d_internal
+required      = T - 0.05*T - 0.20*T = 0.75*T
+slack         = required - arrival = 0.55*T - d_internal
+```
 
-### Constraints are assumptions
+The measured worst slack follows that exact slope: decrease T by 1 ns and slack
+falls by 0.55 ns. For example depth 1 goes 4.558108 → 3.458108 → 2.358108 ns
+at T = 10 → 8 → 6 ns. From the 10 ns results, the `rst_n` → `in_ready` internal
+delay is **0.941892 / 0.915247 / 0.944458 ns** for FIFO_DEPTH 1/3/4, about
+0.92–0.94 ns.
 
-The approved SDC assumes an ideal clock and an IO environment: uncertainty
-5% of period, input/output delays 20% of period, 0.05 ns input transition and
-0.05 pF output load. Nangate's Liberty uses 1 ns and 1 fF, so 0.05 pF must be
-written as 50 fF to the tool. Those values are assumptions, not measurements.
+The worst path has **7 / 8 / 8 mapped library-cell stages** (not counting the
+input/output port rows). The runner's `depth` field is 9/10/10 because it also
+counts those two port rows. Both should be labelled; a node count is still not
+a picosecond delay.
 
-### Provenance and failed tools are findings
+At T = 10 ns, slack is positive for all three depths: 4.558108 / 4.584753 /
+4.555542 ns. All pass at 2.0 ns. At 1.5 ns all fail (WNS −0.116892 / −0.090247
+/ −0.119458 ns); at 1.0 ns TNS is −19.962816 / −18.836760 / −21.467747 ns.
+So the measured sweep bracket is **500 MHz ≤ Fmax < 666.667 MHz**. Setting the
+linear model to zero would put the crossing around 1.66–1.72 ns (~582–601 MHz),
+but that is an interpolation, not a measured Fmax.
 
-The pinned library file has a SHA-256, explicit commit and recorded units.
-Its upstream platform license is Apache-2.0 but the legacy Liberty header still
-claims proprietary restrictions; both are disclosed rather than silently
-choosing a convenient label. An absent OpenSTA binary is also a finding: no
-WNS/TNS/Fmax table is invented, and the next step is a separately approved
-Linux STA run. Fail-closed evidence—null metrics and a clear reason—is more
-useful than plausible-looking numbers from the wrong tool.
+### WNS is not worst slack when timing passes
+
+OpenSTA's `report_wns` reports worst **negative** slack and clamps a positive
+margin to zero. That is why passing rows show WNS = 0.000000 and TNS =
+0.000000 while actual worst slack is positive. Always read `report_worst_slack`
+to see the real positive margin. Our curated artifact therefore keeps both.
+
+## The engineering tradeoff
+
+The SDC only leaves `0.55*T` for this I/O-to-I/O path because I/O delays plus
+uncertainty consume 45% of the period. This is why a small combinational reset
+to ready path appears slower than internal arithmetic: the comparison is
+budgeted at different fractions of the clock. If the external delays were
+reduced, or inputs/outputs were registered, internal register-to-register
+arithmetic paths would become tighter and could dominate. That would need a
+new timing run; the current worst-path report does not measure their slack.
+
+## Honest limits
+
+This is pre-layout analysis. Nangate45 is an open academic library, and no
+placement/routing, extracted wire RC, CTS/skew, SI, hold, multi-corner, or
+power model is included. Area is standard-cell area only. WNS/TNS/slack are
+real reports from the stated `.lib` and provisional SDC, not signoff numbers.
 
 ## Quick self-check
 
-1. Why is 2,272 mapped cells not directly comparable with 2,088 generic cells?
-2. Which measurement is real here: top depth-4 area or WNS? Explain why.
-3. Why must `set_load 0.05 pF` become `50.0` for this library?
-4. What additional structures and signoff checks are needed beyond pre-layout
-   cell area before an Fmax or power claim?
+1. Why does a larger clock period reduce worst slack by exactly 0.55 ns?
+2. At 2.0 ns, why is WNS zero even though worst slack is positive?
+3. If IO delays were reduced or registered, why might the critical path move?
+4. Which result is a measurement: the 500–666.667 MHz bracket, or the
+   1.66–1.72 ns zero-slack crossing from the linear model?

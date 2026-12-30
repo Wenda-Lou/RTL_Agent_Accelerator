@@ -17,10 +17,11 @@ merged and frozen as `v0.3.1-mutation-benchmark`. Phase 4 adds an offline repair
 harness with a stdlib DeepSeek adapter and a first live benchmark, now approved,
 merged, validated by main CI Run #25 and tagged `v0.4.0-ai-repair`: baseline
 0/10, one-shot 6/10, iterative 9/10 on the public dev suite; unseen holdout
-was not evaluated. Phase 5 Stage B is on `phase5-synthesis-sta` pending review:
-real Nangate45 mapped area was measured, but OpenSTA is unavailable natively
-and no local timing or Fmax was measured. The opt-in Linux workflow is added
-but not yet dispatched; the project uses the MIT License. These notes distinguish conceptual explanations
+was not evaluated. Phase 5 is complete for the MVP: real Nangate45 mapped area
+and real OpenSTA 3.2.0 timing were produced by Linux workflow Run #5. Top
+depths meet 10.0 ns and the pre-layout sweep bracket is 500 MHz ≤ Fmax <
+666.667 MHz; the worst path is the I/O-to-I/O `rst_n` → `in_ready` path.
+The project uses the MIT License and the final milestone is `v1.0.0-mvp`. These notes distinguish conceptual explanations
 from the evidence recorded in
 [PHASE1_REPORT.md](../PHASE1_REPORT.md), [PHASE2_REPORT.md](../PHASE2_REPORT.md),
 [PHASE3A_FIFO_REPORT.md](../PHASE3A_FIFO_REPORT.md),

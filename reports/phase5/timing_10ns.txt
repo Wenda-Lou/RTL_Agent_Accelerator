@@ -1,8 +1,113 @@
-Phase 5 — primary 10.0 ns STA report: UNAVAILABLE / NOT RUN
+Phase 5 — OpenSTA 3.2.0 report_checks at 10.0 ns (pre-layout, assumed SDC)
+Source: successful Linux Run #5; these are the actual per-depth reports, not estimates.
+WNS is report_wns (clamped to zero on passing paths); actual positive margin is in worst slack.
 
-OpenSTA executable `sta` is not installed on this native Windows host.
-No WNS, TNS, slack, critical path, or Fmax is reported for any period.
-The D-08 SDC template and OpenSTA TCL are provided; a Linux workflow or manual provisioned run is required.
-Do not interpret generic Yosys ltp node counts as timing.
+==============================================================================
+dot_product_top — FIFO_DEPTH=1
+==============================================================================
+Startpoint: rst_n (input port clocked by clk)
+Endpoint: in_ready (output port clocked by clk)
+Path Group: clk
+Path Type: max
 
-Reason: OpenSTA `sta` executable is absent on this native Windows host; no timing was run
+    Delay      Time   Description
+-------------------------------------------------------------
+   0.0000    0.0000   clock clk (rise edge)
+   0.0000    0.0000   clock network delay (ideal)
+   2.0000    2.0000 ^ input external delay
+   0.0000    2.0000 ^ rst_n (in)
+   0.1677    2.1677 ^ _3251_/ZN (AND2_X1)
+   0.0342    2.2019 v _3262_/ZN (NAND2_X1)
+   0.0367    2.2386 ^ _3273_/ZN (OAI21_X1)
+   0.0091    2.2477 v _3284_/ZN (INV_X1)
+   0.0284    2.2761 ^ _3295_/ZN (NAND2_X1)
+   0.1644    2.4405 v _3306_/ZN (NAND2_X1)
+   0.5014    2.9419 ^ _3317_/ZN (INV_X1)
+   0.0000    2.9419 ^ in_ready (out)
+             2.9419   data arrival time
+
+  10.0000   10.0000   clock clk (rise edge)
+   0.0000   10.0000   clock network delay (ideal)
+  -0.5000    9.5000   clock uncertainty
+   0.0000    9.5000   clock reconvergence pessimism
+  -2.0000    7.5000   output external delay
+             7.5000   data required time
+-------------------------------------------------------------
+             7.5000   data required time
+            -2.9419   data arrival time
+-------------------------------------------------------------
+             4.5581   slack (MET)
+
+==============================================================================
+dot_product_top — FIFO_DEPTH=3
+==============================================================================
+Startpoint: rst_n (input port clocked by clk)
+Endpoint: in_ready (output port clocked by clk)
+Path Group: clk
+Path Type: max
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   0.0000    0.0000   clock clk (rise edge)
+   0.0000    0.0000   clock network delay (ideal)
+   2.0000    2.0000 ^ input external delay
+   0.0000    2.0000 ^ rst_n (in)
+   0.0260    2.0260 v _3478_/ZN (OAI21_X1)
+   0.1372    2.1632 ^ _3489_/ZN (INV_X1)
+   0.0373    2.2005 v _3511_/ZN (NAND2_X1)
+   0.0389    2.2394 ^ _3533_/ZN (AOI21_X1)
+   0.0089    2.2483 v _3544_/ZN (INV_X1)
+   0.0277    2.2760 ^ _3556_/ZN (NAND2_X1)
+   0.1391    2.4150 v _3600_/ZN (NAND2_X1)
+   0.5002    2.9152 ^ _3611_/ZN (INV_X1)
+   0.0000    2.9152 ^ in_ready (out)
+             2.9152   data arrival time
+
+  10.0000   10.0000   clock clk (rise edge)
+   0.0000   10.0000   clock network delay (ideal)
+  -0.5000    9.5000   clock uncertainty
+   0.0000    9.5000   clock reconvergence pessimism
+  -2.0000    7.5000   output external delay
+             7.5000   data required time
+-------------------------------------------------------------
+             7.5000   data required time
+            -2.9152   data arrival time
+-------------------------------------------------------------
+             4.5848   slack (MET)
+
+==============================================================================
+dot_product_top — FIFO_DEPTH=4
+==============================================================================
+Startpoint: rst_n (input port clocked by clk)
+Endpoint: in_ready (output port clocked by clk)
+Path Group: clk
+Path Type: max
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   0.0000    0.0000   clock clk (rise edge)
+   0.0000    0.0000   clock network delay (ideal)
+   2.0000    2.0000 ^ input external delay
+   0.0000    2.0000 ^ rst_n (in)
+   0.0260    2.0260 v _3539_/ZN (OAI21_X1)
+   0.1372    2.1632 ^ _3550_/ZN (INV_X1)
+   0.0474    2.2106 v _3561_/ZN (NAND2_X1)
+   0.0409    2.2515 ^ _3584_/ZN (AOI21_X1)
+   0.0089    2.2604 v _3595_/ZN (INV_X1)
+   0.0277    2.2881 ^ _3728_/ZN (NAND2_X1)
+   0.1344    2.4224 v _3772_/ZN (NAND2_X1)
+   0.5220    2.9445 ^ _3783_/ZN (INV_X1)
+   0.0000    2.9445 ^ in_ready (out)
+             2.9445   data arrival time
+
+  10.0000   10.0000   clock clk (rise edge)
+   0.0000   10.0000   clock network delay (ideal)
+  -0.5000    9.5000   clock uncertainty
+   0.0000    9.5000   clock reconvergence pessimism
+  -2.0000    7.5000   output external delay
+             7.5000   data required time
+-------------------------------------------------------------
+             7.5000   data required time
+            -2.9445   data arrival time
+-------------------------------------------------------------
+             4.5555   slack (MET)
