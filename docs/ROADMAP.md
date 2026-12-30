@@ -1,6 +1,6 @@
 # SiliconPilot-V roadmap
 
-**Last updated:** 2026-12-28
+**Last updated:** 2026-12-29
 
 **Target MVP completion:** March 2027. The schedule is flexible and never
 overrides engineering quality.
@@ -12,9 +12,9 @@ overrides engineering quality.
 | **0. Repository reinitialization** | Audit, clean structure, documentation, development infrastructure, toolchain smoke tests | **Complete; reviewed before Phase 1** |
 | **1. Specification and microarchitecture** | Approve the hardware contract and design, then implement it incrementally | **Complete; tested and reviewed before Phase 2** |
 | **2. Reference model and functional verification** | Independent bit-accurate model, directed and randomized tests, scoreboard | **Approved and frozen as `v0.2.0-functional-dv`** |
-| **3. Formal verification and mutation benchmarks** | Meaningful properties and controlled RTL mutations | **In progress:** Phase 3A.1 approved/merged/main Run #11 PASS; Phase 3A.2 approved/merged/main Run #13 PASS; Phase 3A.3 approved/merged/main Run #16 PASS and frozen as `v0.3.0-formal` at `2dc1f95`. Phase 3B Stage B mutation benchmark is local PASS pending independent review and uncommitted |
-| **4. AI-assisted diagnosis and repair** | Automated repair loop evaluated against baselines and a protected holdout | Not started |
-| **5. Synthesis, timing, experiments, release** | Reproducible PPA analysis, final experiments, documentation, release | Not started |
+| **3. Formal verification and mutation benchmarks** | Meaningful properties and controlled RTL mutations | **Complete:** Phase 3A.1–3A.3 and Phase 3B are approved, merged and hosted-CI validated; `v0.3.0-formal` at `2dc1f95`, and `v0.3.1-mutation-benchmark` at `9978ff3` |
+| **4. AI-assisted diagnosis and repair** | Automated repair loop evaluated against baselines and a protected holdout | **In progress:** first live DeepSeek benchmark locally curated pending review — baseline 0/10, one-shot 6/10, iterative 9/10, estimated $0.0338; unseen holdout not yet evaluated |
+| **5. Synthesis, timing, experiments, release** | Reproducible PPA analysis, final experiments, documentation, release | **Upcoming; not started** — next phase after Phase 4 results review |
 
 Phase 0 evidence is summarized in [PHASE0_REPORT.md](PHASE0_REPORT.md); Phase 1
 evidence is in [PHASE1_REPORT.md](PHASE1_REPORT.md); Phase 2 acceptance
@@ -33,7 +33,11 @@ results are claimed only where separately observed and recorded: Phase 3A.1
 feature Run #10 and main Run #11 passed all three jobs; Phase 3A.2 main Run #13
 passed all four jobs. Phase 3A.3 was committed, fast-forward merged, and
 validated by main-branch Run #16 (`52384983801`) with all eight jobs; the
-annotated milestone is `v0.3.0-formal`. Phase 3B Stage B is local pending review.
+annotated milestone is `v0.3.0-formal`. Phase 3B was approved, merged, passed
+main CI Run #19 (`52424127099`), and frozen as annotated
+`v0.3.1-mutation-benchmark` at `9978ff3`. Phase 4 Stage B was merged and passed
+main CI Run #23; its first live DeepSeek benchmark is locally curated pending
+report review. Holdout is not evaluated; the next phase is synthesis/STA/PPA.
 
 ## How every subsequent phase works
 
@@ -56,9 +60,12 @@ FIFO formal verification. It is approved, committed as `ce91d8b…`, merged to
 `main`, and hosted-CI validated (Run #10 feature and Run #11 main).
 Phase 3A.2 was approved, fast-forward merged to `main`, and validated by
 main-branch Run #13. Phase 3A.3 was approved, merged, passed main Run #16,
-and frozen as `v0.3.0-formal`. Phase 3B Stage B mutation benchmarking is local
-PASS pending independent review and is not committed. AI repair, holdout,
-and timing work remain future gates.
+and frozen as `v0.3.0-formal`. Phase 3B is approved, merged, passed main CI
+Run #19 and frozen as `v0.3.1-mutation-benchmark`. Phase 4 Stage B is merged at
+`b2089bf`; its first live DeepSeek benchmark (baseline 0/10, one-shot 6/10,
+iterative 9/10; estimated total $0.0338; public full acceptance) is curated
+locally pending review. Unseen holdout H01–H04 is not evaluated. Synthesis,
+STA and PPA are the upcoming Phase 5 work.
 
 ## Phase 0 — Repository reinitialization
 
@@ -270,6 +277,18 @@ budgets; negative and inconclusive results.
 outcomes. Success is measured, never assumed. The holdout must remain
 independent of prompt and patch inputs.
 
+**Phase 4 first live benchmark status (2026-12-29, local curation pending review):**
+run `phase4-deepseek-chat`, requested model `deepseek-chat`, returned snapshot
+`deepseek-flash`, acceptance level `full`. Baseline zero-edit was 0/10; one-shot
+was 6/10; feedback iterative (K=3) was 9/10. E01 was excluded: baseline
+unchanged/passed, one-shot `patch_apply_failed`, iterative `perturbed_and_passed`.
+Estimated total cost $0.0338415 at planning rates (not an invoice); model
+generation wall 46.462 s of 1,404.285 s whole-run wall. Full evidence and
+limitations are in [PHASE4_REPAIR_REPORT.md](PHASE4_REPAIR_REPORT.md) and
+[reports/phase4/deepseek_chat/](../reports/phase4/deepseek_chat/README.md).
+No unseen holdout H01–H04 has been evaluated. Phase 5 synthesis, STA and PPA
+has not started.
+
 ## Phase 5 — Synthesis, timing, experiments, release
 
 **Purpose:** Close the engineering loop with reproducible implementation
@@ -299,16 +318,16 @@ silicon-signoff claim is made.
 
 | Future criterion | Main phase | Status now |
 | --- | --- | --- |
-| Synthesizable, functionally correct accelerator RTL | 1, 2, 5 | Partially met — Phase 1 lint/generic synthesis; Phase 2 directed/random regression pass; Phase 3A.1–3A.3 approved, merged, hosted-CI validated, and frozen as `v0.3.0-formal`; Phase 3B local pending review; STA pending |
+| Synthesizable, functionally correct accelerator RTL | 1, 2, 5 | Partially met — Phase 1 lint/generic synthesis; Phase 2 directed/random regression pass; Phase 3A.1–3A.3 approved, merged, hosted-CI validated; Phase 3B approved/merged; Phase 4 repair harness and first local live results curated pending review; STA pending for Phase 5 |
 | Bit-accurate reference model | 2 | **Met for Phase 2** — independent Python model, 49 unit tests |
 | At least 1,000 accepted randomized transactions across multiple seeds | 2 | **Met** — 15,000 accepted and completed (3 depths x 5 seeds x 1,000) |
 | Directed arithmetic and protocol boundary tests | 1, 2 | **Met** — Phase 1 26 checks and Phase 2 directed cocotb scenarios |
 | At least six meaningful formal properties | 3 | **Met for Phases 3A.1–3A.3** — FIFO F01–F08, top-level T01–T10, and Strategy C payload-ordering/integrity (19 tasks) proved at approved depths and hosted-CI validated; frozen as `v0.3.0-formal` |
-| At least six meaningful RTL mutations | 3 | **Local Phase 3B Stage B PASS pending review** — 10 eligible single-edit mutants across arithmetic, pipeline, FIFO and reset categories plus E01 equivalent control |
-| Independent holdout verification | 4 | Not met — reserved for the later AI repair benchmark |
-| Automated AI repair experiments | 4 | Not met |
+| At least six meaningful RTL mutations | 3 | **Met for Phase 3B** — 10 eligible single-edit mutants plus E01 equivalent control, approved, merged, hosted-CI validated and frozen as `v0.3.1-mutation-benchmark` |
+| Independent holdout verification | 4 | **Not met** — H01–H04 not created/evaluated; no holdout outcome in the first live benchmark |
+| Automated AI repair experiments | 4 | **First live DeepSeek run locally curated pending review** — baseline 0/10, one-shot 6/10, iterative 9/10 on ten public dev mutants; single run, no unseen holdout |
 | Synthesis and timing reports with documented assumptions | 5 | Not met |
-| Reproducible CI and experiment results | All phases | Partially met — Phase 3A.1 main Run #11, Phase 3A.2 main Run #13, and Phase 3A.3 main Run #16 pass (all eight jobs); Phase 3B has a local pass and optional manual-only workflow, not yet hosted |
+| Reproducible CI and experiment results | All phases | Partially met — Phase 3B main Run #19 and Phase 4 Stage B main Run #23 pass all eight jobs; the optional mutation workflow is manual-only; the first paid-model benchmark is a local curated single run, not an independently reproduced hosted benchmark |
 
 These are acceptance targets for the completed MVP, not a claim that every
 row is complete. Phase 1 evidence is scoped in
@@ -316,6 +335,7 @@ row is complete. Phase 1 evidence is scoped in
 [PHASE2_REPORT.md](PHASE2_REPORT.md), Phase 3A.1 FIFO formal evidence in
 [PHASE3A_FIFO_REPORT.md](PHASE3A_FIFO_REPORT.md), Phase 3A.2 evidence in
 [PHASE3A_TOP_REPORT.md](PHASE3A_TOP_REPORT.md), Phase 3A.3 evidence in
-[PHASE3A_INTEGRITY_REPORT.md](PHASE3A_INTEGRITY_REPORT.md), and Phase 3B local
-evidence in [PHASE3B_MUTATION_REPORT.md](PHASE3B_MUTATION_REPORT.md).
-Holdout, AI repair, and timing work remain future.
+[PHASE3A_INTEGRITY_REPORT.md](PHASE3A_INTEGRITY_REPORT.md), Phase 3B evidence
+in [PHASE3B_MUTATION_REPORT.md](PHASE3B_MUTATION_REPORT.md), and Phase 4 live
+evidence in [PHASE4_REPAIR_REPORT.md](PHASE4_REPAIR_REPORT.md).
+Unseen holdout and synthesis/STA/PPA (upcoming Phase 5) remain open.

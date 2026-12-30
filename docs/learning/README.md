@@ -12,17 +12,21 @@ FIFO; it is approved, merged to `main`, and hosted-CI validated. Phase 3A.2
 extends formal verification to the actual top-level pipeline, streaming
 protocol and conditional timing; it is approved, merged at `6a83821`, and
 validated by main CI Run #13. Phase 3A.3 is approved, merged, hosted-CI validated, and frozen in
-`v0.3.0-formal`; it proves payload integrity and ordering. Phase 3B Stage B
-adds a mutation benchmark, locally validated pending independent review. These
-notes distinguish conceptual explanations from the evidence
-recorded in [PHASE1_REPORT.md](../PHASE1_REPORT.md),
-[PHASE2_REPORT.md](../PHASE2_REPORT.md),
-[PHASE3A_FIFO_REPORT.md](../PHASE3A_FIFO_REPORT.md), and
-[PHASE3A_TOP_REPORT.md](../PHASE3A_TOP_REPORT.md), and
-[PHASE3A_INTEGRITY_REPORT.md](../PHASE3A_INTEGRITY_REPORT.md) and
-[PHASE3B_MUTATION_REPORT.md](../PHASE3B_MUTATION_REPORT.md); review corrections
+`v0.3.0-formal`; it proves payload integrity and ordering. Phase 3B is approved,
+merged and frozen as `v0.3.1-mutation-benchmark`. Phase 4 adds an offline repair
+harness with a stdlib DeepSeek adapter and a first live benchmark, locally
+curated pending review: baseline 0/10, one-shot 6/10, iterative 9/10 on the
+public dev suite; unseen holdout was not evaluated. These notes distinguish
+conceptual explanations from the evidence recorded in
+[PHASE1_REPORT.md](../PHASE1_REPORT.md), [PHASE2_REPORT.md](../PHASE2_REPORT.md),
+[PHASE3A_FIFO_REPORT.md](../PHASE3A_FIFO_REPORT.md),
+[PHASE3A_TOP_REPORT.md](../PHASE3A_TOP_REPORT.md),
+[PHASE3A_INTEGRITY_REPORT.md](../PHASE3A_INTEGRITY_REPORT.md),
+[PHASE3B_MUTATION_REPORT.md](../PHASE3B_MUTATION_REPORT.md), and
+[PHASE4_REPAIR_REPORT.md](../PHASE4_REPAIR_REPORT.md); review corrections
 FV-01–FV-03 are recorded in
-[PHASE3A_FIFO_REVIEW.md](../PHASE3A_FIFO_REVIEW.md). AI repair, holdout and timing/PPA are still future work.
+[PHASE3A_FIFO_REVIEW.md](../PHASE3A_FIFO_REVIEW.md). Phase 5 synthesis/STA/PPA
+is upcoming; unseen holdout remains unevaluated.
 
 Phase 1 worked notes: [phase-01-pipeline-and-flow-control.md](phase-01-pipeline-and-flow-control.md).
 
@@ -35,6 +39,8 @@ Phase 3A.2 worked notes: [phase-03a-top-formal.md](phase-03a-top-formal.md).
 Phase 3A.3 Stage B worked notes: [phase-03a3-integrity.md](phase-03a3-integrity.md).
 
 Phase 3B mutation-benchmark worked notes: [phase-03b-mutation-benchmark.md](phase-03b-mutation-benchmark.md).
+
+Phase 4 AI-repair worked notes: [phase-04-ai-repair.md](phase-04-ai-repair.md).
 
 ## Per-phase learning cycle
 

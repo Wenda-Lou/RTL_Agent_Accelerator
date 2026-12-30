@@ -99,6 +99,8 @@ def _materialize_mutant(mutant: dict[str, Any], workspace: Path) -> None:
 
 
 def _apply_patch(workspace: Path, patch_text: str, attempt_dir: Path) -> tuple[bool, str]:
+    if not patch_text.endswith("\n"):
+        patch_text += "\n"
     patch_path = attempt_dir / "candidate.patch"
     patch_path.write_text(patch_text, encoding="utf-8", newline="\n")
     command = ["git", "apply", "--check", "--whitespace=nowarn", str(patch_path.resolve())]
@@ -319,6 +321,12 @@ def run_full_acceptance_worker(workspace: Path) -> dict[str, Any]:
 
 
 def _diagnostic_for(record: dict[str, Any]) -> feedback.Diagnostic | None:
+    if record.get("failure_category") == "patch_apply_failed":
+        return feedback.Diagnostic(
+            "patch_apply", "patch_apply_failed",
+            record.get("patch_apply_error")
+            or "candidate patch could not be applied to the current mutated RTL",
+        )
     if record.get("failure_stage") == "compile":
         return feedback.Diagnostic("compile", "compile_failed", record["compile"].get("error_summary") or "RTL compile failed")
     if record.get("failure_stage") == "simulation":
@@ -403,9 +411,10 @@ def evaluate_candidate(
             else:
                 applied, reason = _apply_patch(workspace, raw_patch, attempt_dir)
             if not applied:
-                record["failure_stage"] = "policy"
+                record["failure_stage"] = "patch_apply"
                 record["failure_category"] = "patch_apply_failed"
-                record["policy_reasons_extra"] = [reason]
+                record["patch_apply_error"] = reason
+                outcome = "patch_apply_failed"
             else:
                 compile_result = _compile(workspace)
                 record["compile"] = compile_result

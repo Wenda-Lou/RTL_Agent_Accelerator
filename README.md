@@ -8,16 +8,18 @@ architecture, functional and formal verification, synthesis, timing analysis,
 and reproducible experiments are the primary work. AI-assisted RTL diagnosis
 and repair are a later, secondary differentiator built on that foundation.
 
-> **Current status: `v0.3.0-formal` is frozen at `2dc1f950c42d9aad678e45a9f6e58f10607776d3`**
-> (annotated tag object `3868f763737e7fcfa24528d8fdc203a3b5fc10a6`). Phase 3A.3 was
-> fast-forward merged to `main`, passed main-branch GitHub Actions Run #16
-> (`52384983801`, all eight jobs), and proved 43/43 formal tasks with 0 validation
-> errors. **Phase 3B Stage B is local PASS pending independent review and commit
-> on `phase3b-mutation-benchmark`:** ten eligible mutants plus equivalent control
-> E01, curated witnesses/results, fail-closed validator and 30 new validator tests.
-> The Phase 1 RTL remains frozen and unchanged. Mutant edits exist only in ignored
-> scratch copies; AI repair, independent holdout, and synthesis/timing analysis
-> remain future work.
+> **Current status: `v0.3.1-mutation-benchmark` is frozen at `9978ff309311857185cee5a3b0ecb97d80563425`**
+> (Phase 3B, annotated tag `e16a7b3c35c7d66dcb5cc28298033eed56d656f4`); earlier
+> `v0.3.0-formal` remains at `2dc1f95`. Phase 3B is approved, merged, and validated
+> by main CI Run #19 (all eight jobs). The Phase 4 offline repair harness and
+> DeepSeek adapter are on `main` at `b2089bf`. **The first real Phase 4 live
+> DeepSeek API benchmark has completed locally and is awaiting report curation
+> review:** baseline `0/10`, one-shot `6/10` (60%), iterative `9/10` (90%),
+> estimated total cost $0.0338 at full public acceptance. The requested model
+> was `deepseek-chat`; all responses reported snapshot `deepseek-flash`.
+> **Unseen holdout H01–H04 has not been evaluated.** The Phase 1 RTL remains
+> frozen and unchanged. AI repair results are one small public-dev run, not a
+> general repair claim; synthesis/STA/PPA is the next phase after this review.
 
 Phase 3A.1's feature branch `phase3a-fifo-formal` is preserved at the same
 commit as its baseline. Its feature-branch CI Run #10 and main Run #11 both
@@ -25,10 +27,15 @@ passed all three jobs. Phase 3A.2 was fast-forward merged to `main`, passed
 main-branch Run #13 with all four jobs, and its branch remains preserved.
 Phase 3A.3 was committed on `phase3a3-formal-integrity`, fast-forward merged to
 `main`, and validated by main-branch Run #16 with all eight jobs. Its milestone
-is annotated tag `v0.3.0-formal`; see [PHASE3A_INTEGRITY_REPORT.md](docs/PHASE3A_INTEGRITY_REPORT.md).
-Phase 3B Stage B is uncommitted on local `phase3b-mutation-benchmark`; see
+is annotated tag `v0.3.0-formal`. Phase 3B was fast-forward merged, passed main
+CI Run #19, and is frozen as annotated `v0.3.1-mutation-benchmark`; see
 [PHASE3B_MUTATION_REPORT.md](docs/PHASE3B_MUTATION_REPORT.md) and
-[reports/phase3b/README.md](reports/phase3b/README.md).
+[reports/phase3b/README.md](reports/phase3b/README.md). Phase 4 Stage B (offline
+repair harness, policy/feedback, stdlib DeepSeek adapter and CLI) is merged at
+`b2089bf`; its first live benchmark results and limitations are in
+[PHASE4_REPAIR_REPORT.md](docs/PHASE4_REPAIR_REPORT.md) and
+[reports/phase4/deepseek_chat/README.md](reports/phase4/deepseek_chat/README.md).
+That report is local/uncommitted pending review.
 
 ## Project objective
 
@@ -75,18 +82,18 @@ remain outside the MVP.
 
 | Area | Current status | Evidence or next gate |
 | --- | --- | --- |
-| Repository and documentation | Phases 0–3A approved, merged, and hosted-CI validated; `v0.3.0-formal` frozen at `2dc1f95`; Phase 3B Stage B local PASS pending review | [PHASE3A_INTEGRITY_REPORT.md](docs/PHASE3A_INTEGRITY_REPORT.md), [PHASE3B_MUTATION_REPORT.md](docs/PHASE3B_MUTATION_REPORT.md), [PHASE2_REPORT.md](docs/PHASE2_REPORT.md) |
+| Repository and documentation | Phases 0–3B approved, merged, hosted-CI validated; `v0.3.1-mutation-benchmark` at `9978ff3`; Phase 4 Stage B merged at `b2089bf`; first live DeepSeek results awaiting report curation review | [PHASE3B_MUTATION_REPORT.md](docs/PHASE3B_MUTATION_REPORT.md), [PHASE4_REPAIR_REPORT.md](docs/PHASE4_REPAIR_REPORT.md), [PHASE3A_INTEGRITY_REPORT.md](docs/PHASE3A_INTEGRITY_REPORT.md) |
 | Local EDA environment | Persistent hash-pinned `.tools` environment on this host | [DEVELOPMENT.md](docs/DEVELOPMENT.md), [toolchain.json](toolchain.json) |
-| Accelerator RTL | Frozen at baseline; unchanged by Phases 2 through 3A.3 and the `v0.3.0-formal` milestone | [PHASE3A_INTEGRITY_REPORT.md](docs/PHASE3A_INTEGRITY_REPORT.md), [PHASE3B_MUTATION_REPORT.md](docs/PHASE3B_MUTATION_REPORT.md) |
+| Accelerator RTL | Frozen at baseline; unchanged through Phase 4 (mutants and LLM edits exist only in ignored scratch) | [PHASE4_REPAIR_REPORT.md](docs/PHASE4_REPAIR_REPORT.md), [PHASE3A_INTEGRITY_REPORT.md](docs/PHASE3A_INTEGRITY_REPORT.md), [PHASE3B_MUTATION_REPORT.md](docs/PHASE3B_MUTATION_REPORT.md) |
 | Phase 1 directed verification | 26/26 checks pass | [PHASE1_REPORT.md](docs/PHASE1_REPORT.md) |
 | Independent golden model | Implemented; 49 unit tests pass | [reference/README.md](reference/README.md) |
 | Phase 2 functional verification | **Approved and frozen:** local PASS with 15,000 randomized accepted/completed transactions, 73/73 corrected coverage bins, directed/performance/reset and 6 black-box-only runs pass | [reports/phase2/README.md](reports/phase2/README.md), [regression_results.json](reports/phase2/regression_results.json), [PHASE2_REVIEW.md](docs/PHASE2_REVIEW.md) |
 | Phase 3A.1 FIFO formal verification | **Approved, merged, and main CI Run #11 PASS:** F01–F08 plus S01–S12 proven at depths 1/3/4 (width 18); all 51 cover goals reached; 40 VCD witnesses | [PHASE3A_FIFO_REVIEW.md](docs/PHASE3A_FIFO_REVIEW.md), [PHASE3A_FIFO_REPORT.md](docs/PHASE3A_FIFO_REPORT.md), [results.json](reports/phase3a/fifo/results.json) |
 | Phase 3A.2 top-level formal verification | **Approved, merged to `main`, and main CI Run #13 (`52219208842`) PASS:** all four jobs, all 15 formal tasks, zero validation errors; 84/84 cover goals, 64 unique VCDs | [PHASE3A_TOP_REPORT.md](docs/PHASE3A_TOP_REPORT.md), [PHASE3A_TOP_REVIEW.md](docs/PHASE3A_TOP_REVIEW.md), [results.json](reports/phase3a/top/results.json) |
 | Phase 3A.3 payload integrity and ordering | **Approved, merged, and main CI Run #16 (`52384983801`) PASS:** all eight jobs, 43/43 total formal tasks, zero validation errors; `v0.3.0-formal` frozen | [PHASE3A_INTEGRITY_REPORT.md](docs/PHASE3A_INTEGRITY_REPORT.md), [results.json](reports/phase3a/integrity/results.json), [reports/phase3a/integrity/README.md](reports/phase3a/integrity/README.md) |
-| Phase 3B mutation benchmark | **Stage B local PASS pending independent review; uncommitted:** 10 eligible + E01 equivalent control, 9/10 sim, 10/10 formal, 10/10 combined; 10 CEX VCDs; 30 new validator tests | [PHASE3B_MUTATION_REPORT.md](docs/PHASE3B_MUTATION_REPORT.md), [reports/phase3b/README.md](reports/phase3b/README.md), [results.json](reports/phase3b/results.json) |
-| AI diagnosis, repair, and independent holdout | Not implemented; holdout policy reserved | Phase 4 |
-| Technology-specific synthesis, timing, release | Not performed; generic Yosys check only | Phase 5 |
+| Phase 3B mutation benchmark | **Approved, merged, and main CI Run #19 (`52424127099`) PASS; frozen as `v0.3.1-mutation-benchmark`:** 10 eligible + E01 equivalent control; simulation 9/10, formal 10/10, combined 10/10; 10 CEX VCDs | [PHASE3B_MUTATION_REPORT.md](docs/PHASE3B_MUTATION_REPORT.md), [reports/phase3b/README.md](reports/phase3b/README.md), [results.json](reports/phase3b/results.json) |
+| AI-assisted repair (Phase 4) | **First live DeepSeek API benchmark, local pending report review:** baseline 0/10, one-shot 6/10, iterative 9/10; full public acceptance; est. $0.0338; **no holdout evaluated** | [PHASE4_REPAIR_REPORT.md](docs/PHASE4_REPAIR_REPORT.md), [reports/phase4/deepseek_chat/README.md](reports/phase4/deepseek_chat/README.md) |
+| Technology-specific synthesis, timing, release | **Not started — upcoming Phase 5:** synthesis, STA, experiments and PPA | Phase 5 |
 
 The Phase 1 directed tests and Phase 2 cocotb tests are public development
 evidence, not formal proof, RTL code coverage, independent holdout, or timing
@@ -231,6 +238,16 @@ validator tests run in `python -m pytest`. The optional workflow
 `.github/workflows/mutation-benchmark.yml` is manual-only and is not part of
 required push CI.
 
+Phase 4's local report and curated run snapshot are
+[PHASE4_REPAIR_REPORT.md](docs/PHASE4_REPAIR_REPORT.md) and
+[reports/phase4/deepseek_chat/README.md](reports/phase4/deepseek_chat/README.md).
+The full benchmark command (only after locally exporting the provider
+credential; never paste it into chat) is
+`python scripts/run_phase4_repair.py --backend deepseek --model deepseek-chat --arm all --tasks public --acceptance-level full --max-cost-usd 2.00 --run-id phase4-full-benchmark`.
+The numbers above are from run `phase4-deepseek-chat`, whose recorded API
+snapshot was `deepseek-flash`; estimated costs are planning estimates, not a
+vendor invoice.
+
 Single-case reproduction, for example:
 
 ```powershell
@@ -261,9 +278,12 @@ RTL. Phase 3A.1 is an approved, merged FIFO-only formal subset with successful
 hosted feature and main-branch CI. Phase 3A.2 is approved, merged at `6a83821`,
 and validated by main-branch Run #13. Phase 3A.3 is approved, merged, validated
 by main-branch Run #16, and frozen as annotated `v0.3.0-formal` at `2dc1f95`.
-Phase 3B Stage B is locally validated and uncommitted on
-`phase3b-mutation-benchmark`, pending independent review; AI repair, holdout,
-and timing/PPA remain not started.
+Phase 3B is approved, merged, validated by main CI Run #19, and frozen as
+`v0.3.1-mutation-benchmark` at `9978ff3`. Phase 4 Stage B is merged at `b2089bf`;
+the first live DeepSeek repair benchmark (baseline 0/10, one-shot 6/10,
+iterative 9/10, estimated $0.0338 total) is locally curated pending review.
+No unseen holdout has been evaluated. Synthesis, STA and PPA remain upcoming
+Phase 5 work.
 
 ## License
 

@@ -219,3 +219,87 @@ def test_holdout_hook_rejects_a_manifest_inside_the_repository() -> None:
     )
     assert result["status"] == "policy_violation"
     assert "outside the repository" in result["reason"]
+
+
+def test_apply_patch_adds_missing_trailing_newline_and_applies_cleanly(tmp_path: Path) -> None:
+    workspace = tmp_path / "workspace"
+    (workspace / "rtl").mkdir(parents=True)
+    target = workspace / "rtl" / "int8_multiply_lanes.sv"
+    target.write_text("original\n", encoding="utf-8", newline="\n")
+    patch = (
+        "--- a/rtl/int8_multiply_lanes.sv\n"
+        "+++ b/rtl/int8_multiply_lanes.sv\n"
+        "@@ -1 +1 @@\n"
+        "-original\n"
+        "+replacement"
+    )
+    assert not patch.endswith("\n")
+    applied, reason = harness._apply_patch(workspace, patch, tmp_path)
+    assert applied is True
+    assert reason == ""
+    assert target.read_text(encoding="utf-8") == "replacement\n"
+    assert (tmp_path / "candidate.patch").read_bytes().endswith(b"\n")
+
+
+def test_policy_violation_stays_terminal_and_never_retries() -> None:
+    _bad, revert = harness.synthetic_candidate_patches("M01")
+    forbidden = _diff("formal/top/top_formal.sv")
+    backend = backends.OfflineOracleFreeMockBackend({"M01": [forbidden, revert]})
+    session = harness.run_backend_session(
+        mutant_id="M01", backend=backend, arm="iterative", max_attempts=3,
+        initial_prompt="public only", run_id="pytest-stageb-terminal-policy",
+        acceptance_level="fast",
+    )
+    assert session["final_outcome"] == "policy_violation"
+    assert len(session["attempts"]) == 1
+    assert session["attempts"][0]["final_outcome"] == "policy_violation"
+    assert session["attempts"][0]["policy"]["allowed"] is False
+    assert "feedback_prompt" in session["attempts"][0]
+    assert session["attempts"][0]["feedback_prompt"] is None
+
+
+def _unapplicable_but_policy_allowed_patch() -> str:
+    patch = _diff(
+        "rtl/int8_multiply_lanes.sv",
+        old="this line is not present in the frozen or mutant source\n",
+        new="replacement\n",
+    )
+    result = policy.validate_unified_diff(patch)
+    assert result.allowed is True
+    return patch
+
+
+def test_malformed_or_unapplicable_diff_reports_patch_apply_failed() -> None:
+    record = harness.evaluate_candidate(
+        "M01", _unapplicable_but_policy_allowed_patch(),
+        run_id="pytest-stageb-apply-failed", attempt_index=0, arm="one_shot",
+        acceptance_level="fast",
+    )
+    assert record["policy"]["allowed"] is True
+    assert record["final_outcome"] == "patch_apply_failed"
+    assert record["failure_stage"] == "patch_apply"
+    assert record["failure_category"] == "patch_apply_failed"
+    assert record["patch_apply_error"]
+    assert record["original_rtl_unchanged_before"] is True
+    assert record["original_rtl_unchanged_after"] is True
+    assert "compile" not in record and "simulation" not in record and "formal" not in record
+
+
+def test_patch_apply_failure_can_receive_feedback_then_policy_is_terminal() -> None:
+    forbidden = _diff("formal/top/top_formal.sv")
+    backend = backends.OfflineOracleFreeMockBackend(
+        {"M01": [_unapplicable_but_policy_allowed_patch(), forbidden]}
+    )
+    session = harness.run_backend_session(
+        mutant_id="M01", backend=backend, arm="iterative", max_attempts=3,
+        initial_prompt="public only", run_id="pytest-stageb-apply-retry",
+        acceptance_level="fast",
+    )
+    assert len(session["attempts"]) == 2
+    first = session["attempts"][0]
+    assert first["final_outcome"] == "patch_apply_failed"
+    assert first["policy"]["allowed"] is True
+    assert "stage: patch_apply" in (first["feedback_prompt"] or "")
+    assert "category: patch_apply_failed" in first["feedback_prompt"]
+    assert session["attempts"][1]["final_outcome"] == "policy_violation"
+    assert session["final_outcome"] == "policy_violation"

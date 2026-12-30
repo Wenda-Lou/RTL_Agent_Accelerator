@@ -1,8 +1,8 @@
 """Structured, sanitized diagnostic prompts for the repair loop.
 
-The formatter is deliberately allow-listed: compile summaries, simulation
-mismatch messages and Sby assertion summaries only. It never accepts raw
-holdout data or arbitrary verifier logs.
+The formatter is deliberately allow-listed: patch-application errors, compile
+summaries, simulation mismatch messages and Sby assertion summaries only.
+It never accepts raw holdout data or arbitrary verifier logs.
 """
 from __future__ import annotations
 
@@ -14,7 +14,7 @@ from pathlib import Path
 from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
-ALLOWED_STAGES = frozenset({"compile", "simulation", "formal"})
+ALLOWED_STAGES = frozenset({"patch_apply", "compile", "simulation", "formal"})
 SECRET_ENV_MARKERS = ("API_KEY", "TOKEN", "SECRET", "PASSWORD", "CREDENTIAL")
 _WIN_PATH = re.compile(r"(?i)\b[A-Za-z]:[\\/][^\s'\"<>|]+")
 _POSIX_HOME = re.compile(r"(?<![\w.])(?:/(?:home|Users|root))/[^\s'\"<>|]+")
