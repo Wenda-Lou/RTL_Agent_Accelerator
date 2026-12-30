@@ -3,7 +3,7 @@
 # Nangate45 units: 1 ns, 1 fF (capacitive_load_unit is (1,ff)).
 create_clock -name clk -period @@PERIOD_NS@@ [get_ports clk]
 set_clock_uncertainty @@UNCERTAINTY_NS@@ [get_clocks clk]
-set_input_delay @@INPUT_DELAY_NS@@ -clock clk [remove_from_collection [all_inputs] [get_ports clk]]
+set_input_delay @@INPUT_DELAY_NS@@ -clock clk [all_inputs -no_clocks]
 set_output_delay @@OUTPUT_DELAY_NS@@ -clock clk [all_outputs]
-set_input_transition 0.05 [remove_from_collection [all_inputs] [get_ports clk]]
+set_input_transition 0.05 [all_inputs -no_clocks]
 set_load 50.0 [all_outputs]
