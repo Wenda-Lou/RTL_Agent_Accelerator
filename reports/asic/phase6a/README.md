@@ -65,8 +65,9 @@ buffer/clock, tap/decap/filler breakdown and full per-corner timing.
   breakdown, timing by corner, signoff statuses and comparisons.
 - `SHA256SUMS.txt`: SHA-256 manifest of every file in this directory except
   itself; paths are relative to this directory.
-- `evidence/sky130A/` and `evidence/ihp-sg13g2/`: the exact official
-  `final/metrics.csv` and `phase6a_stats.txt` copies, derived netlist
+- `evidence/sky130A/` and `evidence/ihp-sg13g2/`: the official
+  `final/metrics.csv` and `phase6a_stats.txt` values (line endings normalized
+  to LF for the repository), derived netlist
   `cell_types.csv`, a sanitized configuration summary, and `gds_digest.json`.
 
 No GDS, DEF, or other giant raw binaries are committed here. Their exact GDS

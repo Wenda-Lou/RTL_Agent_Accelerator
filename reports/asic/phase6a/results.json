@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "stage": "Phase 6A Stage B",
-  "generated_utc": "2026-12-31T00:08:39+00:00",
+  "generated_utc": "2026-12-31T00:11:19+00:00",
   "baseline_commit": "2aa7a0680d2f9969a81b171718a930be9e9934ed",
   "stage_a_review_verdict": "CONDITIONAL PASS (RV-6A-01, RV-6A-02, RV-6A-03)",
   "candidate": {
@@ -592,8 +592,9 @@
         "gds_sha256": "8a09e28198ff88d2c28c43bcdb34e85bc39355ec594737787e86f92a7d8ba50c",
         "final_netlist": "runs/wokwi/final/nl/tt_um_wenda_siliconpilot.nl.v",
         "final_netlist_sha256": "e7ac4dffcefc35d9d7cededc35a779e102aab235f7f1b3cb44a436f7bc0073c9",
-        "final_metrics_csv_sha256": "f129d7f536018b60af354ab7ea2323ba22d8e8acf8609896c53ae89cdbdf02e5",
-        "final_metrics_json_sha256": "aec9dc0adc26ffe7a9e5ef4460b957fb6c9b6d07743149c83eb8161f8bd30e32"
+        "final_metrics_csv_sha256": "3e69dd18ba51135bc1c3f3cd6d5a2eee818c5a92e2b0597c4968bb70d101270e",
+        "final_metrics_json_sha256": "aec9dc0adc26ffe7a9e5ef4460b957fb6c9b6d07743149c83eb8161f8bd30e32",
+        "original_artifact_metrics_csv_sha256": "f129d7f536018b60af354ab7ea2323ba22d8e8acf8609896c53ae89cdbdf02e5"
       }
     },
     "ihp-sg13g2": {
@@ -921,8 +922,9 @@
         "gds_sha256": "1111bcdc1e5aa361dc3494b96b37a883d0d76e32678dfca0a11a857f1add47e9",
         "final_netlist": "runs/wokwi/final/nl/tt_um_wenda_siliconpilot.nl.v",
         "final_netlist_sha256": "f5d2370c7b7c50bd8669ae9b261b6c469691f3aa03c6577429b7c0772b58c988",
-        "final_metrics_csv_sha256": "f80b7d6259dc79b9b6bbcaac363ba54c605f7dcb7e5058b3cc79671f60aaa844",
-        "final_metrics_json_sha256": "faa176db3f0f234d32d2c57e8c938f3013bb26547db1692a936ab251d1263ccf"
+        "final_metrics_csv_sha256": "f12cd34683805ffd836b979e991a60e04e3b90a4ac153c46b4923174cf57029b",
+        "final_metrics_json_sha256": "faa176db3f0f234d32d2c57e8c938f3013bb26547db1692a936ab251d1263ccf",
+        "original_artifact_metrics_csv_sha256": "f80b7d6259dc79b9b6bbcaac363ba54c605f7dcb7e5058b3cc79671f60aaa844"
       }
     }
   },
