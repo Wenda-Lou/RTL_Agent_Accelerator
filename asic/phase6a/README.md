@@ -51,3 +51,13 @@ remain invalid until `ena` returns.
 - Stage A's corrected-NAND2-overhead remeasurement is **4,723.000 GE / 235 FF**
   at `FIFO_DEPTH=4` (was 4,716.000 GE before the `ena` ready/valid qualifier
   was added). Core cross-check remains exact.
+
+## Stage B result
+
+The official-flow runs B-01 (SKY130 HD 1x2) and B-02 (IHP SG13G2 1x2)
+completed at 20 ns, with success conclusions and GDS generation. The detailed
+head-to-head, signoff status, cell breakdown, proxy comparison, and final
+D-09/D-10 recommendations are in
+[`docs/PHASE6A_FEASIBILITY_REPORT.md`](../../docs/PHASE6A_FEASIBILITY_REPORT.md)
+and the fail-closed curated record is
+[`reports/asic/phase6a/results.json`](../../reports/asic/phase6a/results.json).

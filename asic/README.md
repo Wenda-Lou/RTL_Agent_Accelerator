@@ -11,7 +11,7 @@ must remain byte-identical.
 - `.github/workflows/asic-feasibility.yml` is an **opt-in** workflow for
   official Tiny Tapeout / LibreLane hardening. It is the only workflow that
   launches ASIC P&R runs.
-- Curated Stage B results, when present, live under
+- Curated Stage B results live under
   [`reports/asic/phase6a/`](../reports/asic/phase6a/); the human report is
   [`docs/PHASE6A_FEASIBILITY_REPORT.md`](../docs/PHASE6A_FEASIBILITY_REPORT.md).
 

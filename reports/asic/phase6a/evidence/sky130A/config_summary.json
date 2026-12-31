@@ -1,0 +1,32 @@
+{
+  "CLOCK_PERIOD": 20,
+  "CLOCK_PORT": "clk",
+  "PL_TARGET_DENSITY_PCT": 60,
+  "STA_CORNERS": [
+    "nom_tt_025C_1v80",
+    "nom_ss_100C_1v60",
+    "nom_ff_n40C_1v95",
+    "min_tt_025C_1v80",
+    "min_ss_100C_1v60",
+    "min_ff_n40C_1v95",
+    "max_tt_025C_1v80",
+    "max_ss_100C_1v60",
+    "max_ff_n40C_1v95"
+  ],
+  "DIE_AREA": [
+    0,
+    0,
+    161,
+    225.76
+  ],
+  "FP_SIZING": "absolute",
+  "DEFAULT_CORNER": "nom_tt_025C_1v80",
+  "TOP_MARGIN_MULT": 1,
+  "BOTTOM_MARGIN_MULT": 1,
+  "LEFT_MARGIN_MULT": 6,
+  "RIGHT_MARGIN_MULT": 6,
+  "MAX_TRANSITION_CONSTRAINT": 0.75,
+  "MAX_FANOUT_CONSTRAINT": 10,
+  "MAX_CAPACITANCE_CONSTRAINT": 0.2,
+  "RUN_KLAYOUT_DRC": false
+}

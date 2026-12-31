@@ -1,0 +1,26 @@
+{
+  "CLOCK_PERIOD": 20,
+  "CLOCK_PORT": "clk",
+  "PL_TARGET_DENSITY_PCT": 60,
+  "STA_CORNERS": [
+    "nom_fast_1p32V_m40C",
+    "nom_slow_1p08V_125C",
+    "nom_typ_1p20V_25C"
+  ],
+  "DIE_AREA": [
+    0,
+    0,
+    202.08,
+    313.74
+  ],
+  "FP_SIZING": "absolute",
+  "DEFAULT_CORNER": "nom_typ_1p20V_25C",
+  "TOP_MARGIN_MULT": 1,
+  "BOTTOM_MARGIN_MULT": 1,
+  "LEFT_MARGIN_MULT": 6,
+  "RIGHT_MARGIN_MULT": 6,
+  "MAX_TRANSITION_CONSTRAINT": null,
+  "MAX_FANOUT_CONSTRAINT": 10,
+  "MAX_CAPACITANCE_CONSTRAINT": null,
+  "RUN_KLAYOUT_DRC": false
+}

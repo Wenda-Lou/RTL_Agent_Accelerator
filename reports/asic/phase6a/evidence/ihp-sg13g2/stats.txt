@@ -1,0 +1,5 @@
+# Routing stats
+
+| Utilisation (%) | Wire length (um) |
+|-------------|------------------|
+| 76.935 % | 100757 |

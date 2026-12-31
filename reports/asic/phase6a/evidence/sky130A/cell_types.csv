@@ -1,0 +1,129 @@
+cell_type,count,official_category
+sky130_fd_sc_hd__fill_1,583,Fill
+sky130_fd_sc_hd__tapvpwrvgnd_1,456,Tap
+sky130_fd_sc_hd__decap_3,402,Fill
+sky130_fd_sc_hd__fill_2,300,Fill
+sky130_fd_sc_hd__decap_12,242,Fill
+sky130_fd_sc_hd__decap_4,226,Fill
+sky130_fd_sc_hd__edfxtp_1,218,Flip Flops
+sky130_fd_sc_hd__decap_8,208,Fill
+sky130_fd_sc_hd__nand2_1,190,NAND
+sky130_fd_sc_hd__xnor2_1,180,NOR
+sky130_fd_sc_hd__decap_6,174,Fill
+sky130_fd_sc_hd__a21oi_1,162,Combo Logic
+sky130_fd_sc_hd__nor2_1,155,NOR
+sky130_fd_sc_hd__o21ai_0,107,Combo Logic
+sky130_fd_sc_hd__buf_1,96,Buffer
+sky130_fd_sc_hd__buf_2,69,Buffer
+sky130_fd_sc_hd__maj3_1,69,Misc
+sky130_fd_sc_hd__xor2_1,68,OR
+sky130_fd_sc_hd__inv_1,60,Inverter
+sky130_fd_sc_hd__clkdlybuf4s25_1,49,Clock
+sky130_fd_sc_hd__and2_1,47,AND
+sky130_fd_sc_hd__a21o_1,46,Combo Logic
+sky130_fd_sc_hd__nand3_1,40,NAND
+sky130_fd_sc_hd__clkbuf_2,39,Buffer
+sky130_fd_sc_hd__nand2b_1,38,NAND
+sky130_fd_sc_hd__a31oi_1,32,Combo Logic
+sky130_fd_sc_hd__clkbuf_1,32,Buffer
+sky130_fd_sc_hd__clkbuf_16,29,Buffer
+sky130_fd_sc_hd__nor2b_1,29,Combo Logic
+sky130_fd_sc_hd__nor3_1,26,NOR
+sky130_fd_sc_hd__mux2i_1,24,Multiplexer
+sky130_fd_sc_hd__o211ai_1,24,Combo Logic
+sky130_fd_sc_hd__a221o_1,22,Combo Logic
+sky130_fd_sc_hd__dlygate4sd3_1,22,Misc
+sky130_fd_sc_hd__a211oi_1,21,Combo Logic
+sky130_fd_sc_hd__nand3b_1,20,Combo Logic
+sky130_fd_sc_hd__or2_2,20,OR
+sky130_fd_sc_hd__o21a_1,19,Combo Logic
+sky130_fd_sc_hd__and3_1,18,AND
+sky130_fd_sc_hd__mux4_2,18,Multiplexer
+sky130_fd_sc_hd__o22ai_1,18,Combo Logic
+sky130_fd_sc_hd__a22oi_1,17,Combo Logic
+sky130_fd_sc_hd__dfxtp_1,17,Flip Flops
+sky130_fd_sc_hd__mux2_2,17,Multiplexer
+sky130_fd_sc_hd__a221oi_1,16,Combo Logic
+sky130_fd_sc_hd__a32o_1,14,Combo Logic
+sky130_fd_sc_hd__o221ai_1,14,Combo Logic
+sky130_fd_sc_hd__xnor2_2,14,NOR
+sky130_fd_sc_hd__xnor3_1,14,NOR
+sky130_fd_sc_hd__xor3_1,14,OR
+sky130_fd_sc_hd__clkbuf_4,13,Buffer
+sky130_fd_sc_hd__clkdlybuf4s50_1,13,Clock
+sky130_fd_sc_hd__nor2_2,13,NOR
+sky130_fd_sc_hd__a32oi_1,12,Combo Logic
+sky130_fd_sc_hd__buf_4,12,Buffer
+sky130_fd_sc_hd__o31ai_1,12,Combo Logic
+sky130_fd_sc_hd__conb_1,10,Misc
+sky130_fd_sc_hd__o21ai_1,10,Combo Logic
+sky130_fd_sc_hd__or3_1,8,OR
+sky130_fd_sc_hd__o221a_2,7,Combo Logic
+sky130_fd_sc_hd__o2bb2ai_1,7,Combo Logic
+sky130_fd_sc_hd__o311ai_0,7,Combo Logic
+sky130_fd_sc_hd__a211o_1,6,Combo Logic
+sky130_fd_sc_hd__a311oi_1,6,Combo Logic
+sky130_fd_sc_hd__maj3_2,6,Misc
+sky130_fd_sc_hd__nand4_1,6,NAND
+sky130_fd_sc_hd__a21boi_0,5,AND
+sky130_fd_sc_hd__nor3_2,5,NOR
+sky130_fd_sc_hd__nor4_1,5,NOR
+sky130_fd_sc_hd__o21bai_1,5,Combo Logic
+sky130_fd_sc_hd__or4b_1,5,Combo Logic
+sky130_fd_sc_hd__a211oi_2,4,Combo Logic
+sky130_fd_sc_hd__nor3b_1,4,Combo Logic
+sky130_fd_sc_hd__o211a_1,4,Combo Logic
+sky130_fd_sc_hd__xor2_2,4,OR
+sky130_fd_sc_hd__a21bo_2,3,Combo Logic
+sky130_fd_sc_hd__a22o_1,3,Combo Logic
+sky130_fd_sc_hd__and3b_1,3,Combo Logic
+sky130_fd_sc_hd__buf_6,3,Buffer
+sky130_fd_sc_hd__inv_2,3,Inverter
+sky130_fd_sc_hd__nand4b_1,3,Combo Logic
+sky130_fd_sc_hd__o311a_1,3,Combo Logic
+sky130_fd_sc_hd__o31a_1,3,Combo Logic
+sky130_fd_sc_hd__a221oi_2,2,Combo Logic
+sky130_fd_sc_hd__a222oi_1,2,Combo Logic
+sky130_fd_sc_hd__a2bb2oi_1,2,Combo Logic
+sky130_fd_sc_hd__a311oi_2,2,Combo Logic
+sky130_fd_sc_hd__a41oi_1,2,Combo Logic
+sky130_fd_sc_hd__diode_2,2,Diode
+sky130_fd_sc_hd__nand2_2,2,NAND
+sky130_fd_sc_hd__o211ai_2,2,Combo Logic
+sky130_fd_sc_hd__o221ai_2,2,Combo Logic
+sky130_fd_sc_hd__o311ai_1,2,Combo Logic
+sky130_fd_sc_hd__o32ai_1,2,Combo Logic
+sky130_fd_sc_hd__o41ai_1,2,Combo Logic
+sky130_fd_sc_hd__or3b_1,2,Combo Logic
+sky130_fd_sc_hd__xnor2_4,2,NOR
+sky130_fd_sc_hd__a211oi_4,1,Combo Logic
+sky130_fd_sc_hd__a21bo_1,1,Combo Logic
+sky130_fd_sc_hd__a21boi_1,1,AND
+sky130_fd_sc_hd__a21o_4,1,Combo Logic
+sky130_fd_sc_hd__a21oi_2,1,Combo Logic
+sky130_fd_sc_hd__a22o_4,1,Combo Logic
+sky130_fd_sc_hd__a311o_1,1,Combo Logic
+sky130_fd_sc_hd__a31oi_2,1,Combo Logic
+sky130_fd_sc_hd__a31oi_4,1,Combo Logic
+sky130_fd_sc_hd__and4_1,1,AND
+sky130_fd_sc_hd__clkinvlp_4,1,Clock
+sky130_fd_sc_hd__mux2i_2,1,Multiplexer
+sky130_fd_sc_hd__mux2i_4,1,Multiplexer
+sky130_fd_sc_hd__nor2b_2,1,Combo Logic
+sky130_fd_sc_hd__nor3_4,1,NOR
+sky130_fd_sc_hd__nor3b_4,1,Combo Logic
+sky130_fd_sc_hd__nor4_4,1,NOR
+sky130_fd_sc_hd__nor4b_1,1,Combo Logic
+sky130_fd_sc_hd__o2111a_1,1,Combo Logic
+sky130_fd_sc_hd__o211a_2,1,Combo Logic
+sky130_fd_sc_hd__o21ai_2,1,Combo Logic
+sky130_fd_sc_hd__o21ba_2,1,Combo Logic
+sky130_fd_sc_hd__o22a_1,1,Combo Logic
+sky130_fd_sc_hd__o2bb2a_1,1,Combo Logic
+sky130_fd_sc_hd__o31ai_2,1,Combo Logic
+sky130_fd_sc_hd__o32a_1,1,Combo Logic
+sky130_fd_sc_hd__o41ai_2,1,Combo Logic
+sky130_fd_sc_hd__or2_0,1,OR
+sky130_fd_sc_hd__or2_1,1,OR
+sky130_fd_sc_hd__or4_1,1,OR
+sky130_fd_sc_hd__or4_4,1,OR

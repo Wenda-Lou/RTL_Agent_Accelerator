@@ -1,16 +1,10 @@
 name: Phase 6A ASIC feasibility (opt-in LibreLane)
 
-# Stage B in-progress trigger: workflow_dispatch does not offer a brand-new
-# workflow on a feature branch until it exists on the default branch, so this
-# temporary feature-branch push trigger lets the reviewed B-01/B-02 runs start.
-# The final Stage B commit restores this to workflow_dispatch only.
+# Opt-in only. The Stage B evidence runs were executed under the temporary
+# branch-scoped push trigger recorded in docs/PHASE6A_FEASIBILITY_REPORT.md
+# (workflow run 52863922116 on commit 429bf4b5). This final workflow is
+# manual-dispatch-only so future pushes do not launch 90-minute hardening jobs.
 on:
-  push:
-    branches:
-      - phase6a-asic-feasibility
-    paths:
-      - .github/workflows/asic-feasibility.yml
-      - asic/phase6a/**
   workflow_dispatch:
 
 permissions:

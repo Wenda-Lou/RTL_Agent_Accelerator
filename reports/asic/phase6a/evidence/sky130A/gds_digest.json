@@ -1,0 +1,7 @@
+{
+  "file": "tt_um_wenda_siliconpilot.gds",
+  "bytes": 4857540,
+  "sha256": "8a09e28198ff88d2c28c43bcdb34e85bc39355ec594737787e86f92a7d8ba50c",
+  "committed_to_git": false,
+  "note": "Digest of the real downloaded GitHub Actions artifact GDS; the binary is retained only under ignored reports/generated/."
+}

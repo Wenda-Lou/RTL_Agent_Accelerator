@@ -1,0 +1,47 @@
+cell_type,count,official_category
+sg13g2_fill_1,772,Fill
+sg13g2_fill_2,680,Fill
+sg13g2_buf_1,464,Buffer
+sg13g2_decap_8,436,Fill
+sg13g2_o21ai_1,305,Combo Logic
+sg13g2_decap_4,299,Fill
+sg13g2_nand2_1,287,NAND
+sg13g2_nor2_1,287,NOR
+sg13g2_dlygate4sd3_1,281,Misc
+sg13g2_xnor2_1,247,NOR
+sg13g2_tiehi,241,Misc
+sg13g2_dfrbpq_1,235,Flip Flops
+sg13g2_a21oi_1,228,Combo Logic
+sg13g2_mux2_1,163,Multiplexer
+sg13g2_a221oi_1,117,Combo Logic
+sg13g2_inv_1,94,Inverter
+sg13g2_nand3_1,88,NAND
+sg13g2_xor2_1,72,OR
+sg13g2_and2_1,62,AND
+sg13g2_buf_2,57,Buffer
+sg13g2_a21o_1,55,Combo Logic
+sg13g2_nand2b_1,52,NAND
+sg13g2_a22oi_1,49,Combo Logic
+sg13g2_buf_8,45,Buffer
+sg13g2_nor3_1,45,NOR
+sg13g2_or2_1,45,OR
+sg13g2_nor2b_1,42,NOR
+sg13g2_nand3b_1,25,NAND
+sg13g2_buf_4,21,Buffer
+sg13g2_mux4_1,18,Multiplexer
+sg13g2_nand4_1,15,NAND
+sg13g2_or3_1,10,OR
+sg13g2_or4_1,10,OR
+sg13g2_buf_16,9,Buffer
+sg13g2_nor4_1,9,NOR
+sg13g2_and3_1,6,AND
+sg13g2_and4_1,5,AND
+sg13g2_nor2_2,5,NOR
+sg13g2_a21oi_2,4,Combo Logic
+sg13g2_tielo,4,Misc
+sg13g2_inv_2,2,Inverter
+sg13g2_nand2_2,2,NAND
+sg13g2_nor3_2,2,NOR
+sg13g2_nor4_2,2,NOR
+sg13g2_and3_2,1,AND
+sg13g2_inv_4,1,Inverter
