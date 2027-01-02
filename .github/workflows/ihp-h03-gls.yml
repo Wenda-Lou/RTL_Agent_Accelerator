@@ -82,6 +82,13 @@ jobs:
             --inputs-dir "$GLS_ROOT/inputs" \
             --artifact-id "$H03_ARTIFACT_ID"
 
+      - name: Fetch pinned cp314 Python wheelhouse for the pinned container
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 scripts/fetch_h03_gls_wheels.py \
+            --out-dir "$GLS_ROOT/inputs/bootstrap/wheels"
+
       - name: Upload verified GLS input bundle
         uses: actions/upload-artifact@v7
         with:
@@ -120,9 +127,10 @@ jobs:
             --entrypoint /bin/sh \
             "$TOOL_IMAGE" -c '
               set -eu
-              python3 -m pip install --no-cache-dir --disable-pip-version-check cocotb==2.1.0
               iverilog -V | head -n 2
-              python3 scripts/run_phase6c_h03_gls.py run \
+              sh scripts/h03_gls_container_entry.sh \
+                reports/generated/h03_gls/inputs/bootstrap/wheels \
+                run \
                 --mode zero-delay \
                 --suite all \
                 --inputs-dir reports/generated/h03_gls/inputs \
@@ -195,9 +203,10 @@ jobs:
             --entrypoint /bin/sh \
             "$TOOL_IMAGE" -c '
               set -eu
-              python3 -m pip install --no-cache-dir --disable-pip-version-check cocotb==2.1.0
               iverilog -V | head -n 2
-              python3 scripts/run_phase6c_h03_gls.py run \
+              sh scripts/h03_gls_container_entry.sh \
+                reports/generated/h03_gls/inputs/bootstrap/wheels \
+                run \
                 --mode sdf \
                 --suite full \
                 --corner "$1" \
