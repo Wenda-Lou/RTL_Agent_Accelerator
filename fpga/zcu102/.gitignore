@@ -1,0 +1,8 @@
+# Generated Vivado project and large binary outputs (reproduce via build_zcu102_bit_xsa.tcl)
+vivado_proj/
+out/*.bit
+out/*.xsa
+*.jou
+*.log
+*.str
+.Xil/
