@@ -4,14 +4,6 @@ name: Post-route OpenSTA stress sweep (opt-in)
 # Reuses already-hardened Stage B artifacts (no LibreLane P&R re-run; does not
 # consume the remaining hardening run budget).
 on:
-  # TEMPORARY bootstrap trigger (branch-scoped); removed after the sweep run.
-  push:
-    branches:
-      - phase6a-sta-stress-sweep
-    paths:
-      - .github/workflows/postroute-stress-sweep.yml
-      - scripts/run_postroute_stress_sweep.py
-      - scripts/sta_stress_sweep.tcl
   workflow_dispatch:
     inputs:
       stageb_run_id:
