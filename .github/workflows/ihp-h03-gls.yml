@@ -1,0 +1,237 @@
+name: Phase 6C IHP H-03 post-route GLS (opt-in)
+
+# Gate-level simulation of the frozen H-03 post-route netlist. No LibreLane
+# hardening or P&R is run by this workflow.
+#
+# TEMPORARY: the branch-scoped push trigger below exists only so the new
+# workflow can be executed while it is not yet on the default branch. It is
+# removed before the final commit; the finished workflow is dispatch-only.
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - phase6c-ihp-h03-gls
+    paths:
+      - .github/workflows/ihp-h03-gls.yml
+      - asic/verification/gls/**
+      - scripts/run_phase6c_h03_gls.py
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: phase6c-ihp-h03-gls
+  cancel-in-progress: false
+
+env:
+  H03_RUN_ID: "53237875009"
+  H03_ARTIFACT_ID: "18441940908"
+  H03_ARTIFACT_NAME: phase6a-B-02-ihp-sg13g2-raw
+  IHP_PDK_COMMIT: e73adb4045731ddec21634146d536380057f6a26
+  TOOL_IMAGE: ghcr.io/librelane/librelane:3.1.0@sha256:7ef59cbef9f3285e519f94ae394147614e0cdf10c65f0b9635d98be2860e0830
+  GLS_ROOT: reports/generated/h03_gls
+  PYTHONDONTWRITEBYTECODE: "1"
+
+jobs:
+  prepare:
+    name: Verify H-03 artifact and fetch pinned IHP models
+    runs-on: ubuntu-26.04
+    timeout-minutes: 30
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Download H-03 raw artifact from run ${{ env.H03_RUN_ID }}
+        uses: actions/download-artifact@v8
+        with:
+          run-id: ${{ env.H03_RUN_ID }}
+          github-token: ${{ github.token }}
+          name: ${{ env.H03_ARTIFACT_NAME }}
+          path: ${{ env.GLS_ROOT }}/artifact
+
+      - name: Fetch pinned IHP SG13G2 Verilog models via ciel (LibreLane container)
+        shell: bash
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p pdk_root
+          docker run --rm \
+            --user "$(id -u):$(id -g)" \
+            -e HOME=/tmp \
+            -e GITHUB_TOKEN \
+            -e IHP_PDK_COMMIT \
+            -v "$PWD:/work" \
+            -w /work \
+            --entrypoint /bin/sh \
+            "$TOOL_IMAGE" -c '
+              set -eu
+              ciel enable --pdk-family ihp-sg13 --pdk-root "$PWD/pdk_root" "$IHP_PDK_COMMIT"
+            '
+
+      - name: Verify provenance and stage GLS inputs
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 scripts/run_phase6c_h03_gls.py prepare \
+            --artifact-dir "$GLS_ROOT/artifact" \
+            --pdk-root "$PWD/pdk_root/ciel/ihp-sg13/versions/${IHP_PDK_COMMIT}" \
+            --inputs-dir "$GLS_ROOT/inputs" \
+            --artifact-id "$H03_ARTIFACT_ID"
+
+      - name: Upload verified GLS input bundle
+        uses: actions/upload-artifact@v7
+        with:
+          name: h03-gls-inputs
+          path: ${{ env.GLS_ROOT }}/inputs/
+          if-no-files-found: error
+          retention-days: 30
+
+  zero-delay:
+    name: Zero-delay functional GLS (-gno-specify)
+    needs: prepare
+    runs-on: ubuntu-26.04
+    timeout-minutes: 90
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Download verified GLS input bundle
+        uses: actions/download-artifact@v8
+        with:
+          name: h03-gls-inputs
+          path: ${{ env.GLS_ROOT }}/inputs
+
+      - name: Run zero-delay smoke then full suite (LibreLane container)
+        shell: bash
+        run: |
+          set -euo pipefail
+          docker run --rm \
+            --user 0:0 \
+            -e HOME=/tmp \
+            -e PYTHONDONTWRITEBYTECODE=1 \
+            -v "$PWD:/work" \
+            -w /work \
+            --entrypoint /bin/sh \
+            "$TOOL_IMAGE" -c '
+              set -eu
+              python3 -m pip install --no-cache-dir --disable-pip-version-check cocotb==2.1.0
+              iverilog -V | head -n 2
+              python3 scripts/run_phase6c_h03_gls.py run \
+                --mode zero-delay \
+                --suite all \
+                --inputs-dir reports/generated/h03_gls/inputs \
+                --out-dir reports/generated/h03_gls/runs/zero_delay
+            '
+
+      - name: Print GLS summary
+        if: always()
+        shell: bash
+        run: |
+          if [ -f "$GLS_ROOT/runs/zero_delay/summary.json" ]; then
+            python3 - <<'PY'
+          import json
+          from pathlib import Path
+          p = Path("reports/generated/h03_gls/runs/zero_delay/summary.json")
+          d = json.loads(p.read_text(encoding="utf-8"))
+          print("status:", d["status"])
+          print("mode:", d["mode"], "suite:", d["suite"])
+          print("build_args:", d["build"]["build_args"])
+          print("sdf:", json.dumps(d["sdf"], sort_keys=True))
+          print("diagnostics:", json.dumps(d["diagnostics"], sort_keys=True))
+          print("errors:", json.dumps(d["errors"], indent=2))
+          PY
+          fi
+
+      - name: Upload zero-delay GLS results
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: h03-gls-zero-delay
+          path: ${{ env.GLS_ROOT }}/runs/zero_delay/
+          if-no-files-found: warn
+          retention-days: 30
+
+  sdf:
+    name: SDF timing GLS / ${{ matrix.corner }}
+    needs: [prepare, zero-delay]
+    runs-on: ubuntu-26.04
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        corner:
+          - nom_fast_1p32V_m40C
+          - nom_typ_1p20V_25C
+          - nom_slow_1p08V_125C
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Download verified GLS input bundle
+        uses: actions/download-artifact@v8
+        with:
+          name: h03-gls-inputs
+          path: ${{ env.GLS_ROOT }}/inputs
+
+      - name: Run SDF-annotated full GLS (LibreLane container)
+        shell: bash
+        run: |
+          set -euo pipefail
+          docker run --rm \
+            --user 0:0 \
+            -e HOME=/tmp \
+            -e PYTHONDONTWRITEBYTECODE=1 \
+            -v "$PWD:/work" \
+            -w /work \
+            --entrypoint /bin/sh \
+            "$TOOL_IMAGE" -c '
+              set -eu
+              python3 -m pip install --no-cache-dir --disable-pip-version-check cocotb==2.1.0
+              iverilog -V | head -n 2
+              python3 scripts/run_phase6c_h03_gls.py run \
+                --mode sdf \
+                --suite full \
+                --corner "$1" \
+                --inputs-dir reports/generated/h03_gls/inputs \
+                --out-dir "reports/generated/h03_gls/runs/sdf/$1"
+            ' sh "${{ matrix.corner }}"
+
+      - name: Print SDF GLS summary
+        if: always()
+        shell: bash
+        env:
+          CORNER: ${{ matrix.corner }}
+        run: |
+          if [ -f "$GLS_ROOT/runs/sdf/$CORNER/summary.json" ]; then
+            python3 - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+          p = Path("reports/generated/h03_gls/runs/sdf") / os.environ["CORNER"] / "summary.json"
+          d = json.loads(p.read_text(encoding="utf-8"))
+          print("status:", d["status"])
+          print("mode:", d["mode"], "corner:", d["corner"], "suite:", d["suite"])
+          print("build_args:", d["build"]["build_args"])
+          print("sdf:", json.dumps(d["sdf"], sort_keys=True))
+          print("diagnostics:", json.dumps(d["diagnostics"], sort_keys=True))
+          print("errors:", json.dumps(d["errors"], indent=2))
+          PY
+          fi
+
+      - name: Upload SDF GLS results
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: h03-gls-sdf-${{ matrix.corner }}
+          path: ${{ env.GLS_ROOT }}/runs/sdf/${{ matrix.corner }}/
+          if-no-files-found: warn
+          retention-days: 30
