@@ -291,6 +291,15 @@ evaluated. Phase 5 is complete for the MVP: real mapped area and real OpenSTA
 five phases culminate in annotated tag `v1.0.0-mvp`. No physical signoff,
 power, or independent holdout claim is made.
 
+Phase 6A subsequently closed: independent review returned UNCONDITIONAL PASS,
+and the owner approved and froze **D-09-A4** (Variant A pure synchronous byte
+bridge, no BIST, `ena`-qualified ready/valid, X-safe output mask,
+`FIFO_DEPTH=4`, six-frame serial-host saturation limit recorded). **D-10
+remains open** (the IHP SG13G2 1x2 / SKY130 HD 1x2 20 ns / 50 MHz
+recommendations are not frozen). Phase 6B wrapper DV and formal work proceeds
+on `phase6b-wrapper-dv-formal`; see
+[docs/PHASE6A_FEASIBILITY_REPORT.md](docs/PHASE6A_FEASIBILITY_REPORT.md).
+
 ## License
 
 MIT License — Copyright (c) 2026 Wenda Lou. See [LICENSE](LICENSE).

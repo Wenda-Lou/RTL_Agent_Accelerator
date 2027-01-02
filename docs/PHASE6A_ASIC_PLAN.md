@@ -9,7 +9,12 @@ and B-02 (IHP SG13G2 1x2) completed; 2 of 7 hardening runs used.
 **Branch:** started at `2aa7a0680d2f9969a81b171718a930be9e9934ed`. Stage A made no commit;
 Stage B is authorized to commit and push only to `origin/phase6a-asic-feasibility`.
 `main` and tags remain at the frozen baseline.  
-**Decision status:** D-09 and D-10 remain **open** until owner sign-off after Stage B.
+**Decision status (closure):** **D-09 is APPROVED and FROZEN as `D-09-A4`**
+(Variant A, no BIST, `ena`-qualified ready/valid, X-safe mask,
+`FIFO_DEPTH=4`, six-frame serial-host saturation limit recorded). **D-10
+remains OPEN**; the IHP SG13G2 1x2 / SKY130 HD 1x2 20 ns recommendations are
+un-frozen Phase 6A recommendations. See
+[PHASE6A_FEASIBILITY_REPORT.md](PHASE6A_FEASIBILITY_REPORT.md).
 
 ## 0. Stage B review corrections recorded against this Stage A plan
 

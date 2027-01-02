@@ -368,3 +368,22 @@ The independent holdout H01–H04 remains unevaluated, and physical signoff,
 power, and generalizable AI repair claims are outside this MVP record.
 Final Phase 5 evidence is in
 [PHASE5_SYNTHESIS_REPORT.md](PHASE5_SYNTHESIS_REPORT.md).
+
+## Phase 6 — ASIC feasibility, wrapper DV, and wrapper formal (in progress)
+
+**Phase 6A closure (owner-approved):** Stage A and Stage B explored a Tiny
+Tapeout 24-pin feasibility wrapper under `asic/` and completed two real
+Dockerized LibreLane hardening runs (SKY130 HD 1x2 and IHP SG13G2 1x2 at
+20 ns). Independent review returned UNCONDITIONAL PASS. The owner approved
+and froze **D-09 as `D-09-A4` ("keep it simple")**: Variant A, pure 8-bit
+synchronous byte bridge, no BIST, `ena`-qualified `wr_ready`/`rd_valid`,
+constant `uio_oe = 8'b1111_1100`, X-safe output mask, `FIFO_DEPTH=4`, and the
+measured six-frame serial-host saturation limit. **D-10 remains OPEN**; the
+Phase 6A recommendation (IHP SG13G2 1x2 primary, SKY130 HD 1x2 backup at
+20 ns / 50 MHz) is not frozen. Evidence:
+[PHASE6A_FEASIBILITY_REPORT.md](PHASE6A_FEASIBILITY_REPORT.md) and
+`reports/asic/phase6a/`.
+
+**Phase 6B (in progress on `phase6b-wrapper-dv-formal`):** full-chip wrapper
+contract, pin-level cocotb verification, wrapper formal proofs, and evidence
+await independent review. It is not merged into `main` during this phase.

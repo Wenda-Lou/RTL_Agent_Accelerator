@@ -1,9 +1,21 @@
 # Phase 6A Stage B — Official LibreLane Dual-PDK Feasibility Report
 
-**Stage B status:** COMPLETE — evidence ready for independent review and owner sign-off.  
-**D-09 / D-10 status:** still **open**; the recommendations below are not a freeze until the owner signs them.  
-**Branch:** `phase6a-asic-feasibility`; `main` and `v1.0.0-mvp` remain untouched at
-`2aa7a0680d2f9969a81b171718a930be9e9934ed`.
+**Stage B status:** COMPLETE — independent review returned **UNCONDITIONAL PASS** (final Stage B commit `e27736d`, GitHub Actions CI Run [#52868132416](https://github.com/Wenda-Lou/RTL_Agent_Accelerator/actions/runs/52868132416) green).
+**Decision status:** **D-09 APPROVED and FROZEN as `D-09-A4`**; **D-10 remains OPEN** (not frozen).
+**Branch:** Stage B was developed on `phase6a-asic-feasibility` from baseline
+`2aa7a0680d2f9969a81b171718a930be9e9934ed` / tag `v1.0.0-mvp`.
+
+> **Phase 6A closure record (owner-approved).** Independent review returned
+> UNCONDITIONAL PASS. The owner approved and froze **D-09** as **`D-09-A4`
+> ("keep it simple")**: Variant A, pure 8-bit synchronous byte bridge, **no
+> BIST**; `ena`-qualified `wr_ready` and `rd_valid`; constant
+> `uio_oe = 8'b1111_1100`; X-safe bitwise AND output mask
+> (`selected_byte & {8{core_out_valid}}`); and `FIFO_DEPTH = 4`, with the
+> measured six-frame serial-host saturation limit documented explicitly.
+> **D-10 remains open**: the Phase 6A recommendations below (IHP SG13G2 1x2
+> primary / SKY130 HD 1x2 backup at 20 ns / 50 MHz) are recorded but not
+> frozen. Phase 6B proceeds under the frozen 24-pin contract; its
+> authoritative specification is added separately by the Phase 6B branch.
 
 This report records two real Tiny Tapeout-template, Dockerized LibreLane
 hardening runs of the corrected Phase 6A Variant A candidate, one per open
@@ -271,15 +283,17 @@ underestimate — not a small rounding effect.
 
 ## 5. Final recommendations for owner decisions
 
-### D-09 (still owner sign-off)
+### D-09 (APPROVED and FROZEN as `D-09-A4`)
 
-**Recommend freezing D-09-A4:** Variant A, `FIFO_DEPTH=4`, with the §RV-6A-01
+**Owner-approved freeze:** **`D-09-A4`**, Variant A, `FIFO_DEPTH=4`, with the §RV-6A-01
 ena-qualified 24-pin contract (`uio_oe=8'b1111_1100`; `wr_en` on
 `uio_in[0]`, `rd_en` on `uio_in[1]`; byte-first frame protocol; bits 2–7
 status definitions exactly as in
 [the Stage A plan](PHASE6A_ASIC_PLAN.md) after the corrections). This is the
 only variant/configuration hardened end-to-end in Stage B, and it fits both
-1x2 targets at 20 ns with clean setup/hold, DRC, LVS and antenna.
+1x2 targets at 20 ns with clean setup/hold, DRC, LVS and antenna. The owner
+explicitly selected "keep it simple": **no Variant B and no BIST** in this
+frozen baseline.
 
 Variant B (B-03/B-04) is **not recommended for the first tapeout** on the
 evidence available: it was not re-hardened, its Stage A drain hazard
@@ -289,12 +303,12 @@ at depth 4 remains a contract truth; do not claim seven simultaneously
 accepted frames. If D-09 changes the status-bit equations or revives B, treat
 that as a new revision requiring local proofs plus a fresh Stage B run.
 
-### D-10 (still owner sign-off)
+### D-10 (still OPEN — not frozen)
 
-**Recommend freezing D-10 to IHP SG13G2 1x2 as the primary target, with
+**Phase 6A recommendation (un-frozen):** IHP SG13G2 1x2 as the primary target, with
 SKY130 HD 1x2 as backup, at `CLOCK_PERIOD=20 ns` (50 MHz), for Variant A +
-`FIFO_DEPTH=4`.** The basis is the real Stage B evidence, not the Stage A
-proxy:
+`FIFO_DEPTH=4`. The basis is the real Stage B evidence, not the Stage A
+proxy. D-10 is not decided by the D-09 approval and remains open:
 
 - IHP SG13G2 1x2 closes setup and hold across all three of its official
   corners with worst setup slack +7.8911 ns and worst hold slack +0.1198 ns,
@@ -361,8 +375,8 @@ runner-path leakage and the restored manual-only workflow.
 The Stage B review ZIP is `SiliconPilot-V_Phase6A_StageB_Review.zip` in the
 repository root; it contains this report, the Stage A plan corrections, the
 curated evidence, the validator/tests/workflow, and key raw JSON/log summaries
-and prototypes under the ignored Stage B scratch directory. D-09 and D-10
-require owner sign-off; Stage B stops here.
+and prototypes under the ignored Stage B scratch directory. D-09 is closed
+and frozen as `D-09-A4`; D-10 remains open for a later owner decision.
 
 ### Stage B exit validation (local, observed)
 
