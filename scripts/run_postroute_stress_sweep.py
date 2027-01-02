@@ -30,6 +30,14 @@ from typing import Any
 DESIGN_NAME = "tt_um_wenda_siliconpilot"
 CLOCK_PORT = "clk"
 MAX_FANOUT = 10.0
+SMOKE_TEST_POINT = ("sky130A", "max_ss_100C_1v60", "clock_period_scaled_io", "T=20ns")
+SMOKE_EXPECTED = {
+    "setup_ws_ns": 6.079202202593725,
+    "hold_ws_ns": 0.9182806996936561,
+    "max_slew_viols": 254,
+    "max_cap_viols": 0,
+    "max_fanout_viols": 0,
+}
 
 DEFAULT_IHP_CORNERS = [
     "nom_slow_1p08V_125C",
@@ -313,6 +321,7 @@ def run_one_point(
     lib_file: Path,
     point: SweepPoint,
     work_dir: Path,
+    keep_output: bool = False,
 ) -> dict[str, Any]:
     safe_label = re.sub(r"[^A-Za-z0-9_.-]+", "_", f"{pdk}__{corner}__{point.axis}__{point.label}")
     out_prefix = work_dir / safe_label
@@ -364,7 +373,7 @@ def run_one_point(
     viol_file = Path(f"{out_prefix}.viol.rpt")
 
     if proc.returncode != 0 or not summary_file.is_file():
-        return {
+        error_record = {
             "pdk": pdk,
             "corner": corner,
             "axis": point.axis,
@@ -383,6 +392,10 @@ def run_one_point(
             "stdout_tail": (proc.stdout or "")[-3000:],
             "stderr_tail": (proc.stderr or "")[-600:],
         }
+        if keep_output:
+            error_record["stdout"] = proc.stdout or ""
+            error_record["stderr"] = proc.stderr or ""
+        return error_record
 
     summary_text = summary_file.read_text(encoding="utf-8", errors="replace")
     max_text = max_file.read_text(encoding="utf-8", errors="replace") if max_file.is_file() else ""
@@ -420,7 +433,7 @@ def run_one_point(
         and viols["max_fanout_viols"] == 0
     )
 
-    return {
+    record = {
         "pdk": pdk,
         "corner": corner,
         "axis": point.axis,
@@ -450,6 +463,10 @@ def run_one_point(
         "hold_startpoint": min_start,
         "hold_endpoint": min_end,
     }
+    if keep_output:
+        record["stdout"] = proc.stdout or ""
+        record["stderr"] = proc.stderr or ""
+    return record
 
 
 def write_summary_md(records: list[dict[str, Any]], out_path: Path) -> None:
@@ -519,12 +536,20 @@ def main() -> int:
     parser.add_argument("--sta-bin", default=shutil.which("sta") or "sta")
     parser.add_argument("--jobs", type=int, default=max(1, min(4, os.cpu_count() or 1)))
     parser.add_argument("--dry-run", action="store_true", help="Print sweep matrix and exit without running OpenSTA.")
+    parser.add_argument(
+        "--smoke-test",
+        action="store_true",
+        help="Run only the SKY130 max_ss_100C_1v60 T=20ns baseline point and dump full OpenSTA output.",
+    )
     args = parser.parse_args()
 
     tcl_script = Path(__file__).resolve().parent / "sta_stress_sweep.tcl"
     points = build_sweep_points()
 
     if args.dry_run:
+        if args.smoke_test:
+            print(f"Dry run (smoke test): 1 evaluation at {SMOKE_TEST_POINT}")
+            return 0
         total = sum(len(PDK_SPECS[p]["corners"]) * len(points) for p in args.pdks)
         print(f"Dry run: {len(args.pdks)} PDKs, {len(points)} points/corner, {total} total evaluations")
         for p in args.pdks:
@@ -538,6 +563,9 @@ def main() -> int:
 
     if not tcl_script.is_file():
         print(f"ERROR: missing TCL script: {tcl_script}", file=sys.stderr)
+        return 2
+    if args.smoke_test and "sky130A" not in args.pdks:
+        print("ERROR: --smoke-test requires sky130A in --pdks", file=sys.stderr)
         return 2
 
     args.out_dir.mkdir(parents=True, exist_ok=True)
@@ -569,8 +597,13 @@ def main() -> int:
                 print(f"ERROR: missing Liberty: {lib}", file=sys.stderr)
                 return 2
             for pt in points:
+                if args.smoke_test and (pdk, corner, pt.axis, pt.label) != SMOKE_TEST_POINT:
+                    continue
                 tasks.append((pdk, corner, spec, netlist, spef, lib, pt))
 
+    if args.smoke_test and len(tasks) != 1:
+        print(f"ERROR: smoke test expected exactly 1 evaluation, got {len(tasks)}", file=sys.stderr)
+        return 2
     print(f"Starting OpenSTA post-route stress sweep: {len(tasks)} evaluations (jobs={args.jobs})")
     t_start = time.monotonic()
     records: list[dict[str, Any]] = []
@@ -588,6 +621,7 @@ def main() -> int:
                 lib,
                 pt,
                 work_dir,
+                keep_output=args.smoke_test,
             )
             for (pdk, corner, spec, netlist, spef, lib, pt) in tasks
         ]
@@ -645,6 +679,60 @@ def main() -> int:
     print(f"  JSON: {json_path}")
     print(f"  CSV:  {csv_path}")
     print(f"  MD:   {md_path}")
+    smoke_ok = True
+    if args.smoke_test:
+        rec = records[0]
+        print("=" * 72)
+        print("SMOKE TEST: full OpenSTA stdout")
+        print(rec.get("stdout", ""))
+        print("SMOKE TEST: full OpenSTA stderr")
+        print(rec.get("stderr", ""))
+        print("SMOKE TEST: parsed result")
+        print(
+            json.dumps(
+                {
+                    k: rec.get(k)
+                    for k in (
+                        "status",
+                        "pdk",
+                        "corner",
+                        "axis",
+                        "label",
+                        "setup_ws_ns",
+                        "hold_ws_ns",
+                        "max_slew_viols",
+                        "max_cap_viols",
+                        "max_fanout_viols",
+                        "setup_startpoint",
+                        "setup_endpoint",
+                        "hold_startpoint",
+                        "hold_endpoint",
+                        "elapsed_s",
+                        "returncode",
+                    )
+                },
+                indent=2,
+            )
+        )
+        smoke_ok = rec.get("status") == "ok"
+        if smoke_ok:
+            print("SMOKE TEST: baseline cross-check against Phase 6A Stage B")
+            for key in ("setup_ws_ns", "hold_ws_ns"):
+                expected = SMOKE_EXPECTED[key]
+                actual = rec.get(key)
+                match = actual is not None and abs(actual - expected) <= 0.0005
+                print(
+                    f"  {key}: official={expected:.6f} smoke="
+                    f"{'None' if actual is None else f'{actual:.6f}'} "
+                    f"delta={'n/a' if actual is None else f'{actual - expected:+.6f}'} match={match}"
+                )
+                smoke_ok = smoke_ok and match
+            for key in ("max_slew_viols", "max_cap_viols", "max_fanout_viols"):
+                match = rec.get(key) == SMOKE_EXPECTED[key]
+                print(f"  {key}: official={SMOKE_EXPECTED[key]} smoke={rec.get(key)} match={match}")
+                smoke_ok = smoke_ok and match
+        print(f"SMOKE BASELINE MATCH: {'YES' if smoke_ok else 'NO'}")
+        return 0 if smoke_ok else 1
     return 1 if err_count else 0
 
 

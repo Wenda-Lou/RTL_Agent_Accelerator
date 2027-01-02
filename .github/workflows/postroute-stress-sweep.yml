@@ -110,6 +110,7 @@ jobs:
                 --pdks $PDKS \
                 --sta-bin "$STA_BIN" \
                 --jobs 4 \
+                --smoke-test \
                 --out-dir reports/generated/sta_stress_sweep
             '
 
