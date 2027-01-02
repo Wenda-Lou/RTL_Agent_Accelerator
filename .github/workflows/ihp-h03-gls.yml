@@ -1,20 +1,9 @@
 name: Phase 6C IHP H-03 post-route GLS (opt-in)
 
-# Gate-level simulation of the frozen H-03 post-route netlist. No LibreLane
-# hardening or P&R is run by this workflow.
-#
-# TEMPORARY: the branch-scoped push trigger below exists only so the new
-# workflow can be executed while it is not yet on the default branch. It is
-# removed before the final commit; the finished workflow is dispatch-only.
+# Manual-dispatch-only gate-level simulation of the frozen H-03 post-route
+# netlist. No LibreLane hardening or P&R is run by this workflow.
 on:
   workflow_dispatch:
-  push:
-    branches:
-      - phase6c-ihp-h03-gls
-    paths:
-      - .github/workflows/ihp-h03-gls.yml
-      - asic/verification/gls/**
-      - scripts/run_phase6c_h03_gls.py
 
 permissions:
   contents: read
