@@ -74,7 +74,7 @@ set_clock_transition $clock_transition [get_clocks {clk}]
 set_clock_uncertainty $clock_uncert [get_clocks {clk}]
 set_propagated_clock [get_clocks {clk}]
 
-set data_inputs [remove_from_collection [all_inputs] [get_ports $clock_port]]
+set data_inputs [all_inputs -no_clocks]
 set_input_delay $io_delay_ns -clock [get_clocks {clk}] -add_delay $data_inputs
 set_output_delay $io_delay_ns -clock [get_clocks {clk}] -add_delay [all_outputs]
 
