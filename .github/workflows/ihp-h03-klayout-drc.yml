@@ -1,26 +1,16 @@
 name: Phase 6C IHP H-03 KLayout DRC (opt-in)
 
-# Manual-dispatch KLayout DRC of the frozen H-03 IHP SG13G2 GDS. KLayout and
-# ciel run inside the pinned LibreLane container. No LibreLane hardening, P&R,
-# or netlist modification is performed by this workflow.
+# Manual-dispatch-only KLayout DRC of the frozen H-03 IHP SG13G2 GDS. KLayout
+# and ciel run inside the pinned LibreLane container. No LibreLane hardening,
+# P&R, or netlist modification is performed by this workflow.
 #
 # The primary DRC runner replicates LibreLane 3.1.0's KLayout.DRC step for
 # ihp-sg13g2: the top-level ihp-sg13g2.drc deck with no_recommended=true and
 # run_mode=deep. KLayout.Density and KLayout.Antenna are separate LibreLane
 # steps in the IHP configuration, not part of KLayout.DRC. They are also run
 # here as clearly labeled supplemental checks and reported separately.
-#
-# TEMPORARY: the branch-scoped push trigger below exists only so the new
-# workflow can be executed while it is not yet on the default branch. It is
-# removed before the final commit; the finished workflow is dispatch-only.
 on:
   workflow_dispatch:
-  push:
-    branches:
-      - phase6c-ihp-h03-klayout-drc
-    paths:
-      - .github/workflows/ihp-h03-klayout-drc.yml
-      - scripts/run_phase6c_h03_klayout_drc.py
 
 permissions:
   contents: read
