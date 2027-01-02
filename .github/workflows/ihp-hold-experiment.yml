@@ -5,7 +5,7 @@ name: IHP SG13G2 hold-margin experiment (opt-in)
 # for ihp-sg13g2 only. The committed template config is never modified; the
 # three experiment keys are overridden only in the staged src/config.json.
 on:
-  # TEMPORARY branch-scoped push trigger for H-03; removed after runs.
+  # TEMPORARY branch-scoped push trigger for H-04; removed after runs.
   push:
     branches:
       - phase6a-ihp-hold-sweep
@@ -43,13 +43,13 @@ concurrency:
 
 jobs:
   harden:
-    name: ${{ inputs.exp_id || 'H-03' }} / ihp-sg13g2 / 1x2 / CLOCK_PERIOD=20 ns
+    name: ${{ inputs.exp_id || 'H-04' }} / ihp-sg13g2 / 1x2 / CLOCK_PERIOD=20 ns
     runs-on: ubuntu-26.04
     timeout-minutes: 90
     env:
-      EXP_ID: ${{ inputs.exp_id || 'H-03' }}
-      PL_HOLD_MARGIN: ${{ inputs.pl_hold_margin || '0.30' }}
-      GRT_HOLD_MARGIN: ${{ inputs.grt_hold_margin || '0.25' }}
+      EXP_ID: ${{ inputs.exp_id || 'H-04' }}
+      PL_HOLD_MARGIN: ${{ inputs.pl_hold_margin || '0.40' }}
+      GRT_HOLD_MARGIN: ${{ inputs.grt_hold_margin || '0.35' }}
       TARGET_DENSITY_PCT: ${{ inputs.pl_target_density_pct || '60' }}
       TT_PDK: ihp-sg13g2
       TT_TEMPLATE: ihp-sg13g2
