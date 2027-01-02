@@ -1,0 +1,262 @@
+name: IHP SG13G2 hold-margin experiment (opt-in)
+
+# Manual-dispatch-only controlled IHP SG13G2 hold-margin experiment.
+# Mirrors the pinned official Tiny Tapeout + LibreLane 3.1.0 hardening flow
+# for ihp-sg13g2 only. The committed template config is never modified; the
+# three experiment keys are overridden only in the staged src/config.json.
+on:
+  workflow_dispatch:
+    inputs:
+      exp_id:
+        description: "Experiment ID (e.g. H-01, H-02)"
+        required: true
+        default: "H-01"
+        type: string
+      pl_hold_margin:
+        description: "PL_RESIZER_HOLD_SLACK_MARGIN override"
+        required: true
+        default: "0.5"
+        type: string
+      grt_hold_margin:
+        description: "GRT_RESIZER_HOLD_SLACK_MARGIN override"
+        required: true
+        default: "0.45"
+        type: string
+      pl_target_density_pct:
+        description: "PL_TARGET_DENSITY_PCT override"
+        required: true
+        default: "60"
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: phase6a-ihp-hold-experiment
+  cancel-in-progress: false
+
+jobs:
+  harden:
+    name: ${{ inputs.exp_id || 'H-01' }} / ihp-sg13g2 / 1x2 / CLOCK_PERIOD=20 ns
+    runs-on: ubuntu-26.04
+    timeout-minutes: 90
+    env:
+      EXP_ID: ${{ inputs.exp_id || 'H-01' }}
+      PL_HOLD_MARGIN: ${{ inputs.pl_hold_margin || '0.5' }}
+      GRT_HOLD_MARGIN: ${{ inputs.grt_hold_margin || '0.45' }}
+      TARGET_DENSITY_PCT: ${{ inputs.pl_target_density_pct || '60' }}
+      TT_PDK: ihp-sg13g2
+      TT_TEMPLATE: ihp-sg13g2
+      TT_TEMPLATE_COMMIT: 3b87b05b738e62103995470f655c4d218d6407fb
+      TT_SUPPORT_TOOLS_COMMIT: c32fff6af67e5c959a4ffdd608e95bfa8bf3b199
+      TT_GDS_ACTION_REFERENCE_COMMIT: cb8b42247b1281559588339aa31dc0229e10a273
+      LIBRELANE_VERSION: "3.1.0"
+      PYTHONDONTWRITEBYTECODE: "1"
+
+    steps:
+      - name: Check out the experiment branch commit
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Check out pinned official Tiny Tapeout support tools
+        uses: actions/checkout@v7
+        with:
+          repository: TinyTapeout/tt-support-tools
+          ref: ${{ env.TT_SUPPORT_TOOLS_COMMIT }}
+          path: tt
+          persist-credentials: false
+
+      - name: Set up Python 3.11 for the official TT toolchain
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+
+      - name: Install pinned Tiny Tapeout requirements and LibreLane
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install --upgrade pip
+          python -m pip install --requirement tt/requirements.txt
+          python -m pip install "librelane==${LIBRELANE_VERSION}"
+          python -m pip freeze > phase6a_pip_freeze.txt
+
+      - name: Stage frozen project and apply only the three requested config overrides
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -e info.yaml
+          mkdir -p src
+          cp "asic/phase6a/tt_templates/ihp-sg13g2/info.yaml" info.yaml
+          cp "asic/phase6a/tt_templates/ihp-sg13g2/src/config.json" src/config.json
+          cp asic/phase6a/tt_um_wenda_siliconpilot.sv src/tt_um_wenda_siliconpilot.sv
+          for source in sync_fifo.sv int8_multiply_lanes.sv dot_product_add_tree.sv dot_product_top.sv; do
+            cp "rtl/${source}" "src/${source}"
+          done
+          python - <<'PY'
+          import hashlib
+          import json
+          import os
+          import re
+          from pathlib import Path
+
+          template_path = Path("asic/phase6a/tt_templates/ihp-sg13g2/src/config.json")
+          staged_path = Path("src/config.json")
+          template_text = template_path.read_text(encoding="utf-8")
+          staged_text = staged_path.read_text(encoding="utf-8")
+          if staged_text != template_text:
+              raise SystemExit("staged src/config.json does not match committed IHP template")
+
+          overrides = {
+              "PL_RESIZER_HOLD_SLACK_MARGIN": float(os.environ["PL_HOLD_MARGIN"]),
+              "GRT_RESIZER_HOLD_SLACK_MARGIN": float(os.environ["GRT_HOLD_MARGIN"]),
+              "PL_TARGET_DENSITY_PCT": int(float(os.environ["TARGET_DENSITY_PCT"])),
+          }
+          original = json.loads(staged_text)
+          for key, value in overrides.items():
+              if key not in original:
+                  raise SystemExit(f"missing expected top-level config key: {key}")
+              pattern = re.compile(r'("' + re.escape(key) + r'"\s*:\s*)([^,\n]+)')
+              staged_text, count = pattern.subn(
+                  lambda match, token=json.dumps(value): match.group(1) + token,
+                  staged_text,
+                  count=1,
+              )
+              if count != 1:
+                  raise SystemExit(f"expected exactly one {key} value, found {count}")
+          staged_path.write_text(staged_text, encoding="utf-8")
+          changed = json.loads(staged_text)
+          changed_keys = sorted(k for k in set(original) | set(changed) if original.get(k) != changed.get(k))
+          expected_changed = sorted(k for k, value in overrides.items() if original.get(k) != value)
+          if changed_keys != expected_changed:
+              raise SystemExit(
+                  f"unexpected config changes: {changed_keys}; expected {expected_changed}"
+              )
+
+          evidence = {
+              "schema": 1,
+              "exp_id": os.environ["EXP_ID"],
+              "pdk": "ihp-sg13g2",
+              "overrides": overrides,
+              "changed_top_level_keys": changed_keys,
+              "template_config_sha256": hashlib.sha256(template_path.read_bytes()).hexdigest(),
+              "staged_config_sha256": hashlib.sha256(staged_path.read_bytes()).hexdigest(),
+          }
+          Path("phase6a_hold_overrides.json").write_text(
+              json.dumps(evidence, indent=2) + "\n", encoding="utf-8"
+          )
+          print("Applied config overrides:", json.dumps(overrides, sort_keys=True))
+          PY
+          sha256sum info.yaml src/config.json src/tt_um_wenda_siliconpilot.sv \
+            src/sync_fifo.sv src/int8_multiply_lanes.sv src/dot_product_add_tree.sv \
+            src/dot_product_top.sv asic/phase6a/tt_templates/ihp-sg13g2/src/config.json \
+            > phase6a_input_sha256.txt
+          cp src/config.json phase6a_staged_config.json
+          python tt/tt_tool.py --create-user-config --pdk ihp-sg13g2
+          python - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+
+          merged = json.loads(Path("src/config_merged.json").read_text(encoding="utf-8"))
+          overrides = json.loads(Path("phase6a_hold_overrides.json").read_text(encoding="utf-8"))["overrides"]
+          for key, expected in overrides.items():
+              if merged.get(key) != expected:
+                  raise SystemExit(
+                      f"override did not propagate into config_merged.json: {key} = {merged.get(key)!r}, expected {expected!r}"
+                  )
+          print("Verified config_merged.json overrides:", json.dumps(overrides, sort_keys=True))
+
+          info = {
+              "schema": 1,
+              "run_label": os.environ["EXP_ID"],
+              "pdk": "ihp-sg13g2",
+              "tile": "1x2",
+              "clock_period_ns": 20,
+              "clock_hz": 50000000,
+              "experiment": overrides,
+              "workflow_file": ".github/workflows/ihp-hold-experiment.yml",
+              "workflow_run_id": os.environ.get("GITHUB_RUN_ID"),
+              "workflow_run_attempt": os.environ.get("GITHUB_RUN_ATTEMPT"),
+              "workflow_run_url": (
+                  f"{os.environ.get('GITHUB_SERVER_URL', 'https://github.com')}/"
+                  f"{os.environ.get('GITHUB_REPOSITORY', '')}/actions/runs/"
+                  f"{os.environ.get('GITHUB_RUN_ID', '')}"
+              ),
+              "workflow_commit_sha": os.environ.get("GITHUB_SHA"),
+              "workflow_ref": os.environ.get("GITHUB_REF"),
+              "event_name": os.environ.get("GITHUB_EVENT_NAME"),
+              "runner_os": os.environ.get("RUNNER_OS"),
+              "runner_image": os.environ.get("ImageOS"),
+              "runner_version": os.environ.get("ImageVersion"),
+              "tt_support_tools_commit": os.environ["TT_SUPPORT_TOOLS_COMMIT"],
+              "tt_template": os.environ["TT_TEMPLATE"],
+              "tt_template_commit": os.environ["TT_TEMPLATE_COMMIT"],
+              "tt_gds_action_reference_commit": os.environ["TT_GDS_ACTION_REFERENCE_COMMIT"],
+              "librelane_required_version": os.environ["LIBRELANE_VERSION"],
+              "postroute_artifact_name": "phase6a-B-02-ihp-sg13g2-raw",
+          }
+          Path("phase6a_build_info.json").write_text(
+              json.dumps(info, indent=2) + "\n", encoding="utf-8"
+          )
+          PY
+          cp src/user_config.json phase6a_user_config.json
+          cp src/config_merged.json phase6a_config_merged.json
+          fetched="$(git -C tt rev-parse HEAD)"
+          if [ "${fetched}" != "${TT_SUPPORT_TOOLS_COMMIT}" ]; then
+            echo "tt-support-tools checkout mismatch: ${fetched}" >&2
+            exit 1
+          fi
+
+      - name: Harden with the official Dockerized LibreLane flow
+        shell: bash
+        run: |
+          set -euo pipefail
+          set -o pipefail
+          python tt/tt_tool.py --harden --pdk ihp-sg13g2 2>&1 | tee phase6a_harden.log
+
+      - name: Capture official TT summaries and GDS digest
+        if: always()
+        shell: bash
+        run: |
+          set +e
+          if [ -d runs/wokwi ]; then
+            python tt/tt_tool.py --print-warnings --pdk ihp-sg13g2 > phase6a_warnings.txt 2>&1
+            python tt/tt_tool.py --print-stats --pdk ihp-sg13g2 > phase6a_stats.txt 2>&1
+            python tt/tt_tool.py --print-cell-category --pdk ihp-sg13g2 > phase6a_cell_category.txt 2>&1
+            find runs/wokwi -maxdepth 3 -type f -printf '%p %s\n' | sort > phase6a_run_files.txt
+          fi
+          if [ -f runs/wokwi/final/gds/tt_um_wenda_siliconpilot.gds ]; then
+            sha256sum runs/wokwi/final/gds/tt_um_wenda_siliconpilot.gds > phase6a_gds_sha256.txt
+          fi
+          exit 0
+
+      - name: Upload raw experiment evidence (postroute-compatible artifact name)
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          # Kept compatible with postroute-stress-sweep.yml's expected
+          # stageb_artifacts/phase6a-B-02-ihp-sg13g2-raw layout. The actual
+          # experiment ID and overrides are recorded in phase6a_build_info.json
+          # and phase6a_hold_overrides.json.
+          name: phase6a-B-02-ihp-sg13g2-raw
+          path: |
+            phase6a_build_info.json
+            phase6a_hold_overrides.json
+            phase6a_input_sha256.txt
+            phase6a_pip_freeze.txt
+            phase6a_user_config.json
+            phase6a_config_merged.json
+            phase6a_staged_config.json
+            phase6a_harden.log
+            phase6a_warnings.txt
+            phase6a_stats.txt
+            phase6a_cell_category.txt
+            phase6a_run_files.txt
+            phase6a_gds_sha256.txt
+            info.yaml
+            src/*.json
+            src/*.sv
+            runs/wokwi/**
+          if-no-files-found: warn
+          retention-days: 30
