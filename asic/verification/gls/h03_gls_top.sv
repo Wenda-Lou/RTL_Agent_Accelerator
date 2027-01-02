@@ -35,6 +35,7 @@ module h03_gls_top (
     initial begin
         $display("H03_GLS_SDF_ANNOTATE_BEGIN");
         $sdf_annotate(`H03_SDF_FILE, dut);
+        $fflush();
         $display("H03_GLS_SDF_ANNOTATE_END");
     end
 `endif

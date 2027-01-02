@@ -411,11 +411,45 @@ def _scan_logs(log_paths: dict[str, Path]) -> dict[str, Any]:
     timingcheck_sdf_warnings = [
         line for line in sdf_warnings if "TIMINGCHECK not supported" in line
     ]
+    interleaved_sdf_warnings = [
+        line
+        for line in sdf_warnings
+        if "TIMINGCHECK not supported" not in line
+        and (
+            "cocotb." in line
+            or " INFO " in line
+            or "passed" in line
+        )
+    ]
     other_sdf_warnings = [
         line
         for line in sdf_warnings
         if "TIMINGCHECK not supported" not in line
+        and line not in interleaved_sdf_warnings
     ]
+    sdf_error_records: list[dict[str, Any]] = []
+    for line in sdf_errors:
+        match = re.search(r"SDF ERROR: .*\.sdf:(\d+): (.*)$", line)
+        if match:
+            sdf_error_records.append(
+                {"sdf_line": int(match.group(1)), "message": match.group(2).strip()}
+            )
+    sdf_error_categories: dict[str, int] = {
+        "header_metadata": 0,
+        "interconnect": 0,
+        "iopath": 0,
+        "other": 0,
+    }
+    for record in sdf_error_records:
+        message = record["message"]
+        if "Chosen value not defined" in message:
+            sdf_error_categories["header_metadata"] += 1
+        elif "Could not find intermodpath" in message:
+            sdf_error_categories["interconnect"] += 1
+        elif "Unable to match ModPath" in message or "Unable to match modpath" in message:
+            sdf_error_categories["iopath"] += 1
+        else:
+            sdf_error_categories["other"] += 1
     timingcheck_compile_warnings = [
         line
         for _, line in all_lines
@@ -432,13 +466,28 @@ def _scan_logs(log_paths: dict[str, Path]) -> dict[str, Any]:
         for _, line in all_lines
         if "Timing violation" in line or "timing violation" in line
     ]
+    vpi_error_lines = [line for _, line in all_lines if "VPI error:" in line]
     return {
         "log_files_scanned": {
             name: str(path) for name, path in parts
         },
         "sdf_error_count": len(sdf_errors),
+        "sdf_error_records": sdf_error_records[:50],
+        "sdf_error_categories": sdf_error_categories,
+        "sdf_delay_entry_error_count": (
+            sdf_error_categories["interconnect"]
+            + sdf_error_categories["iopath"]
+            + sdf_error_categories["other"]
+        ),
+        "vpi_error_count": len(vpi_error_lines),
+        "vpi_error_examples": sorted(set(vpi_error_lines))[:10],
         "sdf_warning_count": len(sdf_warnings),
         "sdf_timingcheck_unsupported_count": len(timingcheck_sdf_warnings),
+        "sdf_timingcheck_message_count": sum(
+            line.count("TIMINGCHECK not supported") for line in sdf_warnings
+        ),
+        "sdf_interleaved_warning_count": len(interleaved_sdf_warnings),
+        "sdf_interleaved_warning_examples": sorted(set(interleaved_sdf_warnings))[:5],
         "sdf_other_warning_count": len(other_sdf_warnings),
         "sdf_other_warnings": sorted(set(other_sdf_warnings))[:20],
         "compile_timingcheck_warning_count": len(timingcheck_compile_warnings),
@@ -563,18 +612,54 @@ def _compose_summary(
         sdf_path = Path(test_args["sdf_path"])
         sdf_counts["file"] = str(sdf_path)
         sdf_counts["sha256"] = _sha256(sdf_path)
-        sdf_counts["entries"] = _sdf_file_counts(sdf_path)
+        entries = _sdf_file_counts(sdf_path)
+        sdf_counts["entries"] = entries
         delay_total = (
-            sdf_counts["entries"]["interconnect_entries"]
-            + sdf_counts["entries"]["iopath_entries"]
+            entries["interconnect_entries"] + entries["iopath_entries"]
         )
+        categories = scan["sdf_error_categories"]
+        header_errors = categories["header_metadata"]
+        interconnect_errors = categories["interconnect"]
+        iopath_errors = categories["iopath"]
+        other_errors = categories["other"]
+        unparsed_errors = scan["sdf_error_count"] - sum(categories.values())
+        if unparsed_errors > 0:
+            other_errors += unparsed_errors
         sdf_counts["delay_entries_total"] = delay_total
-        sdf_counts["delay_entries_annotated"] = (
-            delay_total if scan["sdf_error_count"] == 0 else None
-        )
-        sdf_counts["delay_entries_unannotated"] = (
-            0 if scan["sdf_error_count"] == 0 else scan["sdf_error_count"]
-        )
+        sdf_counts["interconnect_entries_total"] = entries["interconnect_entries"]
+        sdf_counts["iopath_entries_total"] = entries["iopath_entries"]
+        sdf_counts["header_metadata_errors"] = header_errors
+        sdf_counts["interconnect_errors"] = interconnect_errors
+        sdf_counts["iopath_errors"] = iopath_errors
+        sdf_counts["other_sdf_errors"] = other_errors
+        sdf_counts["unparsed_sdf_errors"] = unparsed_errors
+        if other_errors == 0:
+            sdf_counts["interconnect_entries_annotated"] = (
+                entries["interconnect_entries"] - interconnect_errors
+            )
+            sdf_counts["interconnect_entries_unannotated"] = interconnect_errors
+            sdf_counts["iopath_entries_annotated"] = (
+                entries["iopath_entries"] - iopath_errors
+            )
+            sdf_counts["iopath_entries_unannotated"] = iopath_errors
+            sdf_counts["delay_entries_annotated"] = (
+                delay_total - interconnect_errors - iopath_errors
+            )
+            sdf_counts["delay_entries_unannotated"] = (
+                interconnect_errors + iopath_errors
+            )
+        else:
+            sdf_counts["interconnect_entries_annotated"] = None
+            sdf_counts["interconnect_entries_unannotated"] = None
+            sdf_counts["iopath_entries_annotated"] = None
+            sdf_counts["iopath_entries_unannotated"] = None
+            sdf_counts["delay_entries_annotated"] = None
+            sdf_counts["delay_entries_unannotated"] = None
+        sdf_counts["unannotated_delay_entry_details"] = [
+            record
+            for record in scan["sdf_error_records"]
+            if "Chosen value not defined" not in record["message"]
+        ]
         sdf_counts["timing_checks_supported"] = False
         sdf_counts["timing_check_violations"] = None
         sdf_counts["timing_check_violation_note"] = (
@@ -582,22 +667,43 @@ def _compose_summary(
             "SDF/HDL timing checks; no setup/hold notifier X-propagation is "
             "available. This is not a timing-check-clean claim."
         )
+        sdf_counts["timingcheck_sections_ignored"] = entries["timingcheck_sections"]
+        sdf_counts["timingcheck_warning_lines"] = scan[
+            "sdf_timingcheck_unsupported_count"
+        ]
+        sdf_counts["timingcheck_warning_message_count"] = scan[
+            "sdf_timingcheck_message_count"
+        ]
+        sdf_counts["interleaved_sdf_warning_lines"] = scan[
+            "sdf_interleaved_warning_count"
+        ]
         marker_count = (
             scan["annotation_begin_markers"] + scan["annotation_end_markers"]
         )
-        full = (
+        delay_annotation_complete = other_errors == 0 and (
+            interconnect_errors == 0 and iopath_errors == 0
+        )
+        annotation_clean = (
             not build_error
             and scan["sdf_error_count"] == 0
             and scan["sdf_other_warning_count"] == 0
             and marker_count >= 2
             and scan["timing_violation_line_count"] == 0
         )
-        sdf_counts["annotation_status"] = (
-            "DELAY_ANNOTATED_TIMING_CHECKS_UNSUPPORTED"
-            if full
-            else "INCOMPLETE_OR_FAILED"
-        )
-        sdf_counts["annotation_complete_for_delays"] = full
+        if annotation_clean:
+            annotation_status = "DELAY_ANNOTATED_TIMING_CHECKS_UNSUPPORTED"
+        elif delay_annotation_complete and header_errors:
+            annotation_status = (
+                "DELAYS_ANNOTATED_WITH_HEADER_METADATA_ERRORS_"
+                "AND_TIMING_CHECKS_UNSUPPORTED"
+            )
+        elif delay_annotation_complete:
+            annotation_status = "DELAYS_ANNOTATED_WITH_WARNINGS"
+        else:
+            annotation_status = "PARTIAL_DELAY_ANNOTATION"
+        sdf_counts["annotation_status"] = annotation_status
+        sdf_counts["annotation_complete_for_delays"] = delay_annotation_complete
+        sdf_counts["annotation_clean_no_sdf_errors"] = annotation_clean
         sdf_counts["zero_delay_flag_used"] = False
     else:
         sdf_counts["annotation_status"] = "NOT_APPLICABLE_ZERO_DELAY"
@@ -607,6 +713,9 @@ def _compose_summary(
     for record in run_records:
         result = record["result"]
         test_passes.append(str(result.get("status")))
+    functional_tests_passed = all(value == "PASS" for value in test_passes) and all(
+        not record.get("junit_errors") for record in run_records
+    )
     status = "PASS"
     errors: list[str] = []
     if build_error:
@@ -628,10 +737,19 @@ def _compose_summary(
             errors.append("SDF mode was not built with -gspecify and -ginterconnect")
         if "-gno-specify" in build_args:
             errors.append("SDF mode used -gno-specify")
-        if sdf_counts.get("annotation_status") != "DELAY_ANNOTATED_TIMING_CHECKS_UNSUPPORTED":
+        if not sdf_counts.get("annotation_clean_no_sdf_errors", False):
             errors.append(
-                "Icarus SDF delay annotation is incomplete or failed; "
-                "this is not a timing-annotated pass"
+                "Icarus SDF annotation is not clean: "
+                f"{scan['sdf_error_count']} SDF ERROR line(s) "
+                f"({sdf_counts.get('header_metadata_errors', 0)} header metadata, "
+                f"{sdf_counts.get('interconnect_errors', 0)} interconnect, "
+                f"{sdf_counts.get('iopath_errors', 0)} IOPATH, "
+                f"{sdf_counts.get('other_sdf_errors', 0)} other); "
+                f"delay entries annotated {sdf_counts.get('delay_entries_annotated')}"
+                f"/{sdf_counts.get('delay_entries_total')}; "
+                f"timingcheck sections unsupported "
+                f"{sdf_counts.get('timingcheck_sections_ignored', 0)}. "
+                "This is not a timing-annotated pass."
             )
     else:
         if "-gno-specify" not in build_args:
@@ -648,6 +766,7 @@ def _compose_summary(
         "corner": corner if mode == "sdf" else None,
         "suite": suite,
         "status": status,
+        "functional_tests_passed": functional_tests_passed,
         "errors": errors,
         "wall_seconds": round(time.monotonic() - started, 6),
         "clock_period_ns": CLOCK_PERIOD_NS,
