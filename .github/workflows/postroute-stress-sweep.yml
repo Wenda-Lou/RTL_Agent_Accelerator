@@ -1,0 +1,98 @@
+name: Post-route OpenSTA stress sweep (opt-in)
+
+# Manual-dispatch-only post-route timing stress sweep.
+# Reuses already-hardened Stage B artifacts (no LibreLane P&R re-run; does not
+# consume the remaining hardening run budget).
+on:
+  workflow_dispatch:
+    inputs:
+      stageb_run_id:
+        description: "GitHub Actions run ID containing Stage B raw artifacts"
+        required: true
+        default: "52863922116"
+        type: string
+      pdks:
+        description: "PDKs to sweep (space-separated: 'ihp-sg13g2 sky130A', 'ihp-sg13g2', or 'sky130A')"
+        required: true
+        default: "ihp-sg13g2 sky130A"
+        type: string
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  stress-sweep:
+    name: OpenSTA post-route stress sweep
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    container:
+      image: ghcr.io/librelane/librelane:3.1.0@sha256:7ef59cbef9f3285e519f94ae394147614e0cdf10c65f0b9635d98be2860e0830
+    env:
+      IHP_PDK_COMMIT: e73adb4045731ddec21634146d536380057f6a26
+      SKY_PDK_COMMIT: 18519922fbe66f4bb44388c662ab9bb1daa19f53
+      PYTHONDONTWRITEBYTECODE: "1"
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Download Stage B raw artifacts from run ${{ inputs.stageb_run_id }}
+        uses: actions/download-artifact@v4
+        with:
+          run-id: ${{ inputs.stageb_run_id }}
+          github-token: ${{ github.token }}
+          path: stageb_artifacts
+
+      - name: Fetch pinned PDK Liberty files via ciel
+        shell: bash
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p pdk_root
+          if [[ " ${{ inputs.pdks }} " == *" ihp-sg13g2 "* ]]; then
+            ciel enable --pdk-family ihp-sg13 --pdk-root "$PWD/pdk_root" "$IHP_PDK_COMMIT"
+          fi
+          if [[ " ${{ inputs.pdks }} " == *" sky130A "* ]]; then
+            ciel enable --pdk-family sky130 --pdk-root "$PWD/pdk_root" "$SKY_PDK_COMMIT"
+          fi
+
+      - name: Locate OpenSTA binary and run full stress sweep
+        shell: bash
+        run: |
+          set -euo pipefail
+          STA_BIN="$(command -v sta || true)"
+          if [ -z "$STA_BIN" ]; then
+            echo "ERROR: sta binary not found in PATH" >&2
+            exit 1
+          fi
+          "$STA_BIN" -version
+          python3 scripts/run_postroute_stress_sweep.py \
+            --ihp-dir stageb_artifacts/phase6a-B-02-ihp-sg13g2-raw \
+            --sky-dir stageb_artifacts/phase6a-B-01-sky130A-raw \
+            --ihp-pdk-root "$PWD/pdk_root/ciel/ihp-sg13/versions/${IHP_PDK_COMMIT}" \
+            --sky-pdk-root "$PWD/pdk_root/ciel/sky130/versions/${SKY_PDK_COMMIT}" \
+            --pdks ${{ inputs.pdks }} \
+            --sta-bin "$STA_BIN" \
+            --jobs 4 \
+            --out-dir reports/generated/sta_stress_sweep
+
+      - name: Print summary to job log
+        if: always()
+        shell: bash
+        run: |
+          if [ -f reports/generated/sta_stress_sweep/SUMMARY.md ]; then
+            cat reports/generated/sta_stress_sweep/SUMMARY.md
+          fi
+
+      - name: Upload stress sweep results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: postroute-sta-stress-sweep
+          path: reports/generated/sta_stress_sweep/
+          if-no-files-found: warn
+          retention-days: 30
