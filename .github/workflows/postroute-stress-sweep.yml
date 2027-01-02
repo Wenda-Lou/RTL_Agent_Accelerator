@@ -4,6 +4,12 @@ name: Post-route OpenSTA stress sweep (opt-in)
 # Reuses already-hardened Stage B artifacts (no LibreLane P&R re-run; does not
 # consume the remaining hardening run budget).
 on:
+  # TEMPORARY branch-scoped push trigger for H-03 sweep; removed after runs.
+  push:
+    branches:
+      - phase6a-ihp-hold-sweep
+    paths:
+      - .github/workflows/postroute-stress-sweep.yml
   workflow_dispatch:
     inputs:
       stageb_run_id:
@@ -27,8 +33,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
-      STAGEB_RUN_ID: ${{ inputs.stageb_run_id || '52863922116' }}
-      PDKS: ${{ inputs.pdks || 'ihp-sg13g2 sky130A' }}
+      STAGEB_RUN_ID: ${{ inputs.stageb_run_id || '53237875009' }}
+      PDKS: ${{ inputs.pdks || 'ihp-sg13g2' }}
       IHP_PDK_COMMIT: e73adb4045731ddec21634146d536380057f6a26
       SKY_PDK_COMMIT: 18519922fbe66f4bb44388c662ab9bb1daa19f53
       TOOL_IMAGE: ghcr.io/librelane/librelane:3.1.0@sha256:7ef59cbef9f3285e519f94ae394147614e0cdf10c65f0b9635d98be2860e0830
