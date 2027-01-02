@@ -59,6 +59,18 @@ IHP_TECH_MOD_SHA256 = (
     "66351b861f2e1dc3616f7da4622449329fc0fb847acf1d13b51e2d2cff9ca994"
 )
 DECK_REL = Path("ihp-sg13g2/libs.tech/klayout/tech/drc/ihp-sg13g2.drc")
+DENSITY_DECK_REL = Path(
+    "ihp-sg13g2/libs.tech/klayout/tech/drc/rule_decks/density.drc"
+)
+ANTENNA_DECK_REL = Path(
+    "ihp-sg13g2/libs.tech/klayout/tech/drc/rule_decks/antenna.drc"
+)
+DENSITY_DECK_SHA256 = (
+    "cc2f1457cbc6334f8ec726466d470fc7d0bbcf77836510e53b26ea19b401a1ac"
+)
+ANTENNA_DECK_SHA256 = (
+    "e3e925d918d2d4e2067751326122fd1a9be9bc3cb4fa10a8aca2fc9349975362"
+)
 TECH_DEFAULT_REL = Path(
     "ihp-sg13g2/libs.tech/klayout/tech/drc/rule_decks/sg13g2_tech_default.json"
 )
@@ -464,6 +476,330 @@ def _write_violation_csv(path: Path, parsed: dict[str, Any]) -> None:
             )
 
 
+def _run_supplemental_check(
+    *,
+    klayout: str,
+    klayout_version: str,
+    check_name: str,
+    step_name: str,
+    deck_rel: Path,
+    deck_sha256: str,
+    pdk_root: Path,
+    pdk: dict[str, Any],
+    artifact: dict[str, Any],
+    topcell: str,
+    out_dir: Path,
+    threads: int,
+    timeout: int,
+    code_defines: list[tuple[str, str]],
+    thread_define: tuple[str, str] | None,
+    note: str,
+) -> tuple[dict[str, Any], bool]:
+    """Run one separate LibreLane KLayout check and parse its report."""
+    started = time.monotonic()
+    started_utc = datetime.now(timezone.utc).isoformat()
+    deck = pdk_root / deck_rel
+    if not deck.is_file():
+        raise SystemExit(f"missing {step_name} deck: {deck}")
+    actual_sha = _sha256(deck)
+    if actual_sha != deck_sha256:
+        raise SystemExit(
+            f"{step_name} deck SHA-256 mismatch: {deck_rel.as_posix()} "
+            f"actual={actual_sha} expected={deck_sha256}"
+        )
+    slug = check_name.lower()
+    check_dir = out_dir / slug
+    check_dir.mkdir(parents=True, exist_ok=True)
+    lyrdb = check_dir / f"{slug}.klayout.lyrdb"
+    deck_log = check_dir / f"{slug}.klayout.log"
+    stdout_log = check_dir / "klayout_run.log"
+    csv_path = check_dir / "violation_counts.csv"
+    summary_path = check_dir / "summary.json"
+    for stale in (lyrdb, deck_log, stdout_log, csv_path, summary_path):
+        if stale.exists():
+            stale.unlink()
+
+    command = [
+        klayout,
+        "-b",
+        "-zz",
+        "-r",
+        str(deck),
+        "-rd",
+        f"input={artifact['gds_path']}",
+        "-rd",
+        f"topcell={topcell}",
+        "-rd",
+        f"report={lyrdb}",
+        "-rd",
+        f"log={deck_log}",
+    ]
+    for key, value in code_defines:
+        command.extend(["-rd", f"{key}={value}"])
+    if thread_define is not None:
+        command.extend(["-rd", f"{thread_define[0]}={thread_define[1]}"])
+
+    print(f"{step_name}: {deck}  sha256={actual_sha}")
+    print(f"Invocation: {shlex.join(command)}")
+    subprocess_result: subprocess.CompletedProcess[str] | None = None
+    tool_error: str | None = None
+    try:
+        subprocess_result = subprocess.run(
+            command,
+            capture_output=True,
+            text=True,
+            errors="replace",
+            timeout=timeout,
+            check=False,
+            cwd=check_dir,
+        )
+    except subprocess.TimeoutExpired as error:
+        stdout_log.write_text(
+            _combined_log(error.stdout, error.stderr), encoding="utf-8"
+        )
+        tool_error = f"{step_name} timed out after {timeout} seconds"
+    except OSError as error:
+        stdout_log.write_text(
+            f"failed to launch KLayout: {type(error).__name__}: {error}\n",
+            encoding="utf-8",
+        )
+        tool_error = f"failed to launch KLayout: {type(error).__name__}: {error}"
+    if subprocess_result is not None:
+        stdout_log.write_text(
+            _combined_log(subprocess_result.stdout, subprocess_result.stderr),
+            encoding="utf-8",
+        )
+    returncode = subprocess_result.returncode if subprocess_result is not None else None
+    run_ok = (
+        returncode == 0
+        and tool_error is None
+        and lyrdb.is_file()
+        and lyrdb.stat().st_size > 0
+    )
+    parsed: dict[str, Any] = {
+        "total_items": 0,
+        "total_multiplicity": 0,
+        "declared_category_count": 0,
+        "category_count_with_items": 0,
+        "unknown_categories": [],
+        "categories": [],
+        "nonzero_categories": [],
+    }
+    parse_error: str | None = None
+    if lyrdb.is_file() and lyrdb.stat().st_size > 0:
+        try:
+            parsed = _parse_lyrdb(lyrdb)
+        except BaseException as error:
+            parse_error = f"{type(error).__name__}: {error}"
+            run_ok = False
+    elif run_ok:
+        parse_error = (
+            f"{step_name} returned success but did not produce a usable .lyrdb report"
+        )
+        run_ok = False
+    if parsed["nonzero_categories"]:
+        _write_violation_csv(csv_path, parsed)
+
+    status = (
+        "DRC_COMPLETED"
+        if run_ok and parse_error is None and tool_error is None
+        else "DRC_FAILED"
+    )
+    clean_pass = run_ok and parse_error is None and parsed["total_items"] == 0
+    verdict = (
+        "CLEAN_PASS"
+        if clean_pass
+        else ("DRC_FAILED" if status == "DRC_FAILED" else "FINDINGS_REQUIRE_TRIAGE")
+    )
+    summary: dict[str, Any] = {
+        "schema": 1,
+        "phase": "Phase 6C H-03 KLayout DRC supplemental",
+        "check_name": check_name,
+        "step_name": step_name,
+        "status": status,
+        "verdict": verdict,
+        "started_utc": started_utc,
+        "wall_seconds": round(time.monotonic() - started, 6),
+        "tool": {
+            "name": "KLayout",
+            "version": klayout_version,
+            "executable": klayout,
+            "returncode": returncode,
+            "command": command,
+            "command_shell": shlex.join(command),
+            "requested_threads": threads,
+            "thread_option": (
+                f"{thread_define[0]}={thread_define[1]}"
+                if thread_define is not None
+                else None
+            ),
+        },
+        "input": {
+            "h03_run_id": artifact["hardening_run_id"],
+            "artifact_name": artifact["artifact_name"],
+            "artifact_id": artifact["artifact_id"],
+            "gds_path": artifact["gds_path"],
+            "gds_sha256": artifact["gds_sha256"],
+            "gds_bytes": artifact["gds_bytes"],
+            "topcell": topcell,
+        },
+        "pdk": {
+            "pdk_commit": IHP_PDK_COMMIT,
+            "pdk_root": str(pdk_root),
+            "deck": {
+                "path": str(deck),
+                "relative_path": deck_rel.as_posix(),
+                "sha256": actual_sha,
+                "bytes": deck.stat().st_size,
+            },
+            "tech_default_json": pdk["tech_default_json"],
+            "tech_mod_json": pdk["tech_mod_json"],
+        },
+        "librelane_step": {
+            "step": step_name,
+            "runset": deck_rel.as_posix(),
+            "defines": {key: value for key, value in code_defines},
+            "thread_option": (
+                f"{thread_define[0]}={thread_define[1]}"
+                if thread_define is not None
+                else None
+            ),
+            "note": note,
+        },
+        "outputs": {
+            "lyrdb": str(lyrdb),
+            "lyrdb_sha256": _sha256(lyrdb) if lyrdb.is_file() else None,
+            "deck_log": str(deck_log),
+            "deck_log_sha256": _sha256(deck_log) if deck_log.is_file() else None,
+            "stdout_log": str(stdout_log),
+            "stdout_log_sha256": _sha256(stdout_log) if stdout_log.is_file() else None,
+            "violation_csv": str(csv_path) if csv_path.is_file() else None,
+            "parse_error": parse_error,
+            "tool_error": tool_error,
+        },
+        "violations": parsed,
+    }
+    _write_json(summary_path, summary)
+    print(
+        f"{step_name}: {verdict}  total_items={parsed['total_items']}  "
+        f"total_multiplicity={parsed['total_multiplicity']}  "
+        f"nonzero_categories={parsed['category_count_with_items']}"
+    )
+    if parse_error:
+        print(f"  parse error: {parse_error}", file=sys.stderr)
+    if tool_error:
+        print(f"  tool error: {tool_error}", file=sys.stderr)
+    return summary, run_ok and parse_error is None
+
+
+def _run_supplemental_suite(
+    args: argparse.Namespace,
+    klayout: str,
+    klayout_version: str,
+    artifact: dict[str, Any],
+    pdk: dict[str, Any],
+    out_dir: Path,
+    threads: int,
+) -> bool:
+    started = time.monotonic()
+    started_utc = datetime.now(timezone.utc).isoformat()
+    pdk_root = Path(pdk["pdk_root"])
+    checks: list[dict[str, Any]] = []
+    all_ok = True
+    if args.with_density:
+        summary, ok = _run_supplemental_check(
+            klayout=klayout,
+            klayout_version=klayout_version,
+            check_name="density",
+            step_name="KLayout.Density",
+            deck_rel=DENSITY_DECK_REL,
+            deck_sha256=DENSITY_DECK_SHA256,
+            pdk_root=pdk_root,
+            pdk=pdk,
+            artifact=artifact,
+            topcell=args.topcell,
+            out_dir=out_dir,
+            threads=threads,
+            timeout=args.timeout,
+            code_defines=[],
+            thread_define=("thr", str(threads)) if threads != 1 else None,
+            note=(
+                "Mirrors LibreLane 3.1.0 KLayout.Density for ihp-sg13g2: "
+                "density.drc, no defines, and -rd thr=<threads> when threads "
+                "!= 1. The deck reads $threads (not $thr), so the switch is "
+                "passed for parity and the deck otherwise uses "
+                "Etc.nprocessors; the deck log records the effective worker "
+                "count. An output-only log=<path> switch was added."
+            ),
+        )
+        checks.append(summary)
+        all_ok = all_ok and ok
+    if args.with_antenna:
+        summary, ok = _run_supplemental_check(
+            klayout=klayout,
+            klayout_version=klayout_version,
+            check_name="antenna",
+            step_name="KLayout.Antenna",
+            deck_rel=ANTENNA_DECK_REL,
+            deck_sha256=ANTENNA_DECK_SHA256,
+            pdk_root=pdk_root,
+            pdk=pdk,
+            artifact=artifact,
+            topcell=args.topcell,
+            out_dir=out_dir,
+            threads=threads,
+            timeout=args.timeout,
+            code_defines=[],
+            thread_define=None,
+            note=(
+                "Mirrors LibreLane 3.1.0 KLayout.Antenna for ihp-sg13g2: "
+                "antenna.drc, no defines, and no thread option. The deck "
+                "defaults to deep mode and Etc.nprocessors. An output-only "
+                "log=<path> switch was added."
+            ),
+        )
+        checks.append(summary)
+        all_ok = all_ok and ok
+
+    any_findings = any(check["violations"]["total_items"] > 0 for check in checks)
+    status = "DRC_COMPLETED" if all_ok else "DRC_FAILED"
+    verdict = (
+        "DRC_FAILED"
+        if not all_ok
+        else ("FINDINGS_REQUIRE_TRIAGE" if any_findings else "CLEAN_PASS")
+    )
+    combined = {
+        "schema": 1,
+        "phase": "Phase 6C H-03 KLayout DRC supplemental",
+        "status": status,
+        "verdict": verdict,
+        "started_utc": started_utc,
+        "wall_seconds": round(time.monotonic() - started, 6),
+        "note": (
+            "Separate IHP KLayout.Density and KLayout.Antenna checks on the "
+            "same verified H-03 GDS and pinned PDK. They are distinct from the "
+            "primary KLayout.DRC step and are reported separately. Raw item "
+            "and multiplicity counts are recorded without filtering or "
+            "suppression; this is not a full-chip tapeout signoff."
+        ),
+        "checks": checks,
+    }
+    combined_path = out_dir / "supplemental_summary.json"
+    _write_json(combined_path, combined)
+    print(
+        f"Supplemental KLayout checks: {verdict}  "
+        f"checks={len(checks)}  summary={combined_path}"
+    )
+    for check in checks:
+        print(
+            f"  {check['step_name']}: {check['verdict']}  "
+            f"total_items={check['violations']['total_items']}  "
+            f"total_multiplicity={check['violations']['total_multiplicity']}  "
+            f"nonzero_categories={check['violations']['category_count_with_items']}"
+        )
+    return all_ok
+
+
 def run(args: argparse.Namespace) -> int:
     started = time.monotonic()
     started_utc = datetime.now(timezone.utc).isoformat()
@@ -629,9 +965,10 @@ def run(args: argparse.Namespace) -> int:
                 "Matches LibreLane 3.1.0 KLayout.DRC for ihp-sg13g2, which uses "
                 "ihp-sg13g2.drc and the IHP config define values. The deck's "
                 "default tables=main applies. KLayout.Density and KLayout.Antenna "
-                "are separate steps/runsets, not part of KLayout.DRC, and were "
-                "not included here. An output-only log=<path> switch was added "
-                "to retain the deck's own log."
+                "are separate steps/runsets, not part of KLayout.DRC, and are "
+                "not included in this primary KLayout.DRC summary. An "
+                "output-only log=<path> switch was added to retain the deck's "
+                "own log."
             ),
         },
         "outputs": {
@@ -671,7 +1008,15 @@ def run(args: argparse.Namespace) -> int:
         print(f"  parse error: {parse_error}", file=sys.stderr)
     if tool_error:
         print(f"  tool error: {tool_error}", file=sys.stderr)
-    return 0 if run_ok and parse_error is None else 1
+    supplemental_ok = True
+    if args.with_density or args.with_antenna:
+        if run_ok and parse_error is None:
+            supplemental_ok = _run_supplemental_suite(
+                args, klayout, klayout_version, artifact, pdk, out_dir, threads
+            )
+        else:
+            supplemental_ok = False
+    return 0 if run_ok and parse_error is None and supplemental_ok else 1
 
 
 def main() -> int:
@@ -684,6 +1029,22 @@ def main() -> int:
     run_parser.add_argument("--topcell", default=TOPCELL)
     run_parser.add_argument("--threads", type=int)
     run_parser.add_argument("--timeout", type=int, default=3600)
+    run_parser.add_argument(
+        "--with-density",
+        action="store_true",
+        help=(
+            "Also run the separate LibreLane KLayout.Density step as "
+            "supplemental evidence (not part of KLayout.DRC)"
+        ),
+    )
+    run_parser.add_argument(
+        "--with-antenna",
+        action="store_true",
+        help=(
+            "Also run the separate LibreLane KLayout.Antenna step as "
+            "supplemental evidence (not part of KLayout.DRC)"
+        ),
+    )
     run_parser.set_defaults(func=run)
     args = parser.parse_args()
     return int(args.func(args))
