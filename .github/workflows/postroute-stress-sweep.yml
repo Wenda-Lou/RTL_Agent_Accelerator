@@ -4,12 +4,6 @@ name: Post-route OpenSTA stress sweep (opt-in)
 # Reuses already-hardened Stage B artifacts (no LibreLane P&R re-run; does not
 # consume the remaining hardening run budget).
 on:
-  # TEMPORARY branch-scoped push trigger for H-03 sweep; removed after runs.
-  push:
-    branches:
-      - phase6a-ihp-hold-sweep
-    paths:
-      - .github/workflows/postroute-stress-sweep.yml
   workflow_dispatch:
     inputs:
       stageb_run_id:
@@ -33,8 +27,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
-      STAGEB_RUN_ID: ${{ inputs.stageb_run_id || '53239698722' }}
-      PDKS: ${{ inputs.pdks || 'ihp-sg13g2' }}
+      STAGEB_RUN_ID: ${{ inputs.stageb_run_id || '52863922116' }}
+      PDKS: ${{ inputs.pdks || 'ihp-sg13g2 sky130A' }}
       IHP_PDK_COMMIT: e73adb4045731ddec21634146d536380057f6a26
       SKY_PDK_COMMIT: 18519922fbe66f4bb44388c662ab9bb1daa19f53
       TOOL_IMAGE: ghcr.io/librelane/librelane:3.1.0@sha256:7ef59cbef9f3285e519f94ae394147614e0cdf10c65f0b9635d98be2860e0830
@@ -46,16 +40,12 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Download IHP raw artifact from run ${{ env.STAGEB_RUN_ID }}
+      - name: Download Stage B raw artifacts from run ${{ env.STAGEB_RUN_ID }}
         uses: actions/download-artifact@v8
         with:
           run-id: ${{ env.STAGEB_RUN_ID }}
           github-token: ${{ github.token }}
-          # Single-artifact runs are extracted directly into path (v8 does not
-          # create an artifact-name subdirectory); path is therefore the exact
-          # directory expected by run_postroute_stress_sweep.py.
-          name: phase6a-B-02-ihp-sg13g2-raw
-          path: stageb_artifacts/phase6a-B-02-ihp-sg13g2-raw
+          path: stageb_artifacts
 
       - name: Fetch pinned PDK Liberty files via ciel (LibreLane container)
         shell: bash
