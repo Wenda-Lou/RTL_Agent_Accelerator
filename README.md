@@ -309,6 +309,14 @@ pin-level DV and wrapper formal evidence is complete on
 [docs/ASIC_SPEC.md](docs/ASIC_SPEC.md). D-10 is frozen as H-03; Phase 6B is not
 merged.
 
+**Phase 6C signoff:** the frozen H-03 GDS passed zero-delay post-route GLS and
+all three SDF functional corners, but the strict SDF annotation gate is not
+clean (10 constant tie-cell outputs remain unannotated and Icarus 13.0 lacks
+SDF `TIMINGCHECK`). The primary KLayout DRC and antenna checks are clean; six
+global metal-density items remain pending chip-level dummy fill. See
+[docs/PHASE6C_SIGNOFF_REPORT.md](docs/PHASE6C_SIGNOFF_REPORT.md) for evidence,
+run links, and non-claims.
+
 ## License
 
 MIT License — Copyright (c) 2026 Wenda Lou. See [LICENSE](LICENSE).

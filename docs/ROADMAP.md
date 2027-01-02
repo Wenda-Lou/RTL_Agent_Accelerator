@@ -405,3 +405,11 @@ the untouched frozen core. Evidence:
 [PHASE6B_WRAPPER_REPORT.md](PHASE6B_WRAPPER_REPORT.md) and
 `reports/asic/phase6b/`. **D-10 is frozen as H-03** and Phase 6B is not merged into
 `main`.
+
+**Phase 6C signoff:** the frozen H-03 GDS passed zero-delay post-route GLS and
+all three SDF functional corners, with the strict SDF annotation gate
+remaining non-clean (10 unannotated constant tie-cell outputs; Icarus 13.0
+lacks SDF `TIMINGCHECK`). The primary KLayout DRC and antenna checks are clean;
+six global metal-density items remain pending chip-level dummy fill at shuttle
+integration. See [PHASE6C_SIGNOFF_REPORT.md](PHASE6C_SIGNOFF_REPORT.md) for
+the full evidence and non-claims.
