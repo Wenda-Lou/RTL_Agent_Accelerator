@@ -34,59 +34,84 @@ jobs:
     name: OpenSTA post-route stress sweep
     runs-on: ubuntu-latest
     timeout-minutes: 30
-    container:
-      image: ghcr.io/librelane/librelane:3.1.0@sha256:7ef59cbef9f3285e519f94ae394147614e0cdf10c65f0b9635d98be2860e0830
     env:
+      STAGEB_RUN_ID: ${{ inputs.stageb_run_id || '52863922116' }}
+      PDKS: ${{ inputs.pdks || 'ihp-sg13g2 sky130A' }}
       IHP_PDK_COMMIT: e73adb4045731ddec21634146d536380057f6a26
       SKY_PDK_COMMIT: 18519922fbe66f4bb44388c662ab9bb1daa19f53
+      TOOL_IMAGE: ghcr.io/librelane/librelane:3.1.0@sha256:7ef59cbef9f3285e519f94ae394147614e0cdf10c65f0b9635d98be2860e0830
       PYTHONDONTWRITEBYTECODE: "1"
 
     steps:
       - name: Check out repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           persist-credentials: false
 
-      - name: Download Stage B raw artifacts from run ${{ inputs.stageb_run_id }}
-        uses: actions/download-artifact@v4
+      - name: Download Stage B raw artifacts from run ${{ env.STAGEB_RUN_ID }}
+        uses: actions/download-artifact@v8
         with:
-          run-id: ${{ inputs.stageb_run_id }}
+          run-id: ${{ env.STAGEB_RUN_ID }}
           github-token: ${{ github.token }}
           path: stageb_artifacts
 
-      - name: Fetch pinned PDK Liberty files via ciel
+      - name: Fetch pinned PDK Liberty files via ciel (LibreLane container)
         shell: bash
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           mkdir -p pdk_root
-          if [[ " ${{ inputs.pdks }} " == *" ihp-sg13g2 "* ]]; then
-            ciel enable --pdk-family ihp-sg13 --pdk-root "$PWD/pdk_root" "$IHP_PDK_COMMIT"
-          fi
-          if [[ " ${{ inputs.pdks }} " == *" sky130A "* ]]; then
-            ciel enable --pdk-family sky130 --pdk-root "$PWD/pdk_root" "$SKY_PDK_COMMIT"
-          fi
+          docker run --rm \
+            --user "$(id -u):$(id -g)" \
+            -e HOME=/tmp \
+            -e GITHUB_TOKEN \
+            -e IHP_PDK_COMMIT \
+            -e SKY_PDK_COMMIT \
+            -v "$PWD:/work" \
+            -w /work \
+            --entrypoint /bin/sh \
+            "$TOOL_IMAGE" -c '
+              set -eu
+              case " $1 " in
+                *" ihp-sg13g2 "*) ciel enable --pdk-family ihp-sg13 --pdk-root "$PWD/pdk_root" "$IHP_PDK_COMMIT" ;;
+              esac
+              case " $1 " in
+                *" sky130A "*) ciel enable --pdk-family sky130 --pdk-root "$PWD/pdk_root" "$SKY_PDK_COMMIT" ;;
+              esac
+            ' sh "$PDKS"
 
-      - name: Locate OpenSTA binary and run full stress sweep
+      - name: Locate OpenSTA binary and run full stress sweep (LibreLane container)
         shell: bash
         run: |
           set -euo pipefail
-          STA_BIN="$(command -v sta || true)"
-          if [ -z "$STA_BIN" ]; then
-            echo "ERROR: sta binary not found in PATH" >&2
-            exit 1
-          fi
-          "$STA_BIN" -version
-          python3 scripts/run_postroute_stress_sweep.py \
-            --ihp-dir stageb_artifacts/phase6a-B-02-ihp-sg13g2-raw \
-            --sky-dir stageb_artifacts/phase6a-B-01-sky130A-raw \
-            --ihp-pdk-root "$PWD/pdk_root/ciel/ihp-sg13/versions/${IHP_PDK_COMMIT}" \
-            --sky-pdk-root "$PWD/pdk_root/ciel/sky130/versions/${SKY_PDK_COMMIT}" \
-            --pdks ${{ inputs.pdks }} \
-            --sta-bin "$STA_BIN" \
-            --jobs 4 \
-            --out-dir reports/generated/sta_stress_sweep
+          docker run --rm \
+            --user "$(id -u):$(id -g)" \
+            -e HOME=/tmp \
+            -e PDKS \
+            -e IHP_PDK_COMMIT \
+            -e SKY_PDK_COMMIT \
+            -v "$PWD:/work" \
+            -w /work \
+            --entrypoint /bin/sh \
+            "$TOOL_IMAGE" -c '
+              set -eu
+              STA_BIN="$(command -v sta || true)"
+              if [ -z "$STA_BIN" ]; then
+                echo "ERROR: sta binary not found in PATH" >&2
+                exit 1
+              fi
+              "$STA_BIN" -version
+              python3 scripts/run_postroute_stress_sweep.py \
+                --ihp-dir stageb_artifacts/phase6a-B-02-ihp-sg13g2-raw \
+                --sky-dir stageb_artifacts/phase6a-B-01-sky130A-raw \
+                --ihp-pdk-root "$PWD/pdk_root/ciel/ihp-sg13/versions/${IHP_PDK_COMMIT}" \
+                --sky-pdk-root "$PWD/pdk_root/ciel/sky130/versions/${SKY_PDK_COMMIT}" \
+                --pdks $PDKS \
+                --sta-bin "$STA_BIN" \
+                --jobs 4 \
+                --out-dir reports/generated/sta_stress_sweep
+            '
 
       - name: Print summary to job log
         if: always()
@@ -98,7 +123,7 @@ jobs:
 
       - name: Upload stress sweep results
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: postroute-sta-stress-sweep
           path: reports/generated/sta_stress_sweep/
