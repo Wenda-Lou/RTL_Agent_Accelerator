@@ -5,9 +5,13 @@ simple"): Variant A, pure 8-bit synchronous byte bridge, **no BIST**;
 `ena`-qualified `wr_ready` and `rd_valid`; constant `uio_oe = 8'b1111_1100`;
 X-safe bitwise-AND output mask; and `FIFO_DEPTH = 4`.
 
-**D-10 remains OPEN.** The Phase 6A recommendation (IHP SG13G2 1x2 primary,
-SKY130 HD 1x2 backup, 20 ns / 50 MHz) is recorded but **not frozen** by this
-specification. The 24-pin contract below is independent of that later choice.
+**D-10 is APPROVED and FROZEN as H-03.** The frozen target is IHP SG13G2 1x2
+primary, with SKY130 HD 1x2 as an un-frozen fallback only, at 20 ns / 50 MHz,
+using `PL_RESIZER_HOLD_SLACK_MARGIN=0.3`,
+`GRT_RESIZER_HOLD_SLACK_MARGIN=0.25`, and `PL_TARGET_DENSITY_PCT=60`. The
+closure record and B-02/H-03/H-04/H-01 bracket are in
+[PHASE6A_FEASIBILITY_REPORT.md](PHASE6A_FEASIBILITY_REPORT.md). The 24-pin
+contract below remains independent of the target selection.
 
 This document is the authoritative interface contract for the promoted ASIC
 wrapper. It is frozen by the D-09-A4 decision and is the contract that Phase 6B
@@ -320,13 +324,35 @@ D-09-A4, as approved by the owner after Phase 6A independent review, freezes:
 5. **`FIFO_DEPTH = 4`** and the measured **six-frame serial-host saturation
    limit** documented in §6.
 
-The following items are **not frozen** by this document:
+**D-10 (process, tile geometry, clock/budget) — APPROVED and FROZEN as H-03.**
+The owner approved D-10 on the H-03 configuration:
 
-- **D-10** (process, tile geometry, clock/budget). The Phase 6A measured
-  recommendation is IHP SG13G2 1x2 as primary with SKY130 HD 1x2 as backup at
-  20 ns / 50 MHz; it requires a separate owner decision and is not part of the
-  D-09-A4 pin contract. This spec's pin behavior is independent of that
-  choice.
+- Primary target: IHP SG13G2 1x2 at `CLOCK_PERIOD=20 ns` (50 MHz), Variant A +
+  `FIFO_DEPTH=4`.
+- Backup: SKY130 HD 1x2 is an un-frozen fallback only; its slow-corner
+  max-slew warnings remain open, so it must not be promoted to primary without
+  resolving and re-hardening them.
+- H-03 process overrides: `PL_RESIZER_HOLD_SLACK_MARGIN=0.3`,
+  `GRT_RESIZER_HOLD_SLACK_MARGIN=0.25`, `PL_TARGET_DENSITY_PCT=60`.
+- Validated provenance: hardening run
+  [#53237875009](https://github.com/Wenda-Lou/RTL_Agent_Accelerator/actions/runs/53237875009),
+  OpenSTA stress-sweep run
+  [#53239465924](https://github.com/Wenda-Lou/RTL_Agent_Accelerator/actions/runs/53239465924),
+  GDS SHA-256
+  `0598dfb6d6a6e004830b37769dd009103c8c7985f4ce16976e552ca294fd8f3a`.
+  H-03 final instance utilization is 86.2839%, Setup WS +7.031452 ns
+  (`nom_slow_1p08V_125C`), Hold WS +0.324308 ns (`nom_fast_1p32V_m40C`), with
+  485 hold buffers, zero max-slew/cap/fanout violations, zero route/Magic DRC,
+  Netgen LVS PASS, and zero antenna violations.
+- Bracketed search: B-02 `0.10/0.05` PASS (80.74% utilization, Hold +0.1198 ns);
+  H-03 `0.30/0.25` PASS (86.28%, Hold +0.3243 ns, selected); H-04 `0.40/0.35`
+  signoff-clean but 87.97% utilization (>87% ceiling); H-01 `0.50/0.45` FAIL
+  (`DPL-0033`, 707 hold buffers). The full closure record is in
+  [PHASE6A_FEASIBILITY_REPORT.md](PHASE6A_FEASIBILITY_REPORT.md).
+
+D-10 is frozen without changing the D-09-A4 24-pin contract. The following
+items remain outside this document's freeze:
+
 - Any additional board-level or shuttle integration behavior outside the
   24-pin wrapper contract.
 

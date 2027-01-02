@@ -378,10 +378,14 @@ Dockerized LibreLane hardening runs (SKY130 HD 1x2 and IHP SG13G2 1x2 at
 and froze **D-09 as `D-09-A4` ("keep it simple")**: Variant A, pure 8-bit
 synchronous byte bridge, no BIST, `ena`-qualified `wr_ready`/`rd_valid`,
 constant `uio_oe = 8'b1111_1100`, X-safe output mask, `FIFO_DEPTH=4`, and the
-measured six-frame serial-host saturation limit. **D-10 remains OPEN**; the
-Phase 6A recommendation (IHP SG13G2 1x2 primary, SKY130 HD 1x2 backup at
-20 ns / 50 MHz) is not frozen. Evidence:
-[PHASE6A_FEASIBILITY_REPORT.md](PHASE6A_FEASIBILITY_REPORT.md) and
+measured six-frame serial-host saturation limit. **D-10 is APPROVED and
+FROZEN as H-03**: IHP SG13G2 1x2 primary, SKY130 HD 1x2 as an un-frozen
+fallback only, at 20 ns / 50 MHz, with `PL_RESIZER_HOLD_SLACK_MARGIN=0.3`,
+`GRT_RESIZER_HOLD_SLACK_MARGIN=0.25`, and `PL_TARGET_DENSITY_PCT=60`.
+H-03 hardening run `53237875009` and OpenSTA sweep `53239465924` (GDS SHA-256
+`0598dfb6d6a6e004830b37769dd009103c8c7985f4ce16976e552ca294fd8f3a`) and the
+B-02/H-03/H-04/H-01 bracket are recorded in
+[PHASE6A_FEASIBILITY_REPORT.md](PHASE6A_FEASIBILITY_REPORT.md). Evidence:
 `reports/asic/phase6a/`.
 
 **Phase 6B (complete on `phase6b-wrapper-dv-formal`; awaiting independent
@@ -399,5 +403,5 @@ reached **33 proved assertions** and **15/15 cover witnesses** (BMC depth 48,
 unbounded k-induction proof, cover depth 160) with the promoted wrapper and
 the untouched frozen core. Evidence:
 [PHASE6B_WRAPPER_REPORT.md](PHASE6B_WRAPPER_REPORT.md) and
-`reports/asic/phase6b/`. **D-10 remains OPEN** and Phase 6B is not merged into
+`reports/asic/phase6b/`. **D-10 is frozen as H-03** and Phase 6B is not merged into
 `main`.

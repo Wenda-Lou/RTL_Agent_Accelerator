@@ -1,7 +1,7 @@
 # Phase 6A Stage B — Official LibreLane Dual-PDK Feasibility Report
 
 **Stage B status:** COMPLETE — independent review returned **UNCONDITIONAL PASS** (final Stage B commit `e27736d`, GitHub Actions CI Run [#52868132416](https://github.com/Wenda-Lou/RTL_Agent_Accelerator/actions/runs/52868132416) green).
-**Decision status:** **D-09 APPROVED and FROZEN as `D-09-A4`**; **D-10 remains OPEN** (not frozen).
+**Decision status:** **D-09 APPROVED and FROZEN as `D-09-A4`**; **D-10 APPROVED and FROZEN as H-03** (owner-approved closure addendum below; the historical Stage B numbers remain unchanged).
 **Branch:** Stage B was developed on `phase6a-asic-feasibility` from baseline
 `2aa7a0680d2f9969a81b171718a930be9e9934ed` / tag `v1.0.0-mvp`.
 
@@ -12,10 +12,39 @@
 > `uio_oe = 8'b1111_1100`; X-safe bitwise AND output mask
 > (`selected_byte & {8{core_out_valid}}`); and `FIFO_DEPTH = 4`, with the
 > measured six-frame serial-host saturation limit documented explicitly.
-> **D-10 remains open**: the Phase 6A recommendations below (IHP SG13G2 1x2
-> primary / SKY130 HD 1x2 backup at 20 ns / 50 MHz) are recorded but not
-> frozen. Phase 6B proceeds under the frozen 24-pin contract; its
-> authoritative specification is added separately by the Phase 6B branch.
+> **D-10 remained open at Stage B closure**: the Phase 6A recommendations below
+> (IHP SG13G2 1x2 primary / SKY130 HD 1x2 backup at 20 ns / 50 MHz) were recorded
+> but not frozen at that time. The owner subsequently approved and froze D-10
+> as H-03 (see the closure addendum below). Phase 6B proceeds under the frozen
+> 24-pin contract; its authoritative specification is added separately by the
+> Phase 6B branch.
+>
+> **D-10 closure addendum (owner-approved).** The owner approved and froze
+> **D-10 as H-03**: IHP SG13G2 1x2 as primary, with SKY130 HD 1x2 as an
+> un-frozen fallback only (its slow-corner max-slew warnings remain open), at
+> `CLOCK_PERIOD=20 ns` (50 MHz), with `PL_RESIZER_HOLD_SLACK_MARGIN=0.3`,
+> `GRT_RESIZER_HOLD_SLACK_MARGIN=0.25`, and `PL_TARGET_DENSITY_PCT=60`.
+> Validated provenance: H-03 hardening run
+> [#53237875009](https://github.com/Wenda-Lou/RTL_Agent_Accelerator/actions/runs/53237875009),
+> OpenSTA stress-sweep run
+> [#53239465924](https://github.com/Wenda-Lou/RTL_Agent_Accelerator/actions/runs/53239465924),
+> GDS SHA-256
+> `0598dfb6d6a6e004830b37769dd009103c8c7985f4ce16976e552ca294fd8f3a`.
+> H-03: OpenDP_Util 76.935%, final instance utilization 86.2839%, Setup WS
+> +7.031452 ns (`nom_slow_1p08V_125C`), Hold WS +0.324308 ns
+> (`nom_fast_1p32V_m40C`), 485 hold buffers, wirelength 111,632 µm, vias 25,359,
+> max-slew/cap/fanout 0/0/0, route/Magic DRC 0/0, Netgen LVS PASS, antenna 0.
+> Stress cliffs: Setup Fmax 120.760 MHz derived; `ocv_derate_T20ns` Hold PASS
+> through ±25% (+0.1665 ns); `clock_uncertainty_T20ns` Hold PASS at 0.50 ns /
+> first fail 0.75 ns (linear crossing ≈0.5743 ns); `output_load_T20ns` DRV
+> clean through 0.100 pF; `combined_T20ns` moderate PASS / harsh FAIL_HOLD /
+> extreme FAIL_HOLD.
+> Bracket: **B-02** `0.10/0.05` PASS (80.74% utilization, Hold +0.1198 ns);
+> **H-03** `0.30/0.25` PASS (86.28%, Hold +0.3243 ns, selected);
+> **H-04** `0.40/0.35` signoff-clean but 87.97% utilization (>87% ceiling);
+> **H-01** `0.50/0.45` FAIL (`DPL-0033`, 707 hold buffers).
+> This addendum closes D-10 and leaves the historical Stage B numbers in this
+> report unchanged.
 
 This report records two real Tiny Tapeout-template, Dockerized LibreLane
 hardening runs of the corrected Phase 6A Variant A candidate, one per open
@@ -303,12 +332,12 @@ at depth 4 remains a contract truth; do not claim seven simultaneously
 accepted frames. If D-09 changes the status-bit equations or revives B, treat
 that as a new revision requiring local proofs plus a fresh Stage B run.
 
-### D-10 (still OPEN — not frozen)
+### D-10 (Stage B recommendation — subsequently frozen as H-03)
 
 **Phase 6A recommendation (un-frozen):** IHP SG13G2 1x2 as the primary target, with
 SKY130 HD 1x2 as backup, at `CLOCK_PERIOD=20 ns` (50 MHz), for Variant A +
 `FIFO_DEPTH=4`. The basis is the real Stage B evidence, not the Stage A
-proxy. D-10 is not decided by the D-09 approval and remains open:
+proxy. At Stage B closure D-10 was not decided by the D-09 approval and remained open; the owner-approved closure addendum above now freezes it as H-03:
 
 - IHP SG13G2 1x2 closes setup and hold across all three of its official
   corners with worst setup slack +7.8911 ns and worst hold slack +0.1198 ns,
@@ -376,7 +405,7 @@ The Stage B review ZIP is `SiliconPilot-V_Phase6A_StageB_Review.zip` in the
 repository root; it contains this report, the Stage A plan corrections, the
 curated evidence, the validator/tests/workflow, and key raw JSON/log summaries
 and prototypes under the ignored Stage B scratch directory. D-09 is closed
-and frozen as `D-09-A4`; D-10 remains open for a later owner decision.
+and frozen as `D-09-A4`; D-10 was subsequently approved and frozen as H-03 (closure addendum at the top of this report).
 
 ### Stage B exit validation (local, observed)
 

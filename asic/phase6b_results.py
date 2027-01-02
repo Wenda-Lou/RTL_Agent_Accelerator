@@ -605,7 +605,7 @@ def _validate_documents(root: Path, curated_dir: Path) -> list[str]:
         spec = spec_path.read_text(encoding="utf-8", errors="replace")
         for token in (
             "D-09-A4",
-            "D-10 remains OPEN",
+            "D-10 is APPROVED and FROZEN as H-03",
             "8'b1111_1100",
             "six-frame",
             "selected_byte & {8{core_out_valid}}",
@@ -990,7 +990,7 @@ def main() -> int:
         f"DV random completed frames: {summary['dv']['random']['completed_total']}; "
         f"formal tasks: {', '.join(sorted(summary['formal']['tasks']))}; "
         f"cover witnesses: {len(summary['formal']['witnesses'])}/{len(REQUIRED_COVERS)}; "
-        "D-09-A4 frozen, D-10 open"
+        "D-09-A4 frozen; Phase 6B evidence records D-10 OPEN (D-10 subsequently frozen as H-03)"
     )
     return 0
 

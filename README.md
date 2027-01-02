@@ -294,14 +294,20 @@ power, or independent holdout claim is made.
 Phase 6A subsequently closed: independent review returned UNCONDITIONAL PASS,
 and the owner approved and froze **D-09-A4** (Variant A pure synchronous byte
 bridge, no BIST, `ena`-qualified ready/valid, X-safe output mask,
-`FIFO_DEPTH=4`, six-frame serial-host saturation limit recorded). **D-10
-remains open** (the IHP SG13G2 1x2 / SKY130 HD 1x2 20 ns / 50 MHz
-recommendations are not frozen). Phase 6B wrapper pin-level DV and wrapper
-formal evidence is complete on `phase6b-wrapper-dv-formal` and awaits
-independent review; see
-[docs/PHASE6B_WRAPPER_REPORT.md](docs/PHASE6B_WRAPPER_REPORT.md) and the
-frozen [docs/ASIC_SPEC.md](docs/ASIC_SPEC.md). D-10 remains open and Phase 6B
-is not merged.
+`FIFO_DEPTH=4`, six-frame serial-host saturation limit recorded). **D-10 is
+APPROVED and FROZEN as H-03**: IHP SG13G2 1x2 primary, SKY130 HD 1x2 as an
+un-frozen fallback only (slow-corner max-slew still open), at 20 ns / 50 MHz,
+with `PL_RESIZER_HOLD_SLACK_MARGIN=0.3`, `GRT_RESIZER_HOLD_SLACK_MARGIN=0.25`,
+and `PL_TARGET_DENSITY_PCT=60`. H-03 hardening run `53237875009`, OpenSTA sweep
+`53239465924`, and GDS SHA-256
+`0598dfb6d6a6e004830b37769dd009103c8c7985f4ce16976e552ca294fd8f3a` validate the
+freeze; see [docs/PHASE6A_FEASIBILITY_REPORT.md](docs/PHASE6A_FEASIBILITY_REPORT.md)
+for the closure addendum and B-02/H-03/H-04/H-01 bracket. Phase 6B wrapper
+pin-level DV and wrapper formal evidence is complete on
+`phase6b-wrapper-dv-formal` and awaits independent review; see
+[docs/PHASE6B_WRAPPER_REPORT.md](docs/PHASE6B_WRAPPER_REPORT.md) and the frozen
+[docs/ASIC_SPEC.md](docs/ASIC_SPEC.md). D-10 is frozen as H-03; Phase 6B is not
+merged.
 
 ## License
 
