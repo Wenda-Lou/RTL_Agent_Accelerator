@@ -5,12 +5,6 @@ name: IHP SG13G2 hold-margin experiment (opt-in)
 # for ihp-sg13g2 only. The committed template config is never modified; the
 # three experiment keys are overridden only in the staged src/config.json.
 on:
-  # TEMPORARY branch-scoped push trigger for the controlled experiment; removed after runs.
-  push:
-    branches:
-      - phase6a-ihp-hold-sweep
-    paths:
-      - .github/workflows/ihp-hold-experiment.yml
   workflow_dispatch:
     inputs:
       exp_id:
