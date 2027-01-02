@@ -380,6 +380,7 @@ def run_one_point(
             "status": "error",
             "returncode": proc.returncode,
             "elapsed_s": elapsed_s,
+            "stdout_tail": (proc.stdout or "")[-3000:],
             "stderr_tail": (proc.stderr or "")[-600:],
         }
 
@@ -635,6 +636,12 @@ def main() -> int:
 
     err_count = payload["error_count"]
     print(f"Done in {payload['wall_seconds']}s: {len(records)} records, {err_count} errors")
+    if err_count:
+        first_error = next(r for r in records if r["status"] != "ok")
+        print("First error stdout tail:")
+        print(first_error.get("stdout_tail", ""))
+        print("First error stderr tail:")
+        print(first_error.get("stderr_tail", ""))
     print(f"  JSON: {json_path}")
     print(f"  CSV:  {csv_path}")
     print(f"  MD:   {md_path}")
