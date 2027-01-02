@@ -1,0 +1,75 @@
+SBY 19:53:19 [reports/generated/phase6b/formal/work/prove] Removing directory '[REPO]\reports\generated\phase6b\formal\work\prove'.
+SBY 19:53:19 [reports/generated/phase6b/formal/work/prove] Copy '[REPO]\rtl\sync_fifo.sv' to '[REPO]\reports\generated\phase6b\formal\work\prove\src\sync_fifo.sv'.
+SBY 19:53:19 [reports/generated/phase6b/formal/work/prove] Copy '[REPO]\rtl\int8_multiply_lanes.sv' to '[REPO]\reports\generated\phase6b\formal\work\prove\src\int8_multiply_lanes.sv'.
+SBY 19:53:19 [reports/generated/phase6b/formal/work/prove] Copy '[REPO]\rtl\dot_product_add_tree.sv' to '[REPO]\reports\generated\phase6b\formal\work\prove\src\dot_product_add_tree.sv'.
+SBY 19:53:19 [reports/generated/phase6b/formal/work/prove] Copy '[REPO]\rtl\dot_product_top.sv' to '[REPO]\reports\generated\phase6b\formal\work\prove\src\dot_product_top.sv'.
+SBY 19:53:19 [reports/generated/phase6b/formal/work/prove] Copy '[REPO]\asic\rtl\tt_um_wenda_siliconpilot.sv' to '[REPO]\reports\generated\phase6b\formal\work\prove\src\tt_um_wenda_siliconpilot.sv'.
+SBY 19:53:19 [reports/generated/phase6b/formal/work/prove] Copy '[REPO]\asic\formal\tt_wrapper_formal.sv' to '[REPO]\reports\generated\phase6b\formal\work\prove\src\tt_wrapper_formal.sv'.
+SBY 19:53:19 [reports/generated/phase6b/formal/work/prove] engine_0: smtbmc z3
+SBY 19:53:19 [reports/generated/phase6b/formal/work/prove] base: starting process "cd reports/generated/phase6b/formal/work/prove/src& yosys -ql ../model/design.log ../model/design.ys"
+SBY 19:53:19 [reports/generated/phase6b/formal/work/prove] base: finished (returncode=0)
+SBY 19:53:19 [reports/generated/phase6b/formal/work/prove] prep: starting process "cd reports/generated/phase6b/formal/work/prove/model& yosys -ql design_prep.log design_prep.ys"
+SBY 19:53:19 [reports/generated/phase6b/formal/work/prove] prep: finished (returncode=0)
+SBY 19:53:19 [reports/generated/phase6b/formal/work/prove] smt2: starting process "cd reports/generated/phase6b/formal/work/prove/model& yosys -ql design_smt2.log design_smt2.ys"
+SBY 19:53:19 [reports/generated/phase6b/formal/work/prove] smt2: finished (returncode=0)
+SBY 19:53:19 [reports/generated/phase6b/formal/work/prove] engine_0.basecase: starting process "cd reports/generated/phase6b/formal/work/prove& yosys-smtbmc -s z3 --presat --noprogress -t 20  --append 0 --dump-vcd engine_0/trace.vcd --dump-yw engine_0/trace.yw --dump-vlogtb engine_0/trace_tb.v --dump-smtc engine_0/trace.smtc model/design_smt2.smt2"
+SBY 19:53:19 [reports/generated/phase6b/formal/work/prove] engine_0.induction: starting process "cd reports/generated/phase6b/formal/work/prove& yosys-smtbmc -s z3 --presat -i --noprogress -t 20  --append 0 --dump-vcd engine_0/trace_induct.vcd --dump-yw engine_0/trace_induct.yw --dump-vlogtb engine_0/trace_induct_tb.v --dump-smtc engine_0/trace_induct.smtc model/design_smt2.smt2"
+SBY 19:53:19 [reports/generated/phase6b/formal/work/prove] engine_0.induction: ##   0:00:00  Solver: z3
+SBY 19:53:19 [reports/generated/phase6b/formal/work/prove] engine_0.induction: ##   0:00:00  Trying induction in step 20..
+SBY 19:53:19 [reports/generated/phase6b/formal/work/prove] engine_0.induction: ##   0:00:00  Trying induction in step 19..
+SBY 19:53:19 [reports/generated/phase6b/formal/work/prove] engine_0.induction: ##   0:00:00  Trying induction in step 18..
+SBY 19:53:19 [reports/generated/phase6b/formal/work/prove] engine_0.induction: ##   0:00:00  Temporal induction successful.
+SBY 19:53:19 [reports/generated/phase6b/formal/work/prove] engine_0.induction: ##   0:00:00  Status: passed
+SBY 19:53:19 [reports/generated/phase6b/formal/work/prove] engine_0.basecase: ##   0:00:00  Solver: z3
+SBY 19:53:19 [reports/generated/phase6b/formal/work/prove] engine_0.basecase: ##   0:00:00  Checking assumptions in step 0..
+SBY 19:53:19 [reports/generated/phase6b/formal/work/prove] engine_0.basecase: ##   0:00:00  Checking assertions in step 0..
+SBY 19:53:19 [reports/generated/phase6b/formal/work/prove] engine_0.basecase: ##   0:00:00  Checking assumptions in step 1..
+SBY 19:53:19 [reports/generated/phase6b/formal/work/prove] engine_0.basecase: ##   0:00:00  Checking assertions in step 1..
+SBY 19:53:19 [reports/generated/phase6b/formal/work/prove] engine_0.basecase: ##   0:00:00  Checking assumptions in step 2..
+SBY 19:53:19 [reports/generated/phase6b/formal/work/prove] engine_0.basecase: ##   0:00:00  Checking assertions in step 2..
+SBY 19:53:19 [reports/generated/phase6b/formal/work/prove] engine_0.basecase: ##   0:00:00  Checking assumptions in step 3..
+SBY 19:53:19 [reports/generated/phase6b/formal/work/prove] engine_0.basecase: ##   0:00:00  Checking assertions in step 3..
+SBY 19:53:19 [reports/generated/phase6b/formal/work/prove] engine_0.basecase: ##   0:00:00  Checking assumptions in step 4..
+SBY 19:53:19 [reports/generated/phase6b/formal/work/prove] engine_0.basecase: ##   0:00:00  Checking assertions in step 4..
+SBY 19:53:19 [reports/generated/phase6b/formal/work/prove] engine_0.basecase: ##   0:00:00  Checking assumptions in step 5..
+SBY 19:53:19 [reports/generated/phase6b/formal/work/prove] engine_0.basecase: ##   0:00:00  Checking assertions in step 5..
+SBY 19:53:19 [reports/generated/phase6b/formal/work/prove] engine_0.basecase: ##   0:00:00  Checking assumptions in step 6..
+SBY 19:53:19 [reports/generated/phase6b/formal/work/prove] engine_0.basecase: ##   0:00:00  Checking assertions in step 6..
+SBY 19:53:19 [reports/generated/phase6b/formal/work/prove] engine_0.basecase: ##   0:00:00  Checking assumptions in step 7..
+SBY 19:53:19 [reports/generated/phase6b/formal/work/prove] engine_0.basecase: ##   0:00:00  Checking assertions in step 7..
+SBY 19:53:19 [reports/generated/phase6b/formal/work/prove] engine_0.basecase: ##   0:00:00  Checking assumptions in step 8..
+SBY 19:53:19 [reports/generated/phase6b/formal/work/prove] engine_0.basecase: ##   0:00:00  Checking assertions in step 8..
+SBY 19:53:19 [reports/generated/phase6b/formal/work/prove] engine_0.basecase: ##   0:00:00  Checking assumptions in step 9..
+SBY 19:53:19 [reports/generated/phase6b/formal/work/prove] engine_0.basecase: ##   0:00:00  Checking assertions in step 9..
+SBY 19:53:19 [reports/generated/phase6b/formal/work/prove] engine_0.basecase: ##   0:00:00  Checking assumptions in step 10..
+SBY 19:53:19 [reports/generated/phase6b/formal/work/prove] engine_0.basecase: ##   0:00:00  Checking assertions in step 10..
+SBY 19:53:19 [reports/generated/phase6b/formal/work/prove] engine_0.basecase: ##   0:00:00  Checking assumptions in step 11..
+SBY 19:53:19 [reports/generated/phase6b/formal/work/prove] engine_0.basecase: ##   0:00:00  Checking assertions in step 11..
+SBY 19:53:19 [reports/generated/phase6b/formal/work/prove] engine_0.basecase: ##   0:00:00  Checking assumptions in step 12..
+SBY 19:53:19 [reports/generated/phase6b/formal/work/prove] engine_0.basecase: ##   0:00:00  Checking assertions in step 12..
+SBY 19:53:20 [reports/generated/phase6b/formal/work/prove] engine_0.basecase: ##   0:00:00  Checking assumptions in step 13..
+SBY 19:53:20 [reports/generated/phase6b/formal/work/prove] engine_0.basecase: ##   0:00:00  Checking assertions in step 13..
+SBY 19:53:20 [reports/generated/phase6b/formal/work/prove] engine_0.basecase: ##   0:00:00  Checking assumptions in step 14..
+SBY 19:53:20 [reports/generated/phase6b/formal/work/prove] engine_0.basecase: ##   0:00:00  Checking assertions in step 14..
+SBY 19:53:20 [reports/generated/phase6b/formal/work/prove] engine_0.basecase: ##   0:00:00  Checking assumptions in step 15..
+SBY 19:53:20 [reports/generated/phase6b/formal/work/prove] engine_0.basecase: ##   0:00:00  Checking assertions in step 15..
+SBY 19:53:20 [reports/generated/phase6b/formal/work/prove] engine_0.basecase: ##   0:00:00  Checking assumptions in step 16..
+SBY 19:53:20 [reports/generated/phase6b/formal/work/prove] engine_0.basecase: ##   0:00:00  Checking assertions in step 16..
+SBY 19:53:20 [reports/generated/phase6b/formal/work/prove] engine_0.basecase: ##   0:00:00  Checking assumptions in step 17..
+SBY 19:53:20 [reports/generated/phase6b/formal/work/prove] engine_0.basecase: ##   0:00:00  Checking assertions in step 17..
+SBY 19:53:20 [reports/generated/phase6b/formal/work/prove] engine_0.basecase: ##   0:00:00  Checking assumptions in step 18..
+SBY 19:53:20 [reports/generated/phase6b/formal/work/prove] engine_0.basecase: ##   0:00:01  Checking assertions in step 18..
+SBY 19:53:20 [reports/generated/phase6b/formal/work/prove] engine_0.basecase: ##   0:00:01  Checking assumptions in step 19..
+SBY 19:53:21 [reports/generated/phase6b/formal/work/prove] engine_0.basecase: ##   0:00:01  Checking assertions in step 19..
+SBY 19:53:21 [reports/generated/phase6b/formal/work/prove] engine_0.basecase: ##   0:00:01  Status: passed
+SBY 19:53:21 [reports/generated/phase6b/formal/work/prove] engine_0.induction: finished (returncode=0)
+SBY 19:53:21 [reports/generated/phase6b/formal/work/prove] engine_0.induction: Status returned by engine for induction: pass
+SBY 19:53:21 [reports/generated/phase6b/formal/work/prove] engine_0.basecase: finished (returncode=0)
+SBY 19:53:21 [reports/generated/phase6b/formal/work/prove] engine_0.basecase: Status returned by engine for basecase: pass
+SBY 19:53:21 [reports/generated/phase6b/formal/work/prove] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:02 (2)
+SBY 19:53:21 [reports/generated/phase6b/formal/work/prove] summary: Elapsed process time unvailable on Windows
+SBY 19:53:21 [reports/generated/phase6b/formal/work/prove] summary: engine_0 (smtbmc z3) returned pass for basecase
+SBY 19:53:21 [reports/generated/phase6b/formal/work/prove] summary: engine_0 (smtbmc z3) returned pass for induction
+SBY 19:53:21 [reports/generated/phase6b/formal/work/prove] summary: engine_0 did not produce any traces
+SBY 19:53:21 [reports/generated/phase6b/formal/work/prove] summary: successful proof by k-induction.
+SBY 19:53:21 [reports/generated/phase6b/formal/work/prove] DONE (PASS, rc=0)

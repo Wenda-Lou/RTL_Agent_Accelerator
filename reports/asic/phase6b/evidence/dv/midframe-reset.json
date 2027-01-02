@@ -1,0 +1,296 @@
+{
+  "checks": {
+    "completed_frame_checks": 7,
+    "output_x_state_samples": 308,
+    "pin_contract_samples": 309,
+    "read_byte_value_checks": 42,
+    "uio_oe_constant_checks": 309
+  },
+  "completion_count": 7,
+  "completion_history": [
+    {
+      "accepted_cycle": 12,
+      "actual": 11,
+      "completed_cycle": 18,
+      "expected": 11,
+      "expected_int24_hex": "0x00000b",
+      "input_word_hex": "0x04030201f516f50b",
+      "latency_cycles": 6,
+      "raw_int24_hex": "0x00000b",
+      "read_bytes_hex": [
+        "0x0b",
+        "0x00",
+        "0x00"
+      ],
+      "tx_id": 1
+    },
+    {
+      "accepted_cycle": 32,
+      "actual": 12,
+      "completed_cycle": 38,
+      "expected": 12,
+      "expected_int24_hex": "0x00000c",
+      "input_word_hex": "0x04030201f418f40c",
+      "latency_cycles": 6,
+      "raw_int24_hex": "0x00000c",
+      "read_bytes_hex": [
+        "0x0c",
+        "0x00",
+        "0x00"
+      ],
+      "tx_id": 2
+    },
+    {
+      "accepted_cycle": 53,
+      "actual": 13,
+      "completed_cycle": 59,
+      "expected": 13,
+      "expected_int24_hex": "0x00000d",
+      "input_word_hex": "0x04030201f31af30d",
+      "latency_cycles": 6,
+      "raw_int24_hex": "0x00000d",
+      "read_bytes_hex": [
+        "0x0d",
+        "0x00",
+        "0x00"
+      ],
+      "tx_id": 3
+    },
+    {
+      "accepted_cycle": 75,
+      "actual": 14,
+      "completed_cycle": 81,
+      "expected": 14,
+      "expected_int24_hex": "0x00000e",
+      "input_word_hex": "0x04030201f21cf20e",
+      "latency_cycles": 6,
+      "raw_int24_hex": "0x00000e",
+      "read_bytes_hex": [
+        "0x0e",
+        "0x00",
+        "0x00"
+      ],
+      "tx_id": 4
+    },
+    {
+      "accepted_cycle": 98,
+      "actual": 15,
+      "completed_cycle": 104,
+      "expected": 15,
+      "expected_int24_hex": "0x00000f",
+      "input_word_hex": "0x04030201f11ef10f",
+      "latency_cycles": 6,
+      "raw_int24_hex": "0x00000f",
+      "read_bytes_hex": [
+        "0x0f",
+        "0x00",
+        "0x00"
+      ],
+      "tx_id": 5
+    },
+    {
+      "accepted_cycle": 122,
+      "actual": 16,
+      "completed_cycle": 128,
+      "expected": 16,
+      "expected_int24_hex": "0x000010",
+      "input_word_hex": "0x04030201f020f010",
+      "latency_cycles": 6,
+      "raw_int24_hex": "0x000010",
+      "read_bytes_hex": [
+        "0x10",
+        "0x00",
+        "0x00"
+      ],
+      "tx_id": 6
+    },
+    {
+      "accepted_cycle": 147,
+      "actual": 17,
+      "completed_cycle": 153,
+      "expected": 17,
+      "expected_int24_hex": "0x000011",
+      "input_word_hex": "0x04030201ef22ef11",
+      "latency_cycles": 6,
+      "raw_int24_hex": "0x000011",
+      "read_bytes_hex": [
+        "0x11",
+        "0x00",
+        "0x00"
+      ],
+      "tx_id": 7
+    }
+  ],
+  "completion_sequence_sha256": "1da7875b4a81dae1ddfa1801811490973978b7b4aae20112e1d7a6cce4110e29",
+  "counters": {
+    "busy_write_attempts": 0,
+    "ena_low_cycles": 0,
+    "frames_accepted": 7,
+    "frames_completed": 7,
+    "read_bubble_cycles": 42,
+    "read_offer_cycles": 70,
+    "read_stall_cycles": 0,
+    "read_transfers": 21,
+    "reset_aborted_read_bytes": 0,
+    "reset_aborted_write_bytes": 28,
+    "reset_edges": 7,
+    "write_offer_cycles": 91,
+    "write_transfers": 84
+  },
+  "cycles": 154,
+  "error_counts": {
+    "arithmetic": 0,
+    "ordering": 0,
+    "protocol": 0,
+    "simulation": 0,
+    "x_state": 0
+  },
+  "fifo_depth": 4,
+  "phase": "Phase 6B wrapper DV",
+  "reset_events": [
+    {
+      "bytes_written_before_reset": 1,
+      "cycle": 2,
+      "flushed_frames": 0,
+      "outstanding_before": 0,
+      "read_bytes_before_reset": 0
+    },
+    {
+      "bytes_written_before_reset": 2,
+      "cycle": 22,
+      "flushed_frames": 0,
+      "outstanding_before": 0,
+      "read_bytes_before_reset": 0
+    },
+    {
+      "bytes_written_before_reset": 3,
+      "cycle": 43,
+      "flushed_frames": 0,
+      "outstanding_before": 0,
+      "read_bytes_before_reset": 0
+    },
+    {
+      "bytes_written_before_reset": 4,
+      "cycle": 65,
+      "flushed_frames": 0,
+      "outstanding_before": 0,
+      "read_bytes_before_reset": 0
+    },
+    {
+      "bytes_written_before_reset": 5,
+      "cycle": 88,
+      "flushed_frames": 0,
+      "outstanding_before": 0,
+      "read_bytes_before_reset": 0
+    },
+    {
+      "bytes_written_before_reset": 6,
+      "cycle": 112,
+      "flushed_frames": 0,
+      "outstanding_before": 0,
+      "read_bytes_before_reset": 0
+    },
+    {
+      "bytes_written_before_reset": 7,
+      "cycle": 137,
+      "flushed_frames": 0,
+      "outstanding_before": 0,
+      "read_bytes_before_reset": 0
+    }
+  ],
+  "runtime": {
+    "cocotb": "2.1.0",
+    "python": "3.12.14",
+    "simulator": "icarus",
+    "simulator_version": "Icarus Verilog version 14.0 (devel) (s20260301-1708-geb2f75a2a-dirty)"
+  },
+  "scenario": "wrapper-directed-midframe-reset",
+  "schema": 1,
+  "scoreboard": {
+    "accepted": 7,
+    "capacity_limit": 6,
+    "completed": 7,
+    "fifo_depth": 4,
+    "flushed": 0,
+    "input_buffer_capacity": 1,
+    "max_outstanding": 1,
+    "next_tx_id": 8,
+    "outstanding": 0,
+    "queue_length": 0,
+    "saturation_limit_frames": 6
+  },
+  "seed": null,
+  "status": "PASS",
+  "target_frames": null,
+  "test_metrics": {
+    "directed_midframe_reset": {
+      "aborted_bytes_total": 28,
+      "cases": [
+        {
+          "bytes_written_before_reset": 1,
+          "ghost_outputs": 0,
+          "passed": true,
+          "post_reset_clean_result": 11,
+          "reset_cleared_in_buf_valid_q": true,
+          "reset_cleared_rd_idx_q": true,
+          "reset_cleared_wr_idx_q": true
+        },
+        {
+          "bytes_written_before_reset": 2,
+          "ghost_outputs": 0,
+          "passed": true,
+          "post_reset_clean_result": 12,
+          "reset_cleared_in_buf_valid_q": true,
+          "reset_cleared_rd_idx_q": true,
+          "reset_cleared_wr_idx_q": true
+        },
+        {
+          "bytes_written_before_reset": 3,
+          "ghost_outputs": 0,
+          "passed": true,
+          "post_reset_clean_result": 13,
+          "reset_cleared_in_buf_valid_q": true,
+          "reset_cleared_rd_idx_q": true,
+          "reset_cleared_wr_idx_q": true
+        },
+        {
+          "bytes_written_before_reset": 4,
+          "ghost_outputs": 0,
+          "passed": true,
+          "post_reset_clean_result": 14,
+          "reset_cleared_in_buf_valid_q": true,
+          "reset_cleared_rd_idx_q": true,
+          "reset_cleared_wr_idx_q": true
+        },
+        {
+          "bytes_written_before_reset": 5,
+          "ghost_outputs": 0,
+          "passed": true,
+          "post_reset_clean_result": 15,
+          "reset_cleared_in_buf_valid_q": true,
+          "reset_cleared_rd_idx_q": true,
+          "reset_cleared_wr_idx_q": true
+        },
+        {
+          "bytes_written_before_reset": 6,
+          "ghost_outputs": 0,
+          "passed": true,
+          "post_reset_clean_result": 16,
+          "reset_cleared_in_buf_valid_q": true,
+          "reset_cleared_rd_idx_q": true,
+          "reset_cleared_wr_idx_q": true
+        },
+        {
+          "bytes_written_before_reset": 7,
+          "ghost_outputs": 0,
+          "passed": true,
+          "post_reset_clean_result": 17,
+          "reset_cleared_in_buf_valid_q": true,
+          "reset_cleared_rd_idx_q": true,
+          "reset_cleared_wr_idx_q": true
+        }
+      ],
+      "reset_edges": 7
+    }
+  }
+}

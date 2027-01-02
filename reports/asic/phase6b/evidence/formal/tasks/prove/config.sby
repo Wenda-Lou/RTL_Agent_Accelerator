@@ -1,0 +1,28 @@
+# SymbiYosys tasks for the Phase 6B Tiny Tapeout wrapper formal contract.
+# Run from the repository root, for example:
+#   sby -f -d reports/generated/phase6b/formal/work/bmc asic/formal/tt_wrapper.sby bmc
+# Tasks: bmc, prove, cover.  FIFO_DEPTH=4, the frozen D-09-A4 configuration.
+# The promoted wrapper and all four frozen core RTL files are elaborated
+# unchanged; read_slang resolves the checked hierarchical observations of the
+# wrapper and of the untouched dot_product_top.  No behavioral replacement or
+# copied datapath is used.
+
+[options]
+mode prove
+depth 20
+timeout 1800
+
+[engines]
+smtbmc z3
+
+[script]
+read_slang --formal --top tt_wrapper_formal -G FIFO_DEPTH=4 tt_um_wenda_siliconpilot.sv sync_fifo.sv int8_multiply_lanes.sv dot_product_add_tree.sv dot_product_top.sv tt_wrapper_formal.sv
+prep -top tt_wrapper_formal
+
+[files]
+rtl/sync_fifo.sv
+rtl/int8_multiply_lanes.sv
+rtl/dot_product_add_tree.sv
+rtl/dot_product_top.sv
+asic/rtl/tt_um_wenda_siliconpilot.sv
+asic/formal/tt_wrapper_formal.sv

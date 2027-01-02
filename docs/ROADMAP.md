@@ -369,7 +369,7 @@ power, and generalizable AI repair claims are outside this MVP record.
 Final Phase 5 evidence is in
 [PHASE5_SYNTHESIS_REPORT.md](PHASE5_SYNTHESIS_REPORT.md).
 
-## Phase 6 — ASIC feasibility, wrapper DV, and wrapper formal (in progress)
+## Phase 6 — ASIC feasibility, wrapper DV, and wrapper formal
 
 **Phase 6A closure (owner-approved):** Stage A and Stage B explored a Tiny
 Tapeout 24-pin feasibility wrapper under `asic/` and completed two real
@@ -384,6 +384,20 @@ Phase 6A recommendation (IHP SG13G2 1x2 primary, SKY130 HD 1x2 backup at
 [PHASE6A_FEASIBILITY_REPORT.md](PHASE6A_FEASIBILITY_REPORT.md) and
 `reports/asic/phase6a/`.
 
-**Phase 6B (in progress on `phase6b-wrapper-dv-formal`):** full-chip wrapper
-contract, pin-level cocotb verification, wrapper formal proofs, and evidence
-await independent review. It is not merged into `main` during this phase.
+**Phase 6B (complete on `phase6b-wrapper-dv-formal`; awaiting independent
+review, not merged):** the authoritative D-09-A4 contract is
+[ASIC_SPEC.md](ASIC_SPEC.md). The promoted wrapper
+`asic/rtl/tt_um_wenda_siliconpilot.sv` is byte-identical to the reviewed
+Phase 6A Variant A source (SHA-256
+`3dc3878cc2f0cd6fc8ca75590f0428999ee6dc8c923dc14aa26cef35f30d9a3b`). Pin-level
+cocotb DV passed five directed scenarios (arithmetic extremes and byte-2 sign
+extension, mid-frame reset after 1–7 bytes, busy write rejection, `ena == 0`
+isolation, and six-frame saturation) plus four deterministic seeds with
+2,600 completed frames each: **10,400 completed random transactions** with
+zero arithmetic, ordering, protocol, or X-state errors. Wrapper formal
+reached **33 proved assertions** and **15/15 cover witnesses** (BMC depth 48,
+unbounded k-induction proof, cover depth 160) with the promoted wrapper and
+the untouched frozen core. Evidence:
+[PHASE6B_WRAPPER_REPORT.md](PHASE6B_WRAPPER_REPORT.md) and
+`reports/asic/phase6b/`. **D-10 remains OPEN** and Phase 6B is not merged into
+`main`.

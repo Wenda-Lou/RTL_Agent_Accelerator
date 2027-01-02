@@ -3,10 +3,14 @@
 
 from __future__ import annotations
 
+import hashlib
 import os
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+PHASE6B_WRAPPER_SHA256 = (
+    "3dc3878cc2f0cd6fc8ca75590f0428999ee6dc8c923dc14aa26cef35f30d9a3b"
+)
 
 REQUIRED_FILES = (
     ".editorconfig",
@@ -191,6 +195,66 @@ REQUIRED_FILES = (
     "reports/asic/phase6a/evidence/ihp-sg13g2/cell_types.csv",
     "reports/asic/phase6a/evidence/ihp-sg13g2/config_summary.json",
     "reports/asic/phase6a/evidence/ihp-sg13g2/gds_digest.json",
+    "docs/ASIC_SPEC.md",
+    "docs/PHASE6B_WRAPPER_REPORT.md",
+    "asic/rtl/tt_um_wenda_siliconpilot.sv",
+    "asic/verification/README.md",
+    "asic/verification/__init__.py",
+    "asic/verification/cocotb/__init__.py",
+    "asic/verification/cocotb/wrapper_harness.py",
+    "asic/verification/cocotb/wrapper_scoreboard.py",
+    "asic/verification/cocotb/wrapper_helpers.py",
+    "asic/verification/cocotb/tests/test_wrapper_directed.py",
+    "asic/verification/cocotb/tests/test_wrapper_random.py",
+    "asic/formal/README.md",
+    "asic/formal/tt_wrapper.sby",
+    "asic/formal/tt_wrapper_formal.sv",
+    "asic/formal/tt_wrapper_results.py",
+    "asic/phase6b_constants.py",
+    "asic/phase6b_results.py",
+    "scripts/run_phase6b_wrapper_dv.py",
+    "scripts/run_phase6b_wrapper_formal.py",
+    "scripts/run_phase6b_wrapper.py",
+    "tests/test_phase6b_wrapper_validation.py",
+    "reports/asic/phase6b/README.md",
+    "reports/asic/phase6b/results.json",
+    "reports/asic/phase6b/SHA256SUMS.txt",
+    "reports/asic/phase6b/evidence/dv/arithmetic.json",
+    "reports/asic/phase6b/evidence/dv/midframe-reset.json",
+    "reports/asic/phase6b/evidence/dv/busy-write-rejection.json",
+    "reports/asic/phase6b/evidence/dv/ena-isolation.json",
+    "reports/asic/phase6b/evidence/dv/six-frame-saturation.json",
+    "reports/asic/phase6b/evidence/dv/random-s6101.json",
+    "reports/asic/phase6b/evidence/dv/random-s6203.json",
+    "reports/asic/phase6b/evidence/dv/random-s6301.json",
+    "reports/asic/phase6b/evidence/dv/random-s6407.json",
+    "reports/asic/phase6b/evidence/formal/tasks/bmc/status.txt",
+    "reports/asic/phase6b/evidence/formal/tasks/bmc/config.sby",
+    "reports/asic/phase6b/evidence/formal/tasks/bmc/logfile.txt",
+    "reports/asic/phase6b/evidence/formal/tasks/bmc/results.xml",
+    "reports/asic/phase6b/evidence/formal/tasks/prove/status.txt",
+    "reports/asic/phase6b/evidence/formal/tasks/prove/config.sby",
+    "reports/asic/phase6b/evidence/formal/tasks/prove/logfile.txt",
+    "reports/asic/phase6b/evidence/formal/tasks/prove/results.xml",
+    "reports/asic/phase6b/evidence/formal/tasks/cover/status.txt",
+    "reports/asic/phase6b/evidence/formal/tasks/cover/config.sby",
+    "reports/asic/phase6b/evidence/formal/tasks/cover/logfile.txt",
+    "reports/asic/phase6b/evidence/formal/tasks/cover/results.xml",
+    "reports/asic/phase6b/evidence/formal/witnesses/C01_first_write_byte_accepted.vcd",
+    "reports/asic/phase6b/evidence/formal/witnesses/C02_frame_buffer_filled.vcd",
+    "reports/asic/phase6b/evidence/formal/witnesses/C03_core_input_handshake.vcd",
+    "reports/asic/phase6b/evidence/formal/witnesses/C04_core_input_stall.vcd",
+    "reports/asic/phase6b/evidence/formal/witnesses/C05_core_result_valid.vcd",
+    "reports/asic/phase6b/evidence/formal/witnesses/C06_read_byte0_handshake.vcd",
+    "reports/asic/phase6b/evidence/formal/witnesses/C07_read_byte1_handshake.vcd",
+    "reports/asic/phase6b/evidence/formal/witnesses/C08_read_byte2_handshake_pops.vcd",
+    "reports/asic/phase6b/evidence/formal/witnesses/C09_ena_low_blocks_pending_result.vcd",
+    "reports/asic/phase6b/evidence/formal/witnesses/C10_busy_write_rejected.vcd",
+    "reports/asic/phase6b/evidence/formal/witnesses/C11_mid_frame_reset_asserted.vcd",
+    "reports/asic/phase6b/evidence/formal/witnesses/C12_six_frame_saturation.vcd",
+    "reports/asic/phase6b/evidence/formal/witnesses/C13_seventh_frame_refused.vcd",
+    "reports/asic/phase6b/evidence/formal/witnesses/C14_reset_after_a_result.vcd",
+    "reports/asic/phase6b/evidence/formal/witnesses/C15_recovered_frame_after_reset.vcd",
 )
 
 AREA_READMES = (
@@ -284,6 +348,34 @@ def validate() -> list[str]:
         errors.append(
             f"expected 11 Phase 3B mutant patches (M01-M10 and E01), found {len(mutation_patches)}"
         )
+    phase6b_witnesses = list(
+        (ROOT / "reports" / "asic" / "phase6b" / "evidence" / "formal" / "witnesses").glob(
+            "*.vcd"
+        )
+    )
+    if len(phase6b_witnesses) != 15:
+        errors.append(
+            "expected 15 curated Phase 6B wrapper cover VCD witnesses, "
+            f"found {len(phase6b_witnesses)}"
+        )
+    phase6b_wrapper = ROOT / "asic" / "rtl" / "tt_um_wenda_siliconpilot.sv"
+    phase6a_wrapper = ROOT / "asic" / "phase6a" / "tt_um_wenda_siliconpilot.sv"
+    if (
+        phase6b_wrapper.is_file()
+        and hashlib.sha256(phase6b_wrapper.read_bytes()).hexdigest()
+        != PHASE6B_WRAPPER_SHA256
+    ):
+        errors.append(
+            "promoted Phase 6B wrapper does not match the reviewed SHA-256"
+        )
+    if (
+        phase6b_wrapper.is_file()
+        and phase6a_wrapper.is_file()
+        and phase6b_wrapper.read_bytes() != phase6a_wrapper.read_bytes()
+    ):
+        errors.append(
+            "promoted Phase 6B wrapper is not byte-identical to the reviewed Stage B source"
+        )
 
     allowed_agent_files = {
         "agent/README.md",
@@ -324,6 +416,10 @@ def main() -> int:
     print(
         "Phase 3B mutation-benchmark required definitions, validator, workflow, "
         "curated evidence, and CEX witnesses are also present."
+    )
+    print(
+        "Phase 6B wrapper DV/formal sources, ASIC spec/report, curated evidence, "
+        "15 cover witnesses, and the promoted wrapper SHA are present."
     )
     print(
         "This is repository hygiene only; it is not a substitute for "

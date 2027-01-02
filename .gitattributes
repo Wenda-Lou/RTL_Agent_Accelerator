@@ -20,3 +20,6 @@ reports/phase3a/top/diagnostics/induction_missing_pointer_bounds_d1/logfile_indu
 reports/phase3a/integrity/witnesses/**/*.vcd binary -eol
 # Curated Phase 3B formal counterexample VCDs are exact byte evidence.
 reports/phase3b/witnesses/*.vcd binary -eol
+
+# Curated Phase 6B wrapper cover witness VCDs are exact byte evidence.
+reports/asic/phase6b/evidence/formal/witnesses/*.vcd binary -eol

@@ -1,0 +1,120 @@
+SBY 19:51:43 [reports/generated/phase6b/formal/work/bmc] Removing directory '[REPO]\reports\generated\phase6b\formal\work\bmc'.
+SBY 19:51:43 [reports/generated/phase6b/formal/work/bmc] Copy '[REPO]\rtl\sync_fifo.sv' to '[REPO]\reports\generated\phase6b\formal\work\bmc\src\sync_fifo.sv'.
+SBY 19:51:43 [reports/generated/phase6b/formal/work/bmc] Copy '[REPO]\rtl\int8_multiply_lanes.sv' to '[REPO]\reports\generated\phase6b\formal\work\bmc\src\int8_multiply_lanes.sv'.
+SBY 19:51:43 [reports/generated/phase6b/formal/work/bmc] Copy '[REPO]\rtl\dot_product_add_tree.sv' to '[REPO]\reports\generated\phase6b\formal\work\bmc\src\dot_product_add_tree.sv'.
+SBY 19:51:43 [reports/generated/phase6b/formal/work/bmc] Copy '[REPO]\rtl\dot_product_top.sv' to '[REPO]\reports\generated\phase6b\formal\work\bmc\src\dot_product_top.sv'.
+SBY 19:51:43 [reports/generated/phase6b/formal/work/bmc] Copy '[REPO]\asic\rtl\tt_um_wenda_siliconpilot.sv' to '[REPO]\reports\generated\phase6b\formal\work\bmc\src\tt_um_wenda_siliconpilot.sv'.
+SBY 19:51:43 [reports/generated/phase6b/formal/work/bmc] Copy '[REPO]\asic\formal\tt_wrapper_formal.sv' to '[REPO]\reports\generated\phase6b\formal\work\bmc\src\tt_wrapper_formal.sv'.
+SBY 19:51:43 [reports/generated/phase6b/formal/work/bmc] engine_0: smtbmc z3
+SBY 19:51:43 [reports/generated/phase6b/formal/work/bmc] base: starting process "cd reports/generated/phase6b/formal/work/bmc/src& yosys -ql ../model/design.log ../model/design.ys"
+SBY 19:51:43 [reports/generated/phase6b/formal/work/bmc] base: finished (returncode=0)
+SBY 19:51:43 [reports/generated/phase6b/formal/work/bmc] prep: starting process "cd reports/generated/phase6b/formal/work/bmc/model& yosys -ql design_prep.log design_prep.ys"
+SBY 19:51:43 [reports/generated/phase6b/formal/work/bmc] prep: finished (returncode=0)
+SBY 19:51:43 [reports/generated/phase6b/formal/work/bmc] smt2: starting process "cd reports/generated/phase6b/formal/work/bmc/model& yosys -ql design_smt2.log design_smt2.ys"
+SBY 19:51:43 [reports/generated/phase6b/formal/work/bmc] smt2: finished (returncode=0)
+SBY 19:51:43 [reports/generated/phase6b/formal/work/bmc] engine_0: starting process "cd reports/generated/phase6b/formal/work/bmc& yosys-smtbmc -s z3 --presat --noprogress -t 48  --append 0 --dump-vcd engine_0/trace.vcd --dump-yw engine_0/trace.yw --dump-vlogtb engine_0/trace_tb.v --dump-smtc engine_0/trace.smtc model/design_smt2.smt2"
+SBY 19:51:43 [reports/generated/phase6b/formal/work/bmc] engine_0: ##   0:00:00  Solver: z3
+SBY 19:51:43 [reports/generated/phase6b/formal/work/bmc] engine_0: ##   0:00:00  Checking assumptions in step 0..
+SBY 19:51:43 [reports/generated/phase6b/formal/work/bmc] engine_0: ##   0:00:00  Checking assertions in step 0..
+SBY 19:51:43 [reports/generated/phase6b/formal/work/bmc] engine_0: ##   0:00:00  Checking assumptions in step 1..
+SBY 19:51:43 [reports/generated/phase6b/formal/work/bmc] engine_0: ##   0:00:00  Checking assertions in step 1..
+SBY 19:51:43 [reports/generated/phase6b/formal/work/bmc] engine_0: ##   0:00:00  Checking assumptions in step 2..
+SBY 19:51:43 [reports/generated/phase6b/formal/work/bmc] engine_0: ##   0:00:00  Checking assertions in step 2..
+SBY 19:51:43 [reports/generated/phase6b/formal/work/bmc] engine_0: ##   0:00:00  Checking assumptions in step 3..
+SBY 19:51:43 [reports/generated/phase6b/formal/work/bmc] engine_0: ##   0:00:00  Checking assertions in step 3..
+SBY 19:51:43 [reports/generated/phase6b/formal/work/bmc] engine_0: ##   0:00:00  Checking assumptions in step 4..
+SBY 19:51:43 [reports/generated/phase6b/formal/work/bmc] engine_0: ##   0:00:00  Checking assertions in step 4..
+SBY 19:51:43 [reports/generated/phase6b/formal/work/bmc] engine_0: ##   0:00:00  Checking assumptions in step 5..
+SBY 19:51:43 [reports/generated/phase6b/formal/work/bmc] engine_0: ##   0:00:00  Checking assertions in step 5..
+SBY 19:51:43 [reports/generated/phase6b/formal/work/bmc] engine_0: ##   0:00:00  Checking assumptions in step 6..
+SBY 19:51:44 [reports/generated/phase6b/formal/work/bmc] engine_0: ##   0:00:00  Checking assertions in step 6..
+SBY 19:51:44 [reports/generated/phase6b/formal/work/bmc] engine_0: ##   0:00:00  Checking assumptions in step 7..
+SBY 19:51:44 [reports/generated/phase6b/formal/work/bmc] engine_0: ##   0:00:00  Checking assertions in step 7..
+SBY 19:51:44 [reports/generated/phase6b/formal/work/bmc] engine_0: ##   0:00:00  Checking assumptions in step 8..
+SBY 19:51:44 [reports/generated/phase6b/formal/work/bmc] engine_0: ##   0:00:00  Checking assertions in step 8..
+SBY 19:51:44 [reports/generated/phase6b/formal/work/bmc] engine_0: ##   0:00:00  Checking assumptions in step 9..
+SBY 19:51:44 [reports/generated/phase6b/formal/work/bmc] engine_0: ##   0:00:00  Checking assertions in step 9..
+SBY 19:51:44 [reports/generated/phase6b/formal/work/bmc] engine_0: ##   0:00:00  Checking assumptions in step 10..
+SBY 19:51:44 [reports/generated/phase6b/formal/work/bmc] engine_0: ##   0:00:00  Checking assertions in step 10..
+SBY 19:51:44 [reports/generated/phase6b/formal/work/bmc] engine_0: ##   0:00:00  Checking assumptions in step 11..
+SBY 19:51:44 [reports/generated/phase6b/formal/work/bmc] engine_0: ##   0:00:00  Checking assertions in step 11..
+SBY 19:51:44 [reports/generated/phase6b/formal/work/bmc] engine_0: ##   0:00:00  Checking assumptions in step 12..
+SBY 19:51:44 [reports/generated/phase6b/formal/work/bmc] engine_0: ##   0:00:00  Checking assertions in step 12..
+SBY 19:51:44 [reports/generated/phase6b/formal/work/bmc] engine_0: ##   0:00:00  Checking assumptions in step 13..
+SBY 19:51:44 [reports/generated/phase6b/formal/work/bmc] engine_0: ##   0:00:00  Checking assertions in step 13..
+SBY 19:51:44 [reports/generated/phase6b/formal/work/bmc] engine_0: ##   0:00:00  Checking assumptions in step 14..
+SBY 19:51:44 [reports/generated/phase6b/formal/work/bmc] engine_0: ##   0:00:00  Checking assertions in step 14..
+SBY 19:51:44 [reports/generated/phase6b/formal/work/bmc] engine_0: ##   0:00:00  Checking assumptions in step 15..
+SBY 19:51:44 [reports/generated/phase6b/formal/work/bmc] engine_0: ##   0:00:00  Checking assertions in step 15..
+SBY 19:51:44 [reports/generated/phase6b/formal/work/bmc] engine_0: ##   0:00:00  Checking assumptions in step 16..
+SBY 19:51:44 [reports/generated/phase6b/formal/work/bmc] engine_0: ##   0:00:00  Checking assertions in step 16..
+SBY 19:51:44 [reports/generated/phase6b/formal/work/bmc] engine_0: ##   0:00:00  Checking assumptions in step 17..
+SBY 19:51:44 [reports/generated/phase6b/formal/work/bmc] engine_0: ##   0:00:00  Checking assertions in step 17..
+SBY 19:51:44 [reports/generated/phase6b/formal/work/bmc] engine_0: ##   0:00:01  Checking assumptions in step 18..
+SBY 19:51:45 [reports/generated/phase6b/formal/work/bmc] engine_0: ##   0:00:01  Checking assertions in step 18..
+SBY 19:51:45 [reports/generated/phase6b/formal/work/bmc] engine_0: ##   0:00:01  Checking assumptions in step 19..
+SBY 19:51:45 [reports/generated/phase6b/formal/work/bmc] engine_0: ##   0:00:01  Checking assertions in step 19..
+SBY 19:51:45 [reports/generated/phase6b/formal/work/bmc] engine_0: ##   0:00:01  Checking assumptions in step 20..
+SBY 19:51:45 [reports/generated/phase6b/formal/work/bmc] engine_0: ##   0:00:01  Checking assertions in step 20..
+SBY 19:51:45 [reports/generated/phase6b/formal/work/bmc] engine_0: ##   0:00:01  Checking assumptions in step 21..
+SBY 19:51:46 [reports/generated/phase6b/formal/work/bmc] engine_0: ##   0:00:02  Checking assertions in step 21..
+SBY 19:51:46 [reports/generated/phase6b/formal/work/bmc] engine_0: ##   0:00:02  Checking assumptions in step 22..
+SBY 19:51:46 [reports/generated/phase6b/formal/work/bmc] engine_0: ##   0:00:02  Checking assertions in step 22..
+SBY 19:51:46 [reports/generated/phase6b/formal/work/bmc] engine_0: ##   0:00:02  Checking assumptions in step 23..
+SBY 19:51:47 [reports/generated/phase6b/formal/work/bmc] engine_0: ##   0:00:03  Checking assertions in step 23..
+SBY 19:51:47 [reports/generated/phase6b/formal/work/bmc] engine_0: ##   0:00:03  Checking assumptions in step 24..
+SBY 19:51:47 [reports/generated/phase6b/formal/work/bmc] engine_0: ##   0:00:03  Checking assertions in step 24..
+SBY 19:51:47 [reports/generated/phase6b/formal/work/bmc] engine_0: ##   0:00:04  Checking assumptions in step 25..
+SBY 19:51:48 [reports/generated/phase6b/formal/work/bmc] engine_0: ##   0:00:05  Checking assertions in step 25..
+SBY 19:51:49 [reports/generated/phase6b/formal/work/bmc] engine_0: ##   0:00:05  Checking assumptions in step 26..
+SBY 19:51:49 [reports/generated/phase6b/formal/work/bmc] engine_0: ##   0:00:05  Checking assertions in step 26..
+SBY 19:51:49 [reports/generated/phase6b/formal/work/bmc] engine_0: ##   0:00:05  Checking assumptions in step 27..
+SBY 19:51:50 [reports/generated/phase6b/formal/work/bmc] engine_0: ##   0:00:06  Checking assertions in step 27..
+SBY 19:51:51 [reports/generated/phase6b/formal/work/bmc] engine_0: ##   0:00:07  Checking assumptions in step 28..
+SBY 19:51:52 [reports/generated/phase6b/formal/work/bmc] engine_0: ##   0:00:08  Checking assertions in step 28..
+SBY 19:51:52 [reports/generated/phase6b/formal/work/bmc] engine_0: ##   0:00:08  Checking assumptions in step 29..
+SBY 19:51:54 [reports/generated/phase6b/formal/work/bmc] engine_0: ##   0:00:10  Checking assertions in step 29..
+SBY 19:51:54 [reports/generated/phase6b/formal/work/bmc] engine_0: ##   0:00:10  Checking assumptions in step 30..
+SBY 19:51:55 [reports/generated/phase6b/formal/work/bmc] engine_0: ##   0:00:11  Checking assertions in step 30..
+SBY 19:51:55 [reports/generated/phase6b/formal/work/bmc] engine_0: ##   0:00:11  Checking assumptions in step 31..
+SBY 19:51:59 [reports/generated/phase6b/formal/work/bmc] engine_0: ##   0:00:15  Checking assertions in step 31..
+SBY 19:52:00 [reports/generated/phase6b/formal/work/bmc] engine_0: ##   0:00:16  Checking assumptions in step 32..
+SBY 19:52:02 [reports/generated/phase6b/formal/work/bmc] engine_0: ##   0:00:18  Checking assertions in step 32..
+SBY 19:52:02 [reports/generated/phase6b/formal/work/bmc] engine_0: ##   0:00:19  Checking assumptions in step 33..
+SBY 19:52:05 [reports/generated/phase6b/formal/work/bmc] engine_0: ##   0:00:21  Checking assertions in step 33..
+SBY 19:52:05 [reports/generated/phase6b/formal/work/bmc] engine_0: ##   0:00:21  Checking assumptions in step 34..
+SBY 19:52:08 [reports/generated/phase6b/formal/work/bmc] engine_0: ##   0:00:24  Checking assertions in step 34..
+SBY 19:52:09 [reports/generated/phase6b/formal/work/bmc] engine_0: ##   0:00:25  Checking assumptions in step 35..
+SBY 19:52:15 [reports/generated/phase6b/formal/work/bmc] engine_0: ##   0:00:31  Checking assertions in step 35..
+SBY 19:52:15 [reports/generated/phase6b/formal/work/bmc] engine_0: ##   0:00:31  Checking assumptions in step 36..
+SBY 19:52:17 [reports/generated/phase6b/formal/work/bmc] engine_0: ##   0:00:33  Checking assertions in step 36..
+SBY 19:52:17 [reports/generated/phase6b/formal/work/bmc] engine_0: ##   0:00:33  Checking assumptions in step 37..
+SBY 19:52:22 [reports/generated/phase6b/formal/work/bmc] engine_0: ##   0:00:38  Checking assertions in step 37..
+SBY 19:52:23 [reports/generated/phase6b/formal/work/bmc] engine_0: ##   0:00:39  Checking assumptions in step 38..
+SBY 19:52:26 [reports/generated/phase6b/formal/work/bmc] engine_0: ##   0:00:42  Checking assertions in step 38..
+SBY 19:52:27 [reports/generated/phase6b/formal/work/bmc] engine_0: ##   0:00:43  Checking assumptions in step 39..
+SBY 19:52:36 [reports/generated/phase6b/formal/work/bmc] engine_0: ##   0:00:52  Checking assertions in step 39..
+SBY 19:52:37 [reports/generated/phase6b/formal/work/bmc] engine_0: ##   0:00:53  Checking assumptions in step 40..
+SBY 19:52:42 [reports/generated/phase6b/formal/work/bmc] engine_0: ##   0:00:58  Checking assertions in step 40..
+SBY 19:52:43 [reports/generated/phase6b/formal/work/bmc] engine_0: ##   0:00:59  Checking assumptions in step 41..
+SBY 19:52:47 [reports/generated/phase6b/formal/work/bmc] engine_0: ##   0:01:03  Checking assertions in step 41..
+SBY 19:52:47 [reports/generated/phase6b/formal/work/bmc] engine_0: ##   0:01:04  Checking assumptions in step 42..
+SBY 19:52:51 [reports/generated/phase6b/formal/work/bmc] engine_0: ##   0:01:07  Checking assertions in step 42..
+SBY 19:52:51 [reports/generated/phase6b/formal/work/bmc] engine_0: ##   0:01:07  Checking assumptions in step 43..
+SBY 19:52:55 [reports/generated/phase6b/formal/work/bmc] engine_0: ##   0:01:11  Checking assertions in step 43..
+SBY 19:52:55 [reports/generated/phase6b/formal/work/bmc] engine_0: ##   0:01:11  Checking assumptions in step 44..
+SBY 19:53:03 [reports/generated/phase6b/formal/work/bmc] engine_0: ##   0:01:19  Checking assertions in step 44..
+SBY 19:53:05 [reports/generated/phase6b/formal/work/bmc] engine_0: ##   0:01:21  Checking assumptions in step 45..
+SBY 19:53:06 [reports/generated/phase6b/formal/work/bmc] engine_0: ##   0:01:22  Checking assertions in step 45..
+SBY 19:53:08 [reports/generated/phase6b/formal/work/bmc] engine_0: ##   0:01:24  Checking assumptions in step 46..
+SBY 19:53:13 [reports/generated/phase6b/formal/work/bmc] engine_0: ##   0:01:29  Checking assertions in step 46..
+SBY 19:53:14 [reports/generated/phase6b/formal/work/bmc] engine_0: ##   0:01:30  Checking assumptions in step 47..
+SBY 19:53:18 [reports/generated/phase6b/formal/work/bmc] engine_0: ##   0:01:34  Checking assertions in step 47..
+SBY 19:53:18 [reports/generated/phase6b/formal/work/bmc] engine_0: ##   0:01:35  Status: passed
+SBY 19:53:19 [reports/generated/phase6b/formal/work/bmc] engine_0: finished (returncode=0)
+SBY 19:53:19 [reports/generated/phase6b/formal/work/bmc] engine_0: Status returned by engine: pass
+SBY 19:53:19 [reports/generated/phase6b/formal/work/bmc] summary: Elapsed clock time [H:MM:SS (secs)]: 0:01:35 (95)
+SBY 19:53:19 [reports/generated/phase6b/formal/work/bmc] summary: Elapsed process time unvailable on Windows
+SBY 19:53:19 [reports/generated/phase6b/formal/work/bmc] summary: engine_0 (smtbmc z3) returned pass
+SBY 19:53:19 [reports/generated/phase6b/formal/work/bmc] summary: engine_0 did not produce any traces
+SBY 19:53:19 [reports/generated/phase6b/formal/work/bmc] DONE (PASS, rc=0)

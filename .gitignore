@@ -53,3 +53,6 @@ reports/generated/
 !reports/phase3a/integrity/witnesses/**/*.vcd
 # Curated Phase 3B per-mutant formal counterexample witnesses.
 !reports/phase3b/witnesses/*.vcd
+
+# Curated Phase 6B wrapper cover witnesses are exact byte evidence.
+!reports/asic/phase6b/evidence/formal/witnesses/*.vcd

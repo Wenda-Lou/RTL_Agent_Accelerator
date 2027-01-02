@@ -1,0 +1,163 @@
+SBY 19:53:21 [reports/generated/phase6b/formal/work/cover] Removing directory '[REPO]\reports\generated\phase6b\formal\work\cover'.
+SBY 19:53:21 [reports/generated/phase6b/formal/work/cover] Copy '[REPO]\rtl\sync_fifo.sv' to '[REPO]\reports\generated\phase6b\formal\work\cover\src\sync_fifo.sv'.
+SBY 19:53:21 [reports/generated/phase6b/formal/work/cover] Copy '[REPO]\rtl\int8_multiply_lanes.sv' to '[REPO]\reports\generated\phase6b\formal\work\cover\src\int8_multiply_lanes.sv'.
+SBY 19:53:21 [reports/generated/phase6b/formal/work/cover] Copy '[REPO]\rtl\dot_product_add_tree.sv' to '[REPO]\reports\generated\phase6b\formal\work\cover\src\dot_product_add_tree.sv'.
+SBY 19:53:21 [reports/generated/phase6b/formal/work/cover] Copy '[REPO]\rtl\dot_product_top.sv' to '[REPO]\reports\generated\phase6b\formal\work\cover\src\dot_product_top.sv'.
+SBY 19:53:21 [reports/generated/phase6b/formal/work/cover] Copy '[REPO]\asic\rtl\tt_um_wenda_siliconpilot.sv' to '[REPO]\reports\generated\phase6b\formal\work\cover\src\tt_um_wenda_siliconpilot.sv'.
+SBY 19:53:21 [reports/generated/phase6b/formal/work/cover] Copy '[REPO]\asic\formal\tt_wrapper_formal.sv' to '[REPO]\reports\generated\phase6b\formal\work\cover\src\tt_wrapper_formal.sv'.
+SBY 19:53:21 [reports/generated/phase6b/formal/work/cover] engine_0: smtbmc z3
+SBY 19:53:21 [reports/generated/phase6b/formal/work/cover] base: starting process "cd reports/generated/phase6b/formal/work/cover/src& yosys -ql ../model/design.log ../model/design.ys"
+SBY 19:53:21 [reports/generated/phase6b/formal/work/cover] base: finished (returncode=0)
+SBY 19:53:21 [reports/generated/phase6b/formal/work/cover] prep: starting process "cd reports/generated/phase6b/formal/work/cover/model& yosys -ql design_prep.log design_prep.ys"
+SBY 19:53:21 [reports/generated/phase6b/formal/work/cover] prep: finished (returncode=0)
+SBY 19:53:21 [reports/generated/phase6b/formal/work/cover] smt2: starting process "cd reports/generated/phase6b/formal/work/cover/model& yosys -ql design_smt2.log design_smt2.ys"
+SBY 19:53:21 [reports/generated/phase6b/formal/work/cover] smt2: finished (returncode=0)
+SBY 19:53:21 [reports/generated/phase6b/formal/work/cover] engine_0: starting process "cd reports/generated/phase6b/formal/work/cover& yosys-smtbmc -s z3 --presat -c --noprogress -t 160  --append 0 --dump-vcd engine_0/trace%.vcd --dump-yw engine_0/trace%.yw --dump-vlogtb engine_0/trace%_tb.v --dump-smtc engine_0/trace%.smtc model/design_smt2.smt2"
+SBY 19:53:21 [reports/generated/phase6b/formal/work/cover] engine_0: ##   0:00:00  Solver: z3
+SBY 19:53:21 [reports/generated/phase6b/formal/work/cover] engine_0: ##   0:00:00  Checking cover reachability in step 0..
+SBY 19:53:21 [reports/generated/phase6b/formal/work/cover] engine_0: ##   0:00:00  Checking cover reachability in step 1..
+SBY 19:53:21 [reports/generated/phase6b/formal/work/cover] engine_0: ##   0:00:00  Checking cover reachability in step 2..
+SBY 19:53:21 [reports/generated/phase6b/formal/work/cover] engine_0: ##   0:00:00  Reached cover statement in step 2 at tt_wrapper_formal: C01_first_write_byte_accepted
+SBY 19:53:21 [reports/generated/phase6b/formal/work/cover] engine_0: ##   0:00:00  Writing trace to VCD file: engine_0/trace0.vcd
+SBY 19:53:21 [reports/generated/phase6b/formal/work/cover] engine_0: ##   0:00:00  Writing trace to Verilog testbench: engine_0/trace0_tb.v
+SBY 19:53:21 [reports/generated/phase6b/formal/work/cover] engine_0: ##   0:00:00  Writing trace to constraints file: engine_0/trace0.smtc
+SBY 19:53:21 [reports/generated/phase6b/formal/work/cover] engine_0: ##   0:00:00  Writing trace to Yosys witness file: engine_0/trace0.yw
+SBY 19:53:21 [reports/generated/phase6b/formal/work/cover] engine_0: ##   0:00:00  Checking cover reachability in step 2..
+SBY 19:53:21 [reports/generated/phase6b/formal/work/cover] engine_0: ##   0:00:00  Checking cover reachability in step 3..
+SBY 19:53:21 [reports/generated/phase6b/formal/work/cover] engine_0: ##   0:00:00  Reached cover statement in step 3 at tt_wrapper_formal: C11_mid_frame_reset_asserted
+SBY 19:53:21 [reports/generated/phase6b/formal/work/cover] engine_0: ##   0:00:00  Writing trace to VCD file: engine_0/trace1.vcd
+SBY 19:53:21 [reports/generated/phase6b/formal/work/cover] engine_0: ##   0:00:00  Writing trace to Verilog testbench: engine_0/trace1_tb.v
+SBY 19:53:21 [reports/generated/phase6b/formal/work/cover] engine_0: ##   0:00:00  Writing trace to constraints file: engine_0/trace1.smtc
+SBY 19:53:21 [reports/generated/phase6b/formal/work/cover] engine_0: ##   0:00:00  Writing trace to Yosys witness file: engine_0/trace1.yw
+SBY 19:53:21 [reports/generated/phase6b/formal/work/cover] engine_0: ##   0:00:00  Checking cover reachability in step 3..
+SBY 19:53:21 [reports/generated/phase6b/formal/work/cover] engine_0: ##   0:00:00  Checking cover reachability in step 4..
+SBY 19:53:21 [reports/generated/phase6b/formal/work/cover] engine_0: ##   0:00:00  Checking cover reachability in step 5..
+SBY 19:53:21 [reports/generated/phase6b/formal/work/cover] engine_0: ##   0:00:00  Checking cover reachability in step 6..
+SBY 19:53:21 [reports/generated/phase6b/formal/work/cover] engine_0: ##   0:00:00  Checking cover reachability in step 7..
+SBY 19:53:21 [reports/generated/phase6b/formal/work/cover] engine_0: ##   0:00:00  Checking cover reachability in step 8..
+SBY 19:53:21 [reports/generated/phase6b/formal/work/cover] engine_0: ##   0:00:00  Checking cover reachability in step 9..
+SBY 19:53:21 [reports/generated/phase6b/formal/work/cover] engine_0: ##   0:00:00  Checking cover reachability in step 10..
+SBY 19:53:21 [reports/generated/phase6b/formal/work/cover] engine_0: ##   0:00:00  Reached cover statement in step 10 at tt_wrapper_formal: C02_frame_buffer_filled
+SBY 19:53:21 [reports/generated/phase6b/formal/work/cover] engine_0: ##   0:00:00  Reached cover statement in step 10 at tt_wrapper_formal: C04_core_input_stall
+SBY 19:53:21 [reports/generated/phase6b/formal/work/cover] engine_0: ##   0:00:00  Reached cover statement in step 10 at tt_wrapper_formal: C10_busy_write_rejected
+SBY 19:53:21 [reports/generated/phase6b/formal/work/cover] engine_0: ##   0:00:00  Reached cover statement in step 10 at tt_wrapper_formal: C13_seventh_frame_refused
+SBY 19:53:21 [reports/generated/phase6b/formal/work/cover] engine_0: ##   0:00:00  Writing trace to VCD file: engine_0/trace2.vcd
+SBY 19:53:21 [reports/generated/phase6b/formal/work/cover] engine_0: ##   0:00:00  Writing trace to Verilog testbench: engine_0/trace2_tb.v
+SBY 19:53:21 [reports/generated/phase6b/formal/work/cover] engine_0: ##   0:00:00  Writing trace to constraints file: engine_0/trace2.smtc
+SBY 19:53:21 [reports/generated/phase6b/formal/work/cover] engine_0: ##   0:00:00  Writing trace to Yosys witness file: engine_0/trace2.yw
+SBY 19:53:21 [reports/generated/phase6b/formal/work/cover] engine_0: ##   0:00:00  Checking cover reachability in step 10..
+SBY 19:53:21 [reports/generated/phase6b/formal/work/cover] engine_0: ##   0:00:00  Reached cover statement in step 10 at tt_wrapper_formal: C03_core_input_handshake
+SBY 19:53:21 [reports/generated/phase6b/formal/work/cover] engine_0: ##   0:00:00  Writing trace to VCD file: engine_0/trace3.vcd
+SBY 19:53:21 [reports/generated/phase6b/formal/work/cover] engine_0: ##   0:00:00  Writing trace to Verilog testbench: engine_0/trace3_tb.v
+SBY 19:53:21 [reports/generated/phase6b/formal/work/cover] engine_0: ##   0:00:00  Writing trace to constraints file: engine_0/trace3.smtc
+SBY 19:53:22 [reports/generated/phase6b/formal/work/cover] engine_0: ##   0:00:00  Writing trace to Yosys witness file: engine_0/trace3.yw
+SBY 19:53:22 [reports/generated/phase6b/formal/work/cover] engine_0: ##   0:00:00  Checking cover reachability in step 10..
+SBY 19:53:22 [reports/generated/phase6b/formal/work/cover] engine_0: ##   0:00:00  Checking cover reachability in step 11..
+SBY 19:53:22 [reports/generated/phase6b/formal/work/cover] engine_0: ##   0:00:00  Checking cover reachability in step 12..
+SBY 19:53:22 [reports/generated/phase6b/formal/work/cover] engine_0: ##   0:00:00  Checking cover reachability in step 13..
+SBY 19:53:22 [reports/generated/phase6b/formal/work/cover] engine_0: ##   0:00:00  Reached cover statement in step 13 at tt_wrapper_formal: C05_core_result_valid
+SBY 19:53:22 [reports/generated/phase6b/formal/work/cover] engine_0: ##   0:00:00  Reached cover statement in step 13 at tt_wrapper_formal: C09_ena_low_blocks_pending_result
+SBY 19:53:22 [reports/generated/phase6b/formal/work/cover] engine_0: ##   0:00:00  Writing trace to VCD file: engine_0/trace4.vcd
+SBY 19:53:22 [reports/generated/phase6b/formal/work/cover] engine_0: ##   0:00:00  Writing trace to Verilog testbench: engine_0/trace4_tb.v
+SBY 19:53:22 [reports/generated/phase6b/formal/work/cover] engine_0: ##   0:00:00  Writing trace to constraints file: engine_0/trace4.smtc
+SBY 19:53:22 [reports/generated/phase6b/formal/work/cover] engine_0: ##   0:00:00  Writing trace to Yosys witness file: engine_0/trace4.yw
+SBY 19:53:22 [reports/generated/phase6b/formal/work/cover] engine_0: ##   0:00:00  Checking cover reachability in step 13..
+SBY 19:53:22 [reports/generated/phase6b/formal/work/cover] engine_0: ##   0:00:00  Reached cover statement in step 13 at tt_wrapper_formal: C06_read_byte0_handshake
+SBY 19:53:22 [reports/generated/phase6b/formal/work/cover] engine_0: ##   0:00:00  Writing trace to VCD file: engine_0/trace5.vcd
+SBY 19:53:22 [reports/generated/phase6b/formal/work/cover] engine_0: ##   0:00:00  Writing trace to Verilog testbench: engine_0/trace5_tb.v
+SBY 19:53:22 [reports/generated/phase6b/formal/work/cover] engine_0: ##   0:00:00  Writing trace to constraints file: engine_0/trace5.smtc
+SBY 19:53:22 [reports/generated/phase6b/formal/work/cover] engine_0: ##   0:00:00  Writing trace to Yosys witness file: engine_0/trace5.yw
+SBY 19:53:22 [reports/generated/phase6b/formal/work/cover] engine_0: ##   0:00:00  Checking cover reachability in step 13..
+SBY 19:53:22 [reports/generated/phase6b/formal/work/cover] engine_0: ##   0:00:00  Checking cover reachability in step 14..
+SBY 19:53:22 [reports/generated/phase6b/formal/work/cover] engine_0: ##   0:00:00  Reached cover statement in step 14 at tt_wrapper_formal: C14_reset_after_a_result
+SBY 19:53:22 [reports/generated/phase6b/formal/work/cover] engine_0: ##   0:00:00  Writing trace to VCD file: engine_0/trace6.vcd
+SBY 19:53:22 [reports/generated/phase6b/formal/work/cover] engine_0: ##   0:00:00  Writing trace to Verilog testbench: engine_0/trace6_tb.v
+SBY 19:53:22 [reports/generated/phase6b/formal/work/cover] engine_0: ##   0:00:00  Writing trace to constraints file: engine_0/trace6.smtc
+SBY 19:53:22 [reports/generated/phase6b/formal/work/cover] engine_0: ##   0:00:00  Writing trace to Yosys witness file: engine_0/trace6.yw
+SBY 19:53:22 [reports/generated/phase6b/formal/work/cover] engine_0: ##   0:00:00  Checking cover reachability in step 14..
+SBY 19:53:22 [reports/generated/phase6b/formal/work/cover] engine_0: ##   0:00:00  Reached cover statement in step 14 at tt_wrapper_formal: C07_read_byte1_handshake
+SBY 19:53:22 [reports/generated/phase6b/formal/work/cover] engine_0: ##   0:00:00  Writing trace to VCD file: engine_0/trace7.vcd
+SBY 19:53:22 [reports/generated/phase6b/formal/work/cover] engine_0: ##   0:00:00  Writing trace to Verilog testbench: engine_0/trace7_tb.v
+SBY 19:53:22 [reports/generated/phase6b/formal/work/cover] engine_0: ##   0:00:00  Writing trace to constraints file: engine_0/trace7.smtc
+SBY 19:53:22 [reports/generated/phase6b/formal/work/cover] engine_0: ##   0:00:00  Writing trace to Yosys witness file: engine_0/trace7.yw
+SBY 19:53:22 [reports/generated/phase6b/formal/work/cover] engine_0: ##   0:00:00  Checking cover reachability in step 14..
+SBY 19:53:22 [reports/generated/phase6b/formal/work/cover] engine_0: ##   0:00:00  Checking cover reachability in step 15..
+SBY 19:53:22 [reports/generated/phase6b/formal/work/cover] engine_0: ##   0:00:00  Reached cover statement in step 15 at tt_wrapper_formal: C08_read_byte2_handshake_pops
+SBY 19:53:22 [reports/generated/phase6b/formal/work/cover] engine_0: ##   0:00:00  Writing trace to VCD file: engine_0/trace8.vcd
+SBY 19:53:22 [reports/generated/phase6b/formal/work/cover] engine_0: ##   0:00:01  Writing trace to Verilog testbench: engine_0/trace8_tb.v
+SBY 19:53:22 [reports/generated/phase6b/formal/work/cover] engine_0: ##   0:00:01  Writing trace to constraints file: engine_0/trace8.smtc
+SBY 19:53:22 [reports/generated/phase6b/formal/work/cover] engine_0: ##   0:00:01  Writing trace to Yosys witness file: engine_0/trace8.yw
+SBY 19:53:22 [reports/generated/phase6b/formal/work/cover] engine_0: ##   0:00:01  Checking cover reachability in step 15..
+SBY 19:53:22 [reports/generated/phase6b/formal/work/cover] engine_0: ##   0:00:01  Checking cover reachability in step 16..
+SBY 19:53:22 [reports/generated/phase6b/formal/work/cover] engine_0: ##   0:00:01  Reached cover statement in step 16 at tt_wrapper_formal: C15_recovered_frame_after_reset
+SBY 19:53:22 [reports/generated/phase6b/formal/work/cover] engine_0: ##   0:00:01  Writing trace to VCD file: engine_0/trace9.vcd
+SBY 19:53:23 [reports/generated/phase6b/formal/work/cover] engine_0: ##   0:00:01  Writing trace to Verilog testbench: engine_0/trace9_tb.v
+SBY 19:53:23 [reports/generated/phase6b/formal/work/cover] engine_0: ##   0:00:01  Writing trace to constraints file: engine_0/trace9.smtc
+SBY 19:53:23 [reports/generated/phase6b/formal/work/cover] engine_0: ##   0:00:01  Writing trace to Yosys witness file: engine_0/trace9.yw
+SBY 19:53:23 [reports/generated/phase6b/formal/work/cover] engine_0: ##   0:00:01  Checking cover reachability in step 16..
+SBY 19:53:23 [reports/generated/phase6b/formal/work/cover] engine_0: ##   0:00:01  Checking cover reachability in step 17..
+SBY 19:53:23 [reports/generated/phase6b/formal/work/cover] engine_0: ##   0:00:01  Checking cover reachability in step 18..
+SBY 19:53:23 [reports/generated/phase6b/formal/work/cover] engine_0: ##   0:00:01  Checking cover reachability in step 19..
+SBY 19:53:23 [reports/generated/phase6b/formal/work/cover] engine_0: ##   0:00:01  Checking cover reachability in step 20..
+SBY 19:53:23 [reports/generated/phase6b/formal/work/cover] engine_0: ##   0:00:01  Checking cover reachability in step 21..
+SBY 19:53:23 [reports/generated/phase6b/formal/work/cover] engine_0: ##   0:00:01  Checking cover reachability in step 22..
+SBY 19:53:23 [reports/generated/phase6b/formal/work/cover] engine_0: ##   0:00:01  Checking cover reachability in step 23..
+SBY 19:53:23 [reports/generated/phase6b/formal/work/cover] engine_0: ##   0:00:02  Checking cover reachability in step 24..
+SBY 19:53:23 [reports/generated/phase6b/formal/work/cover] engine_0: ##   0:00:02  Checking cover reachability in step 25..
+SBY 19:53:24 [reports/generated/phase6b/formal/work/cover] engine_0: ##   0:00:02  Checking cover reachability in step 26..
+SBY 19:53:24 [reports/generated/phase6b/formal/work/cover] engine_0: ##   0:00:02  Checking cover reachability in step 27..
+SBY 19:53:24 [reports/generated/phase6b/formal/work/cover] engine_0: ##   0:00:03  Checking cover reachability in step 28..
+SBY 19:53:25 [reports/generated/phase6b/formal/work/cover] engine_0: ##   0:00:03  Checking cover reachability in step 29..
+SBY 19:53:25 [reports/generated/phase6b/formal/work/cover] engine_0: ##   0:00:03  Checking cover reachability in step 30..
+SBY 19:53:26 [reports/generated/phase6b/formal/work/cover] engine_0: ##   0:00:04  Checking cover reachability in step 31..
+SBY 19:53:26 [reports/generated/phase6b/formal/work/cover] engine_0: ##   0:00:04  Checking cover reachability in step 32..
+SBY 19:53:27 [reports/generated/phase6b/formal/work/cover] engine_0: ##   0:00:05  Checking cover reachability in step 33..
+SBY 19:53:28 [reports/generated/phase6b/formal/work/cover] engine_0: ##   0:00:06  Checking cover reachability in step 34..
+SBY 19:53:29 [reports/generated/phase6b/formal/work/cover] engine_0: ##   0:00:07  Checking cover reachability in step 35..
+SBY 19:53:30 [reports/generated/phase6b/formal/work/cover] engine_0: ##   0:00:08  Checking cover reachability in step 36..
+SBY 19:53:30 [reports/generated/phase6b/formal/work/cover] engine_0: ##   0:00:09  Checking cover reachability in step 37..
+SBY 19:53:32 [reports/generated/phase6b/formal/work/cover] engine_0: ##   0:00:10  Checking cover reachability in step 38..
+SBY 19:53:33 [reports/generated/phase6b/formal/work/cover] engine_0: ##   0:00:11  Checking cover reachability in step 39..
+SBY 19:53:34 [reports/generated/phase6b/formal/work/cover] engine_0: ##   0:00:12  Checking cover reachability in step 40..
+SBY 19:53:35 [reports/generated/phase6b/formal/work/cover] engine_0: ##   0:00:13  Checking cover reachability in step 41..
+SBY 19:53:36 [reports/generated/phase6b/formal/work/cover] engine_0: ##   0:00:15  Checking cover reachability in step 42..
+SBY 19:53:38 [reports/generated/phase6b/formal/work/cover] engine_0: ##   0:00:16  Checking cover reachability in step 43..
+SBY 19:53:40 [reports/generated/phase6b/formal/work/cover] engine_0: ##   0:00:18  Checking cover reachability in step 44..
+SBY 19:53:42 [reports/generated/phase6b/formal/work/cover] engine_0: ##   0:00:20  Checking cover reachability in step 45..
+SBY 19:53:44 [reports/generated/phase6b/formal/work/cover] engine_0: ##   0:00:22  Checking cover reachability in step 46..
+SBY 19:53:46 [reports/generated/phase6b/formal/work/cover] engine_0: ##   0:00:24  Checking cover reachability in step 47..
+SBY 19:53:48 [reports/generated/phase6b/formal/work/cover] engine_0: ##   0:00:26  Checking cover reachability in step 48..
+SBY 19:53:50 [reports/generated/phase6b/formal/work/cover] engine_0: ##   0:00:29  Checking cover reachability in step 49..
+SBY 19:53:53 [reports/generated/phase6b/formal/work/cover] engine_0: ##   0:00:31  Checking cover reachability in step 50..
+SBY 19:53:56 [reports/generated/phase6b/formal/work/cover] engine_0: ##   0:00:34  Checking cover reachability in step 51..
+SBY 19:54:00 [reports/generated/phase6b/formal/work/cover] engine_0: ##   0:00:39  Checking cover reachability in step 52..
+SBY 19:54:05 [reports/generated/phase6b/formal/work/cover] engine_0: ##   0:00:44  Checking cover reachability in step 53..
+SBY 19:54:09 [reports/generated/phase6b/formal/work/cover] engine_0: ##   0:00:48  Checking cover reachability in step 54..
+SBY 19:54:13 [reports/generated/phase6b/formal/work/cover] engine_0: ##   0:00:51  Checking cover reachability in step 55..
+SBY 19:54:21 [reports/generated/phase6b/formal/work/cover] engine_0: ##   0:00:59  Reached cover statement in step 55 at tt_wrapper_formal: C12_six_frame_saturation
+SBY 19:54:21 [reports/generated/phase6b/formal/work/cover] engine_0: ##   0:00:59  Writing trace to VCD file: engine_0/trace10.vcd
+SBY 19:54:21 [reports/generated/phase6b/formal/work/cover] engine_0: ##   0:00:59  Writing trace to Verilog testbench: engine_0/trace10_tb.v
+SBY 19:54:21 [reports/generated/phase6b/formal/work/cover] engine_0: ##   0:00:59  Writing trace to constraints file: engine_0/trace10.smtc
+SBY 19:54:21 [reports/generated/phase6b/formal/work/cover] engine_0: ##   0:00:59  Writing trace to Yosys witness file: engine_0/trace10.yw
+SBY 19:54:21 [reports/generated/phase6b/formal/work/cover] engine_0: ##   0:00:59  Status: passed
+SBY 19:54:21 [reports/generated/phase6b/formal/work/cover] engine_0: finished (returncode=0)
+SBY 19:54:21 [reports/generated/phase6b/formal/work/cover] engine_0: Status returned by engine: pass
+SBY 19:54:21 [reports/generated/phase6b/formal/work/cover] summary: Elapsed clock time [H:MM:SS (secs)]: 0:01:00 (60)
+SBY 19:54:21 [reports/generated/phase6b/formal/work/cover] summary: Elapsed process time unvailable on Windows
+SBY 19:54:21 [reports/generated/phase6b/formal/work/cover] summary: engine_0 (smtbmc z3) returned pass
+SBY 19:54:21 [reports/generated/phase6b/formal/work/cover] summary: cover trace: reports\generated\phase6b\formal\work\cover\engine_0\trace0.vcd
+SBY 19:54:21 [reports/generated/phase6b/formal/work/cover] summary:   reached cover statement tt_wrapper_formal.C01_first_write_byte_accepted at tt_wrapper_formal.sv:283.13-284.63 step 2
+SBY 19:54:21 [reports/generated/phase6b/formal/work/cover] summary: cover trace: reports\generated\phase6b\formal\work\cover\engine_0\trace1.vcd
+SBY 19:54:21 [reports/generated/phase6b/formal/work/cover] summary:   reached cover statement tt_wrapper_formal.C11_mid_frame_reset_asserted at tt_wrapper_formal.sv:303.13-304.54 step 3
+SBY 19:54:21 [reports/generated/phase6b/formal/work/cover] summary: cover trace: reports\generated\phase6b\formal\work\cover\engine_0\trace10.vcd
+SBY 19:54:21 [reports/generated/phase6b/formal/work/cover] summary:   reached cover statement tt_wrapper_formal.C12_six_frame_saturation at tt_wrapper_formal.sv:305.13-308.70 step 55
+SBY 19:54:21 [reports/generated/phase6b/formal/work/cover] summary: cover trace: reports\generated\phase6b\formal\work\cover\engine_0\trace2.vcd
+SBY 19:54:21 [reports/generated/phase6b/formal/work/cover] summary:   reached cover statement tt_wrapper_formal.C02_frame_buffer_filled at tt_wrapper_formal.sv:285.13-286.40 step 10
+SBY 19:54:21 [reports/generated/phase6b/formal/work/cover] summary:   reached cover statement tt_wrapper_formal.C04_core_input_stall at tt_wrapper_formal.sv:289.13-290.57 step 10
+SBY 19:54:21 [reports/generated/phase6b/formal/work/cover] summary:   reached cover statement tt_wrapper_formal.C10_busy_write_rejected at tt_wrapper_formal.sv:301.13-302.68 step 10
+SBY 19:54:21 [reports/generated/phase6b/formal/work/cover] summary:   reached cover statement tt_wrapper_formal.C13_seventh_frame_refused at tt_wrapper_formal.sv:309.13-311.44 step 10
+SBY 19:54:21 [reports/generated/phase6b/formal/work/cover] summary: cover trace: reports\generated\phase6b\formal\work\cover\engine_0\trace3.vcd
+SBY 19:54:21 [reports/generated/phase6b/formal/work/cover] summary:   reached cover statement tt_wrapper_formal.C03_core_input_handshake at tt_wrapper_formal.sv:287.13-288.56 step 10
+SBY 19:54:21 [reports/generated/phase6b/formal/work/cover] summary: and 6 further traces
+SBY 19:54:21 [reports/generated/phase6b/formal/work/cover] summary: see reports/generated/phase6b/formal/work/cover/PASS for a complete summary
+SBY 19:54:21 [reports/generated/phase6b/formal/work/cover] DONE (PASS, rc=0)

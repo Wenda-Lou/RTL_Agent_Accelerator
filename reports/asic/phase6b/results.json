@@ -1,0 +1,749 @@
+{
+  "baseline": {
+    "closure_commit": "86ec9a434220b4fc9ec3220292fd21ffc9854d05",
+    "main_commit": "86ec9a434220b4fc9ec3220292fd21ffc9854d05",
+    "tag": "v1.0.0-mvp"
+  },
+  "branch": "phase6b-wrapper-dv-formal",
+  "contract": {
+    "fifo_depth": 4,
+    "frozen_rtl": {
+      "rtl/dot_product_add_tree.sv": "14434e66d9a3601786664fe1eda31205f1e9dc85667b084d75b750b6fa6f6b72",
+      "rtl/dot_product_top.sv": "d3bf7d6c1652e2837aa695d98754a485753895c6f117d989d46f3b24f34d760c",
+      "rtl/int8_multiply_lanes.sv": "d8328f100eb48b146b6b6543e82a2c266d371782936e41c5bc8e41553a11c620",
+      "rtl/sync_fifo.sv": "7fc3aa925b8f9aae5139d28cc7fc1f417f8c100bedbd1baa9dfb3153882c864b"
+    },
+    "saturation_shape": {
+      "FIFO": 4,
+      "Stage1": 0,
+      "Stage2": 1,
+      "advance": 0,
+      "in_buf": 1
+    },
+    "seventh_frame_refused": true,
+    "six_frame_saturation_limit": 6,
+    "spec_file": "docs/ASIC_SPEC.md",
+    "uio_oe_constant": "8'b1111_1100",
+    "uio_oe_hex": "0xfc",
+    "variant": "Variant A (no BIST)",
+    "wrapper": {
+      "byte_identical_to_source": true,
+      "promoted": "asic/rtl/tt_um_wenda_siliconpilot.sv",
+      "promoted_sha256": "3dc3878cc2f0cd6fc8ca75590f0428999ee6dc8c923dc14aa26cef35f30d9a3b",
+      "sha256": "3dc3878cc2f0cd6fc8ca75590f0428999ee6dc8c923dc14aa26cef35f30d9a3b",
+      "size_bytes": 7098,
+      "source": "asic/phase6a/tt_um_wenda_siliconpilot.sv",
+      "source_sha256": "3dc3878cc2f0cd6fc8ca75590f0428999ee6dc8c923dc14aa26cef35f30d9a3b"
+    },
+    "x_safe_mask": "selected_byte & {8{core_out_valid}}"
+  },
+  "decision": {
+    "D-09": {
+      "decision": "D-09-A4",
+      "status": "FROZEN",
+      "summary": "Variant A, no BIST, ena-qualified ready/valid, constant uio_oe = 8'b1111_1100, X-safe AND mask, FIFO_DEPTH=4, six-frame serial-host saturation limit"
+    },
+    "D-10": {
+      "phase6a_recommendation": "IHP SG13G2 1x2 primary / SKY130 HD 1x2 backup at 20 ns / 50 MHz (not frozen)",
+      "recommendation_frozen": false,
+      "status": "OPEN"
+    }
+  },
+  "documents": {
+    "curated_readme": "README.md",
+    "report": "docs/PHASE6B_WRAPPER_REPORT.md",
+    "spec": "docs/ASIC_SPEC.md"
+  },
+  "dv": {
+    "directed": {
+      "arithmetic": {
+        "accepted_frames": 9,
+        "completed_frames": 9,
+        "cycles": 126,
+        "error_counts": {
+          "arithmetic": 0,
+          "ordering": 0,
+          "protocol": 0,
+          "simulation": 0,
+          "x_state": 0
+        },
+        "evidence_file": "evidence/dv/arithmetic.json",
+        "max_outstanding": 1,
+        "sha256": "25b14d59cfca432121c81e0da8c12e35426ef611a23732ddbd875d2561ce12a5",
+        "status": "PASS"
+      },
+      "busy-write-rejection": {
+        "accepted_frames": 7,
+        "completed_frames": 7,
+        "cycles": 100,
+        "error_counts": {
+          "arithmetic": 0,
+          "ordering": 0,
+          "protocol": 0,
+          "simulation": 0,
+          "x_state": 0
+        },
+        "evidence_file": "evidence/dv/busy-write-rejection.json",
+        "max_outstanding": 6,
+        "sha256": "e869a7b23297072dec8b0c1e5a90335601b2f4244f86475250e6094ce75fad67",
+        "status": "PASS"
+      },
+      "ena-isolation": {
+        "accepted_frames": 2,
+        "completed_frames": 2,
+        "cycles": 34,
+        "error_counts": {
+          "arithmetic": 0,
+          "ordering": 0,
+          "protocol": 0,
+          "simulation": 0,
+          "x_state": 0
+        },
+        "evidence_file": "evidence/dv/ena-isolation.json",
+        "max_outstanding": 1,
+        "sha256": "2e86e052777abe9e4ea7e121a8af311cd820c0339c05dca29fe5ad63409adc60",
+        "status": "PASS"
+      },
+      "midframe-reset": {
+        "accepted_frames": 7,
+        "completed_frames": 7,
+        "cycles": 154,
+        "error_counts": {
+          "arithmetic": 0,
+          "ordering": 0,
+          "protocol": 0,
+          "simulation": 0,
+          "x_state": 0
+        },
+        "evidence_file": "evidence/dv/midframe-reset.json",
+        "max_outstanding": 1,
+        "sha256": "29dc419176eeba09eccc91da86c4dbe0302c26c8f4877ceddf4339bf9f6ce11f",
+        "status": "PASS"
+      },
+      "six-frame-saturation": {
+        "accepted_frames": 7,
+        "completed_frames": 7,
+        "cycles": 99,
+        "error_counts": {
+          "arithmetic": 0,
+          "ordering": 0,
+          "protocol": 0,
+          "simulation": 0,
+          "x_state": 0
+        },
+        "evidence_file": "evidence/dv/six-frame-saturation.json",
+        "max_outstanding": 6,
+        "sha256": "7f07a16ebe821bfcb73adaf6bf909f3e7acb15b37ad38fd7c40ccf19cc757b8c",
+        "status": "PASS"
+      }
+    },
+    "fifo_depth": 4,
+    "mode": "full",
+    "random": {
+      "completed_per_seed": {
+        "6101": 2600,
+        "6203": 2600,
+        "6301": 2600,
+        "6407": 2600
+      },
+      "completed_total": 10400,
+      "runs": [
+        {
+          "accepted_frames": 2600,
+          "busy_write_attempts": 2159,
+          "completed_frames": 2600,
+          "cycles": 29693,
+          "error_counts": {
+            "arithmetic": 0,
+            "ordering": 0,
+            "protocol": 0,
+            "simulation": 0,
+            "x_state": 0
+          },
+          "evidence_file": "evidence/dv/random-s6101.json",
+          "forced_read_low_cycles": 4096,
+          "forced_write_bubble_cycles": 3492,
+          "max_outstanding": 2,
+          "read_stall_cycles": 4100,
+          "read_transfers": 7800,
+          "reserved_bits_randomized_cycles": 29692,
+          "seed": 6101,
+          "sha256": "a92f1d8728380bafa8930cd2dd90f7f9c4d4efa7b45b308f93c99b18609e487a",
+          "status": "PASS",
+          "target_frames": 2600,
+          "word_stream_sha256": "d87d6c43520fb8097d1cde12a55ef685ea65f8549b55c591a83a7a7243acdf20",
+          "write_bubble_cycles": 6727
+        },
+        {
+          "accepted_frames": 2600,
+          "busy_write_attempts": 2118,
+          "completed_frames": 2600,
+          "cycles": 29608,
+          "error_counts": {
+            "arithmetic": 0,
+            "ordering": 0,
+            "protocol": 0,
+            "simulation": 0,
+            "x_state": 0
+          },
+          "evidence_file": "evidence/dv/random-s6203.json",
+          "forced_read_low_cycles": 4084,
+          "forced_write_bubble_cycles": 3482,
+          "max_outstanding": 2,
+          "read_stall_cycles": 4096,
+          "read_transfers": 7800,
+          "reserved_bits_randomized_cycles": 29607,
+          "seed": 6203,
+          "sha256": "1e0161ae8e0adb7dea2f0a7eb93486885430d53d8f9b9fa25e4b6f9639beb3c3",
+          "status": "PASS",
+          "target_frames": 2600,
+          "word_stream_sha256": "83df4014b6114950c802e484822db84b4868cb7601aa6b84cee5992ad9f61ac7",
+          "write_bubble_cycles": 6682
+        },
+        {
+          "accepted_frames": 2600,
+          "busy_write_attempts": 2097,
+          "completed_frames": 2600,
+          "cycles": 29449,
+          "error_counts": {
+            "arithmetic": 0,
+            "ordering": 0,
+            "protocol": 0,
+            "simulation": 0,
+            "x_state": 0
+          },
+          "evidence_file": "evidence/dv/random-s6301.json",
+          "forced_read_low_cycles": 4060,
+          "forced_write_bubble_cycles": 3464,
+          "max_outstanding": 2,
+          "read_stall_cycles": 4094,
+          "read_transfers": 7800,
+          "reserved_bits_randomized_cycles": 29448,
+          "seed": 6301,
+          "sha256": "98939d1dc84cb6f15c666ceb75931a21cc079c1e7a081343ee62695147fe9e08",
+          "status": "PASS",
+          "target_frames": 2600,
+          "word_stream_sha256": "3cf18223e798bed4da7e83e6795b5cc9f05f46701ba57ffbeadc9ed8ebdfe07f",
+          "write_bubble_cycles": 6542
+        },
+        {
+          "accepted_frames": 2600,
+          "busy_write_attempts": 2155,
+          "completed_frames": 2600,
+          "cycles": 29470,
+          "error_counts": {
+            "arithmetic": 0,
+            "ordering": 0,
+            "protocol": 0,
+            "simulation": 0,
+            "x_state": 0
+          },
+          "evidence_file": "evidence/dv/random-s6407.json",
+          "forced_read_low_cycles": 4064,
+          "forced_write_bubble_cycles": 3466,
+          "max_outstanding": 2,
+          "read_stall_cycles": 4121,
+          "read_transfers": 7800,
+          "reserved_bits_randomized_cycles": 29469,
+          "seed": 6407,
+          "sha256": "b28eb2df975c9b06de9c9737c04b8a8bfab56bb20b8acac5a97d45cec59e6096",
+          "status": "PASS",
+          "target_frames": 2600,
+          "word_stream_sha256": "924886f0d3dcdf3fd18abf67fb30f18ebe685de95ef12598689f0aca320fab39",
+          "write_bubble_cycles": 6508
+        }
+      ],
+      "seeds": [
+        6101,
+        6203,
+        6301,
+        6407
+      ],
+      "target_frames_per_seed": 2600
+    },
+    "runner": "scripts/run_phase6b_wrapper_dv.py",
+    "status": "PASS",
+    "tool_versions": {
+      "cocotb": "2.1.0",
+      "iverilog": "Icarus Verilog version 14.0 (devel) (s20260301-1708-geb2f75a2a-dirty)",
+      "iverilog_runtime": "Icarus Verilog runtime version 14.0 (devel) (s20260301-1708-geb2f75a2a-dirty)",
+      "python": "3.12.14",
+      "simulator": "icarus"
+    },
+    "totals": {
+      "all_cases_completed_frames": 10432,
+      "checks_totals": {
+        "completed_frame_checks": 10432,
+        "output_x_state_samples": 237466,
+        "pin_contract_samples": 237475,
+        "read_byte_value_checks": 95638,
+        "uio_oe_constant_checks": 237475
+      },
+      "directed_completed_frames": 32,
+      "error_counts": {
+        "arithmetic": 0,
+        "ordering": 0,
+        "protocol": 0,
+        "simulation": 0,
+        "x_state": 0
+      },
+      "random_completed_frames": 10400,
+      "requirement_met": true,
+      "requirement_minimum_completed": 10000
+    }
+  },
+  "formal": {
+    "coverage_summary": {
+      "expected_cover_goals": 15,
+      "reached_cover_goals": 15
+    },
+    "engine": "smtbmc z3",
+    "formal_harness": "asic/formal/tt_wrapper_formal.sv",
+    "formal_harness_sha256": "33fee3e35bb1af62667552ca41707cedcbc99f07e69b8c3d4f7785ccab5a9692",
+    "proof_summary": {
+      "bmc_depth": 48,
+      "bounded_proof": "PASS at depth 48",
+      "cover_depth": 160,
+      "cover_reachability": "PASS: 15/15 cover goals reached",
+      "prove_depth": 20,
+      "unbounded_proof": "PASS by k-induction"
+    },
+    "required_assertions": [
+      "A01_uio_oe_constant",
+      "A02_uio_out_low_bits_zero",
+      "A03_uio_out_pin_map",
+      "A04_wr_ready_equation",
+      "A05_rd_valid_equation",
+      "A06_in_frame_start_equation",
+      "A07_out_byte0_equation",
+      "A08_core_input_aliases",
+      "A09_monitor_wr_idx_equiv",
+      "A09b_core_in_valid_only_after_frame",
+      "A10_monitor_in_buf_valid_equiv",
+      "A10b_rd_idx_bounds",
+      "A11_monitor_rd_idx_equiv",
+      "A12_no_core_valid_before_frame",
+      "A12a_accepted_byte_monitor_relation",
+      "A12b_accepted_byte_monitor_bound",
+      "A12c_no_frame_valid_before_eight_bytes",
+      "A13_core_input_stall_valid_stable",
+      "A14_core_input_stall_data_stable",
+      "A15_core_out_ready_only_byte2_handshake",
+      "A15b_core_out_ready_equation",
+      "A16_reset_clears_wr_idx",
+      "A17_reset_clears_rd_idx",
+      "A18_reset_clears_in_buf_valid",
+      "A19_ena_or_reset_masks_host_handshake",
+      "A20_busy_write_refused",
+      "A21_wr_idx_holds_without_handshake",
+      "A22_rd_idx_holds_without_handshake",
+      "A23_core_handoff_clears_input_buffer",
+      "A25_invalid_core_output_is_zero",
+      "A26a_byte0_is_result_lsb",
+      "A26b_byte1_is_result_mid",
+      "A26c_byte2_sign_extends_int18"
+    ],
+    "required_covers": [
+      "C01_first_write_byte_accepted",
+      "C02_frame_buffer_filled",
+      "C03_core_input_handshake",
+      "C04_core_input_stall",
+      "C05_core_result_valid",
+      "C06_read_byte0_handshake",
+      "C07_read_byte1_handshake",
+      "C08_read_byte2_handshake_pops",
+      "C09_ena_low_blocks_pending_result",
+      "C10_busy_write_rejected",
+      "C11_mid_frame_reset_asserted",
+      "C12_six_frame_saturation",
+      "C13_seventh_frame_refused",
+      "C14_reset_after_a_result",
+      "C15_recovered_frame_after_reset"
+    ],
+    "requirements": {
+      "byte_slice_sign_extension_and_x_safe_mask": {
+        "assertions": [
+          "A25_invalid_core_output_is_zero",
+          "A26a_byte0_is_result_lsb",
+          "A26b_byte1_is_result_mid",
+          "A26c_byte2_sign_extends_int18"
+        ],
+        "description": "result bytes are LSB-first with sign-extended byte 2 and zero mask when invalid",
+        "proved": true
+      },
+      "core_input_valid_and_data_stable_while_stalled": {
+        "assertions": [
+          "A13_core_input_stall_valid_stable",
+          "A14_core_input_stall_data_stable"
+        ],
+        "description": "core_in_valid and core_in_data remain stable while core_in_valid && !core_in_ready",
+        "proved": true
+      },
+      "core_out_ready_only_on_byte2_read_handshake": {
+        "assertions": [
+          "A05_rd_valid_equation",
+          "A11_monitor_rd_idx_equiv",
+          "A15_core_out_ready_only_byte2_handshake",
+          "A15b_core_out_ready_equation"
+        ],
+        "description": "core_out_ready is asserted only for the byte-2 host read handshake",
+        "proved": true
+      },
+      "ena_and_reset_pin_isolation": {
+        "assertions": [
+          "A04_wr_ready_equation",
+          "A19_ena_or_reset_masks_host_handshake",
+          "A20_busy_write_refused"
+        ],
+        "description": "ena==0 or rst_n==0 masks every exposed ready/valid/status handshake pin",
+        "proved": true
+      },
+      "no_core_in_valid_before_eight_accepted_bytes": {
+        "assertions": [
+          "A12_no_core_valid_before_frame",
+          "A12a_accepted_byte_monitor_relation",
+          "A12b_accepted_byte_monitor_bound",
+          "A12c_no_frame_valid_before_eight_bytes",
+          "A09b_core_in_valid_only_after_frame",
+          "A09_monitor_wr_idx_equiv",
+          "A10_monitor_in_buf_valid_equiv"
+        ],
+        "description": "core_in_valid cannot be high before eight accepted host write bytes",
+        "proved": true
+      },
+      "reset_clears_host_control_state": {
+        "assertions": [
+          "A16_reset_clears_wr_idx",
+          "A17_reset_clears_rd_idx",
+          "A18_reset_clears_in_buf_valid"
+        ],
+        "description": "a sampled reset edge clears wr_idx_q, rd_idx_q and in_buf_valid_q",
+        "proved": true
+      },
+      "uio_oe_constant_11111100": {
+        "assertions": [
+          "A01_uio_oe_constant"
+        ],
+        "description": "uio_oe is the constant 8'b1111_1100 on every cycle, including reset",
+        "proved": true
+      }
+    },
+    "runner": "scripts/run_phase6b_wrapper_formal.py",
+    "sby_file": "asic/formal/tt_wrapper.sby",
+    "sby_file_sha256": "58236de5652a33bca55caa0927c6134f3e1902c49fe5b7a4639b6343a27fb8e4",
+    "status": "PASS",
+    "tasks": {
+      "bmc": {
+        "assertion_count": 33,
+        "assertion_states": {
+          "A01_uio_oe_constant": "passed",
+          "A02_uio_out_low_bits_zero": "passed",
+          "A03_uio_out_pin_map": "passed",
+          "A04_wr_ready_equation": "passed",
+          "A05_rd_valid_equation": "passed",
+          "A06_in_frame_start_equation": "passed",
+          "A07_out_byte0_equation": "passed",
+          "A08_core_input_aliases": "passed",
+          "A09_monitor_wr_idx_equiv": "passed",
+          "A09b_core_in_valid_only_after_frame": "passed",
+          "A10_monitor_in_buf_valid_equiv": "passed",
+          "A10b_rd_idx_bounds": "passed",
+          "A11_monitor_rd_idx_equiv": "passed",
+          "A12_no_core_valid_before_frame": "passed",
+          "A12a_accepted_byte_monitor_relation": "passed",
+          "A12b_accepted_byte_monitor_bound": "passed",
+          "A12c_no_frame_valid_before_eight_bytes": "passed",
+          "A13_core_input_stall_valid_stable": "passed",
+          "A14_core_input_stall_data_stable": "passed",
+          "A15_core_out_ready_only_byte2_handshake": "passed",
+          "A15b_core_out_ready_equation": "passed",
+          "A16_reset_clears_wr_idx": "passed",
+          "A17_reset_clears_rd_idx": "passed",
+          "A18_reset_clears_in_buf_valid": "passed",
+          "A19_ena_or_reset_masks_host_handshake": "passed",
+          "A20_busy_write_refused": "passed",
+          "A21_wr_idx_holds_without_handshake": "passed",
+          "A22_rd_idx_holds_without_handshake": "passed",
+          "A23_core_handoff_clears_input_buffer": "passed",
+          "A25_invalid_core_output_is_zero": "passed",
+          "A26a_byte0_is_result_lsb": "passed",
+          "A26b_byte1_is_result_mid": "passed",
+          "A26c_byte2_sign_extends_int18": "passed"
+        },
+        "cover_count": 15,
+        "cover_states": {
+          "C01_first_write_byte_accepted": "skipped",
+          "C02_frame_buffer_filled": "skipped",
+          "C03_core_input_handshake": "skipped",
+          "C04_core_input_stall": "skipped",
+          "C05_core_result_valid": "skipped",
+          "C06_read_byte0_handshake": "skipped",
+          "C07_read_byte1_handshake": "skipped",
+          "C08_read_byte2_handshake_pops": "skipped",
+          "C09_ena_low_blocks_pending_result": "skipped",
+          "C10_busy_write_rejected": "skipped",
+          "C11_mid_frame_reset_asserted": "skipped",
+          "C12_six_frame_saturation": "skipped",
+          "C13_seventh_frame_refused": "skipped",
+          "C14_reset_after_a_result": "skipped",
+          "C15_recovered_frame_after_reset": "skipped"
+        },
+        "elapsed_seconds": 95.674,
+        "evidence": {
+          "config_file": "evidence/formal/tasks/bmc/config.sby",
+          "log_file": "evidence/formal/tasks/bmc/logfile.txt",
+          "status_file": "evidence/formal/tasks/bmc/status.txt",
+          "xml_file": "evidence/formal/tasks/bmc/results.xml"
+        },
+        "sby_exit_code": 0,
+        "sby_status": "PASS",
+        "status": "PASS",
+        "timed_out": false
+      },
+      "cover": {
+        "assertion_count": 33,
+        "assertion_states": {
+          "A01_uio_oe_constant": "skipped",
+          "A02_uio_out_low_bits_zero": "skipped",
+          "A03_uio_out_pin_map": "skipped",
+          "A04_wr_ready_equation": "skipped",
+          "A05_rd_valid_equation": "skipped",
+          "A06_in_frame_start_equation": "skipped",
+          "A07_out_byte0_equation": "skipped",
+          "A08_core_input_aliases": "skipped",
+          "A09_monitor_wr_idx_equiv": "skipped",
+          "A09b_core_in_valid_only_after_frame": "skipped",
+          "A10_monitor_in_buf_valid_equiv": "skipped",
+          "A10b_rd_idx_bounds": "skipped",
+          "A11_monitor_rd_idx_equiv": "skipped",
+          "A12_no_core_valid_before_frame": "skipped",
+          "A12a_accepted_byte_monitor_relation": "skipped",
+          "A12b_accepted_byte_monitor_bound": "skipped",
+          "A12c_no_frame_valid_before_eight_bytes": "skipped",
+          "A13_core_input_stall_valid_stable": "skipped",
+          "A14_core_input_stall_data_stable": "skipped",
+          "A15_core_out_ready_only_byte2_handshake": "skipped",
+          "A15b_core_out_ready_equation": "skipped",
+          "A16_reset_clears_wr_idx": "skipped",
+          "A17_reset_clears_rd_idx": "skipped",
+          "A18_reset_clears_in_buf_valid": "skipped",
+          "A19_ena_or_reset_masks_host_handshake": "skipped",
+          "A20_busy_write_refused": "skipped",
+          "A21_wr_idx_holds_without_handshake": "skipped",
+          "A22_rd_idx_holds_without_handshake": "skipped",
+          "A23_core_handoff_clears_input_buffer": "skipped",
+          "A25_invalid_core_output_is_zero": "skipped",
+          "A26a_byte0_is_result_lsb": "skipped",
+          "A26b_byte1_is_result_mid": "skipped",
+          "A26c_byte2_sign_extends_int18": "skipped"
+        },
+        "cover_count": 15,
+        "cover_states": {
+          "C01_first_write_byte_accepted": "passed",
+          "C02_frame_buffer_filled": "passed",
+          "C03_core_input_handshake": "passed",
+          "C04_core_input_stall": "passed",
+          "C05_core_result_valid": "passed",
+          "C06_read_byte0_handshake": "passed",
+          "C07_read_byte1_handshake": "passed",
+          "C08_read_byte2_handshake_pops": "passed",
+          "C09_ena_low_blocks_pending_result": "passed",
+          "C10_busy_write_rejected": "passed",
+          "C11_mid_frame_reset_asserted": "passed",
+          "C12_six_frame_saturation": "passed",
+          "C13_seventh_frame_refused": "passed",
+          "C14_reset_after_a_result": "passed",
+          "C15_recovered_frame_after_reset": "passed"
+        },
+        "elapsed_seconds": 60.165,
+        "evidence": {
+          "config_file": "evidence/formal/tasks/cover/config.sby",
+          "log_file": "evidence/formal/tasks/cover/logfile.txt",
+          "status_file": "evidence/formal/tasks/cover/status.txt",
+          "xml_file": "evidence/formal/tasks/cover/results.xml"
+        },
+        "sby_exit_code": 0,
+        "sby_status": "PASS",
+        "status": "PASS",
+        "timed_out": false
+      },
+      "prove": {
+        "assertion_count": 33,
+        "assertion_states": {
+          "A01_uio_oe_constant": "passed",
+          "A02_uio_out_low_bits_zero": "passed",
+          "A03_uio_out_pin_map": "passed",
+          "A04_wr_ready_equation": "passed",
+          "A05_rd_valid_equation": "passed",
+          "A06_in_frame_start_equation": "passed",
+          "A07_out_byte0_equation": "passed",
+          "A08_core_input_aliases": "passed",
+          "A09_monitor_wr_idx_equiv": "passed",
+          "A09b_core_in_valid_only_after_frame": "passed",
+          "A10_monitor_in_buf_valid_equiv": "passed",
+          "A10b_rd_idx_bounds": "passed",
+          "A11_monitor_rd_idx_equiv": "passed",
+          "A12_no_core_valid_before_frame": "passed",
+          "A12a_accepted_byte_monitor_relation": "passed",
+          "A12b_accepted_byte_monitor_bound": "passed",
+          "A12c_no_frame_valid_before_eight_bytes": "passed",
+          "A13_core_input_stall_valid_stable": "passed",
+          "A14_core_input_stall_data_stable": "passed",
+          "A15_core_out_ready_only_byte2_handshake": "passed",
+          "A15b_core_out_ready_equation": "passed",
+          "A16_reset_clears_wr_idx": "passed",
+          "A17_reset_clears_rd_idx": "passed",
+          "A18_reset_clears_in_buf_valid": "passed",
+          "A19_ena_or_reset_masks_host_handshake": "passed",
+          "A20_busy_write_refused": "passed",
+          "A21_wr_idx_holds_without_handshake": "passed",
+          "A22_rd_idx_holds_without_handshake": "passed",
+          "A23_core_handoff_clears_input_buffer": "passed",
+          "A25_invalid_core_output_is_zero": "passed",
+          "A26a_byte0_is_result_lsb": "passed",
+          "A26b_byte1_is_result_mid": "passed",
+          "A26c_byte2_sign_extends_int18": "passed"
+        },
+        "cover_count": 15,
+        "cover_states": {
+          "C01_first_write_byte_accepted": "skipped",
+          "C02_frame_buffer_filled": "skipped",
+          "C03_core_input_handshake": "skipped",
+          "C04_core_input_stall": "skipped",
+          "C05_core_result_valid": "skipped",
+          "C06_read_byte0_handshake": "skipped",
+          "C07_read_byte1_handshake": "skipped",
+          "C08_read_byte2_handshake_pops": "skipped",
+          "C09_ena_low_blocks_pending_result": "skipped",
+          "C10_busy_write_rejected": "skipped",
+          "C11_mid_frame_reset_asserted": "skipped",
+          "C12_six_frame_saturation": "skipped",
+          "C13_seventh_frame_refused": "skipped",
+          "C14_reset_after_a_result": "skipped",
+          "C15_recovered_frame_after_reset": "skipped"
+        },
+        "elapsed_seconds": 2.16,
+        "evidence": {
+          "config_file": "evidence/formal/tasks/prove/config.sby",
+          "log_file": "evidence/formal/tasks/prove/logfile.txt",
+          "status_file": "evidence/formal/tasks/prove/status.txt",
+          "xml_file": "evidence/formal/tasks/prove/results.xml"
+        },
+        "sby_exit_code": 0,
+        "sby_status": "PASS",
+        "status": "PASS",
+        "timed_out": false
+      }
+    },
+    "tool_versions": {
+      "engine": "smtbmc z3 (pinned OSS CAD Suite)",
+      "oss_cad_suite": "2026-12-23",
+      "python": "3.12.14",
+      "sby": "SBY v0.72",
+      "yosys": "Yosys 0.72+113 (git sha1 9e486d9dc, Release, GNU /usr/bin/x86_64-w64-mingw32-g++ 15.2.1)",
+      "z3": "Z3 version 4.15.5 - 64 bit"
+    },
+    "witnesses": {
+      "C01_first_write_byte_accepted": {
+        "file": "evidence/formal/witnesses/C01_first_write_byte_accepted.vcd",
+        "sha256": "e26de1578458615232c0c03706dd00b328d02507ef1f3c04b8b8f3bc9a8bbb86",
+        "size_bytes": 11120,
+        "solver_tracefile": "engine_0/trace0.vcd"
+      },
+      "C02_frame_buffer_filled": {
+        "file": "evidence/formal/witnesses/C02_frame_buffer_filled.vcd",
+        "sha256": "1e6b430cf2c9d3eea2fc3413780f3b1953deb38e6c3bf6986f2684896b195a83",
+        "size_bytes": 28587,
+        "solver_tracefile": "engine_0/trace2.vcd"
+      },
+      "C03_core_input_handshake": {
+        "file": "evidence/formal/witnesses/C03_core_input_handshake.vcd",
+        "sha256": "5b87cae3b4736b54c0bf57d744da4bde19d109a45ce5deb4d88a48ea94574dc4",
+        "size_bytes": 28587,
+        "solver_tracefile": "engine_0/trace3.vcd"
+      },
+      "C04_core_input_stall": {
+        "file": "evidence/formal/witnesses/C04_core_input_stall.vcd",
+        "sha256": "1e6b430cf2c9d3eea2fc3413780f3b1953deb38e6c3bf6986f2684896b195a83",
+        "size_bytes": 28587,
+        "solver_tracefile": "engine_0/trace2.vcd"
+      },
+      "C05_core_result_valid": {
+        "file": "evidence/formal/witnesses/C05_core_result_valid.vcd",
+        "sha256": "8ae0fd7a6952b85b19f90c97118b5270e8f054f5d7adb2dc5ff6203c80119fb2",
+        "size_bytes": 35540,
+        "solver_tracefile": "engine_0/trace4.vcd"
+      },
+      "C06_read_byte0_handshake": {
+        "file": "evidence/formal/witnesses/C06_read_byte0_handshake.vcd",
+        "sha256": "eb83832f0ed3e8965e454cc5c5368735c0043488a388e1cf5648e44eb2e9fa45",
+        "size_bytes": 35540,
+        "solver_tracefile": "engine_0/trace5.vcd"
+      },
+      "C07_read_byte1_handshake": {
+        "file": "evidence/formal/witnesses/C07_read_byte1_handshake.vcd",
+        "sha256": "97563dc24b8d6564ca05413710cd81f2fec6a9808a66d98e17e225ead9d28935",
+        "size_bytes": 37751,
+        "solver_tracefile": "engine_0/trace7.vcd"
+      },
+      "C08_read_byte2_handshake_pops": {
+        "file": "evidence/formal/witnesses/C08_read_byte2_handshake_pops.vcd",
+        "sha256": "449bf5227589e6eca3fe626ff9873dba7e59fd3bf6dba2b6d2b576c1b5f200b1",
+        "size_bytes": 39962,
+        "solver_tracefile": "engine_0/trace8.vcd"
+      },
+      "C09_ena_low_blocks_pending_result": {
+        "file": "evidence/formal/witnesses/C09_ena_low_blocks_pending_result.vcd",
+        "sha256": "8ae0fd7a6952b85b19f90c97118b5270e8f054f5d7adb2dc5ff6203c80119fb2",
+        "size_bytes": 35540,
+        "solver_tracefile": "engine_0/trace4.vcd"
+      },
+      "C10_busy_write_rejected": {
+        "file": "evidence/formal/witnesses/C10_busy_write_rejected.vcd",
+        "sha256": "1e6b430cf2c9d3eea2fc3413780f3b1953deb38e6c3bf6986f2684896b195a83",
+        "size_bytes": 28587,
+        "solver_tracefile": "engine_0/trace2.vcd"
+      },
+      "C11_mid_frame_reset_asserted": {
+        "file": "evidence/formal/witnesses/C11_mid_frame_reset_asserted.vcd",
+        "sha256": "382466963eb9d1316fbd8eca40b16c21922fb9ab56a4e4798f05aaae9f86db65",
+        "size_bytes": 13303,
+        "solver_tracefile": "engine_0/trace1.vcd"
+      },
+      "C12_six_frame_saturation": {
+        "file": "evidence/formal/witnesses/C12_six_frame_saturation.vcd",
+        "sha256": "b6533d9f8861714fb69b3b249aacf52815b32f0ea5dcf69fa1b94eea22ed9663",
+        "size_bytes": 131382,
+        "solver_tracefile": "engine_0/trace10.vcd"
+      },
+      "C13_seventh_frame_refused": {
+        "file": "evidence/formal/witnesses/C13_seventh_frame_refused.vcd",
+        "sha256": "1e6b430cf2c9d3eea2fc3413780f3b1953deb38e6c3bf6986f2684896b195a83",
+        "size_bytes": 28587,
+        "solver_tracefile": "engine_0/trace2.vcd"
+      },
+      "C14_reset_after_a_result": {
+        "file": "evidence/formal/witnesses/C14_reset_after_a_result.vcd",
+        "sha256": "691985285aeffa51ab7f9e7bcaf501056dda564690434f481f5162eaceb2df55",
+        "size_bytes": 37751,
+        "solver_tracefile": "engine_0/trace6.vcd"
+      },
+      "C15_recovered_frame_after_reset": {
+        "file": "evidence/formal/witnesses/C15_recovered_frame_after_reset.vcd",
+        "sha256": "14f2d70907bfcf67d5d5dc47cae41e30cbea519998b65355991f5ae54f9ff876",
+        "size_bytes": 42173,
+        "solver_tracefile": "engine_0/trace9.vcd"
+      }
+    }
+  },
+  "generated_at_utc": "2027-01-02T00:54:36.536763+00:00",
+  "reproduction": {
+    "dv_full": "python scripts/run_phase6b_wrapper_dv.py --full",
+    "formal_all": "python scripts/run_phase6b_wrapper_formal.py",
+    "validate": "python -m asic.phase6b_results"
+  },
+  "review_status": "awaiting independent review; Phase 6B branch not merged",
+  "schema": 1,
+  "stage": "Phase 6B wrapper pin-level DV and wrapper formal",
+  "status": "PASS"
+}

@@ -1,0 +1,78 @@
+{
+  "checks": {
+    "completed_frame_checks": 2600,
+    "output_x_state_samples": 58898,
+    "pin_contract_samples": 58899,
+    "read_byte_value_checks": 23788,
+    "uio_oe_constant_checks": 58899
+  },
+  "completion_count": 2600,
+  "completion_sequence_sha256": "3cf18223e798bed4da7e83e6795b5cc9f05f46701ba57ffbeadc9ed8ebdfe07f",
+  "counters": {
+    "busy_write_attempts": 2097,
+    "ena_low_cycles": 0,
+    "frames_accepted": 2600,
+    "frames_completed": 2600,
+    "read_bubble_cycles": 12001,
+    "read_offer_cycles": 19801,
+    "read_stall_cycles": 4094,
+    "read_transfers": 7800,
+    "reset_aborted_read_bytes": 0,
+    "reset_aborted_write_bytes": 0,
+    "reset_edges": 0,
+    "write_offer_cycles": 22897,
+    "write_transfers": 20800
+  },
+  "cycles": 29449,
+  "error_counts": {
+    "arithmetic": 0,
+    "ordering": 0,
+    "protocol": 0,
+    "simulation": 0,
+    "x_state": 0
+  },
+  "fifo_depth": 4,
+  "phase": "Phase 6B wrapper DV",
+  "reset_events": [],
+  "runtime": {
+    "cocotb": "2.1.0",
+    "python": "3.12.14",
+    "simulator": "icarus",
+    "simulator_version": "Icarus Verilog version 14.0 (devel) (s20260301-1708-geb2f75a2a-dirty)"
+  },
+  "scenario": "wrapper-random",
+  "schema": 1,
+  "scoreboard": {
+    "accepted": 2600,
+    "capacity_limit": 6,
+    "completed": 2600,
+    "fifo_depth": 4,
+    "flushed": 0,
+    "input_buffer_capacity": 1,
+    "max_outstanding": 2,
+    "next_tx_id": 2601,
+    "outstanding": 0,
+    "queue_length": 0,
+    "saturation_limit_frames": 6
+  },
+  "seed": 6301,
+  "status": "PASS",
+  "target_frames": 2600,
+  "test_metrics": {
+    "random_regression": {
+      "forced_read_low_cycles": 4060,
+      "forced_write_bubble_cycles": 3464,
+      "frames_accepted": 2600,
+      "frames_completed": 2600,
+      "frames_flushed": 0,
+      "max_cycles_bound": 109000,
+      "max_outstanding": 2,
+      "read_high_probability": 0.78,
+      "reserved_bits_randomized_cycles": 29448,
+      "seed": 6301,
+      "target_frames": 2600,
+      "word_stream_sha256": "3cf18223e798bed4da7e83e6795b5cc9f05f46701ba57ffbeadc9ed8ebdfe07f",
+      "write_bubble_cycles": 6542
+    }
+  }
+}

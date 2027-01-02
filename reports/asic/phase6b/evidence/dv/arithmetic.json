@@ -1,0 +1,372 @@
+{
+  "checks": {
+    "completed_frame_checks": 9,
+    "output_x_state_samples": 252,
+    "pin_contract_samples": 253,
+    "read_byte_value_checks": 54,
+    "uio_oe_constant_checks": 253
+  },
+  "completion_count": 9,
+  "completion_history": [
+    {
+      "accepted_cycle": 8,
+      "actual": -65024,
+      "completed_cycle": 14,
+      "expected": -65024,
+      "expected_int24_hex": "0xff0200",
+      "input_word_hex": "0x7f7f7f7f80808080",
+      "latency_cycles": 6,
+      "raw_int24_hex": "0xff0200",
+      "read_bytes_hex": [
+        "0x00",
+        "0x02",
+        "0xff"
+      ],
+      "tx_id": 1
+    },
+    {
+      "accepted_cycle": 22,
+      "actual": 65536,
+      "completed_cycle": 28,
+      "expected": 65536,
+      "expected_int24_hex": "0x010000",
+      "input_word_hex": "0x8080808080808080",
+      "latency_cycles": 6,
+      "raw_int24_hex": "0x010000",
+      "read_bytes_hex": [
+        "0x00",
+        "0x00",
+        "0x01"
+      ],
+      "tx_id": 2
+    },
+    {
+      "accepted_cycle": 36,
+      "actual": -128,
+      "completed_cycle": 42,
+      "expected": -128,
+      "expected_int24_hex": "0xffff80",
+      "input_word_hex": "0x0000008000000001",
+      "latency_cycles": 6,
+      "raw_int24_hex": "0xffff80",
+      "read_bytes_hex": [
+        "0x80",
+        "0xff",
+        "0xff"
+      ],
+      "tx_id": 3
+    },
+    {
+      "accepted_cycle": 50,
+      "actual": -127,
+      "completed_cycle": 56,
+      "expected": -127,
+      "expected_int24_hex": "0xffff81",
+      "input_word_hex": "0x0000008100000001",
+      "latency_cycles": 6,
+      "raw_int24_hex": "0xffff81",
+      "read_bytes_hex": [
+        "0x81",
+        "0xff",
+        "0xff"
+      ],
+      "tx_id": 4
+    },
+    {
+      "accepted_cycle": 64,
+      "actual": 127,
+      "completed_cycle": 70,
+      "expected": 127,
+      "expected_int24_hex": "0x00007f",
+      "input_word_hex": "0x0000007f00000001",
+      "latency_cycles": 6,
+      "raw_int24_hex": "0x00007f",
+      "read_bytes_hex": [
+        "0x7f",
+        "0x00",
+        "0x00"
+      ],
+      "tx_id": 5
+    },
+    {
+      "accepted_cycle": 78,
+      "actual": 0,
+      "completed_cycle": 84,
+      "expected": 0,
+      "expected_int24_hex": "0x000000",
+      "input_word_hex": "0x0000000000000000",
+      "latency_cycles": 6,
+      "raw_int24_hex": "0x000000",
+      "read_bytes_hex": [
+        "0x00",
+        "0x00",
+        "0x00"
+      ],
+      "tx_id": 6
+    },
+    {
+      "accepted_cycle": 92,
+      "actual": -128,
+      "completed_cycle": 98,
+      "expected": -128,
+      "expected_int24_hex": "0xffff80",
+      "input_word_hex": "0x8000000001000000",
+      "latency_cycles": 6,
+      "raw_int24_hex": "0xffff80",
+      "read_bytes_hex": [
+        "0x80",
+        "0xff",
+        "0xff"
+      ],
+      "tx_id": 7
+    },
+    {
+      "accepted_cycle": 106,
+      "actual": 32768,
+      "completed_cycle": 112,
+      "expected": 32768,
+      "expected_int24_hex": "0x008000",
+      "input_word_hex": "0x0000808000008080",
+      "latency_cycles": 6,
+      "raw_int24_hex": "0x008000",
+      "read_bytes_hex": [
+        "0x00",
+        "0x80",
+        "0x00"
+      ],
+      "tx_id": 8
+    },
+    {
+      "accepted_cycle": 120,
+      "actual": 0,
+      "completed_cycle": 126,
+      "expected": 0,
+      "expected_int24_hex": "0x000000",
+      "input_word_hex": "0x01010101ff01ff01",
+      "latency_cycles": 6,
+      "raw_int24_hex": "0x000000",
+      "read_bytes_hex": [
+        "0x00",
+        "0x00",
+        "0x00"
+      ],
+      "tx_id": 9
+    }
+  ],
+  "completion_sequence_sha256": "56cd012df00969ac35cdca738e801086718c32ce8f966832d2fe30a80fa54a5a",
+  "counters": {
+    "busy_write_attempts": 0,
+    "ena_low_cycles": 0,
+    "frames_accepted": 9,
+    "frames_completed": 9,
+    "read_bubble_cycles": 27,
+    "read_offer_cycles": 54,
+    "read_stall_cycles": 0,
+    "read_transfers": 27,
+    "reset_aborted_read_bytes": 0,
+    "reset_aborted_write_bytes": 0,
+    "reset_edges": 0,
+    "write_offer_cycles": 72,
+    "write_transfers": 72
+  },
+  "cycles": 126,
+  "error_counts": {
+    "arithmetic": 0,
+    "ordering": 0,
+    "protocol": 0,
+    "simulation": 0,
+    "x_state": 0
+  },
+  "fifo_depth": 4,
+  "phase": "Phase 6B wrapper DV",
+  "reset_events": [],
+  "runtime": {
+    "cocotb": "2.1.0",
+    "python": "3.12.14",
+    "simulator": "icarus",
+    "simulator_version": "Icarus Verilog version 14.0 (devel) (s20260301-1708-geb2f75a2a-dirty)"
+  },
+  "scenario": "wrapper-directed-arithmetic",
+  "schema": 1,
+  "scoreboard": {
+    "accepted": 9,
+    "capacity_limit": 6,
+    "completed": 9,
+    "fifo_depth": 4,
+    "flushed": 0,
+    "input_buffer_capacity": 1,
+    "max_outstanding": 1,
+    "next_tx_id": 10,
+    "outstanding": 0,
+    "queue_length": 0,
+    "saturation_limit_frames": 6
+  },
+  "seed": null,
+  "status": "PASS",
+  "target_frames": null,
+  "test_metrics": {
+    "directed_arithmetic": {
+      "case_count": 9,
+      "cases": [
+        {
+          "actual": -65024,
+          "expected": -65024,
+          "expected_int24_hex": "0xff0200",
+          "input_word_hex": "0x7f7f7f7f80808080",
+          "label": "minimum_-65024",
+          "passed": true,
+          "raw_int24_hex": "0xff0200",
+          "read_bytes_hex": [
+            "0x00",
+            "0x02",
+            "0xff"
+          ]
+        },
+        {
+          "actual": 65536,
+          "expected": 65536,
+          "expected_int24_hex": "0x010000",
+          "input_word_hex": "0x8080808080808080",
+          "label": "maximum_+65536",
+          "passed": true,
+          "raw_int24_hex": "0x010000",
+          "read_bytes_hex": [
+            "0x00",
+            "0x00",
+            "0x01"
+          ]
+        },
+        {
+          "actual": -128,
+          "expected": -128,
+          "expected_int24_hex": "0xffff80",
+          "input_word_hex": "0x0000008000000001",
+          "label": "negative_-128",
+          "passed": true,
+          "raw_int24_hex": "0xffff80",
+          "read_bytes_hex": [
+            "0x80",
+            "0xff",
+            "0xff"
+          ]
+        },
+        {
+          "actual": -127,
+          "expected": -127,
+          "expected_int24_hex": "0xffff81",
+          "input_word_hex": "0x0000008100000001",
+          "label": "negative_-127",
+          "passed": true,
+          "raw_int24_hex": "0xffff81",
+          "read_bytes_hex": [
+            "0x81",
+            "0xff",
+            "0xff"
+          ]
+        },
+        {
+          "actual": 127,
+          "expected": 127,
+          "expected_int24_hex": "0x00007f",
+          "input_word_hex": "0x0000007f00000001",
+          "label": "positive_127",
+          "passed": true,
+          "raw_int24_hex": "0x00007f",
+          "read_bytes_hex": [
+            "0x7f",
+            "0x00",
+            "0x00"
+          ]
+        },
+        {
+          "actual": 0,
+          "expected": 0,
+          "expected_int24_hex": "0x000000",
+          "input_word_hex": "0x0000000000000000",
+          "label": "zero",
+          "passed": true,
+          "raw_int24_hex": "0x000000",
+          "read_bytes_hex": [
+            "0x00",
+            "0x00",
+            "0x00"
+          ]
+        },
+        {
+          "actual": -128,
+          "expected": -128,
+          "expected_int24_hex": "0xffff80",
+          "input_word_hex": "0x8000000001000000",
+          "label": "lane3_min",
+          "passed": true,
+          "raw_int24_hex": "0xffff80",
+          "read_bytes_hex": [
+            "0x80",
+            "0xff",
+            "0xff"
+          ]
+        },
+        {
+          "actual": 32768,
+          "expected": 32768,
+          "expected_int24_hex": "0x008000",
+          "input_word_hex": "0x0000808000008080",
+          "label": "pair_sum_32768",
+          "passed": true,
+          "raw_int24_hex": "0x008000",
+          "read_bytes_hex": [
+            "0x00",
+            "0x80",
+            "0x00"
+          ]
+        },
+        {
+          "actual": 0,
+          "expected": 0,
+          "expected_int24_hex": "0x000000",
+          "input_word_hex": "0x01010101ff01ff01",
+          "label": "cancellation",
+          "passed": true,
+          "raw_int24_hex": "0x000000",
+          "read_bytes_hex": [
+            "0x00",
+            "0x00",
+            "0x00"
+          ]
+        }
+      ],
+      "maximum_extreme": {
+        "actual": 65536,
+        "expected": 65536,
+        "expected_int24_hex": "0x010000",
+        "input_word_hex": "0x8080808080808080",
+        "label": "maximum_+65536",
+        "passed": true,
+        "raw_int24_hex": "0x010000",
+        "read_bytes_hex": [
+          "0x00",
+          "0x00",
+          "0x01"
+        ]
+      },
+      "minimum_extreme": {
+        "actual": -65024,
+        "expected": -65024,
+        "expected_int24_hex": "0xff0200",
+        "input_word_hex": "0x7f7f7f7f80808080",
+        "label": "minimum_-65024",
+        "passed": true,
+        "raw_int24_hex": "0xff0200",
+        "read_bytes_hex": [
+          "0x00",
+          "0x02",
+          "0xff"
+        ]
+      },
+      "sign_extension_byte2_observed": {
+        "negative_-128_byte2": "0xff",
+        "positive_65536_byte2": "0x01"
+      }
+    }
+  }
+}

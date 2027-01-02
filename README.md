@@ -296,9 +296,12 @@ and the owner approved and froze **D-09-A4** (Variant A pure synchronous byte
 bridge, no BIST, `ena`-qualified ready/valid, X-safe output mask,
 `FIFO_DEPTH=4`, six-frame serial-host saturation limit recorded). **D-10
 remains open** (the IHP SG13G2 1x2 / SKY130 HD 1x2 20 ns / 50 MHz
-recommendations are not frozen). Phase 6B wrapper DV and formal work proceeds
-on `phase6b-wrapper-dv-formal`; see
-[docs/PHASE6A_FEASIBILITY_REPORT.md](docs/PHASE6A_FEASIBILITY_REPORT.md).
+recommendations are not frozen). Phase 6B wrapper pin-level DV and wrapper
+formal evidence is complete on `phase6b-wrapper-dv-formal` and awaits
+independent review; see
+[docs/PHASE6B_WRAPPER_REPORT.md](docs/PHASE6B_WRAPPER_REPORT.md) and the
+frozen [docs/ASIC_SPEC.md](docs/ASIC_SPEC.md). D-10 remains open and Phase 6B
+is not merged.
 
 ## License
 

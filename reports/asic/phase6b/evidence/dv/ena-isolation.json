@@ -1,0 +1,115 @@
+{
+  "checks": {
+    "completed_frame_checks": 2,
+    "output_x_state_samples": 68,
+    "pin_contract_samples": 69,
+    "read_byte_value_checks": 18,
+    "uio_oe_constant_checks": 69
+  },
+  "completion_count": 2,
+  "completion_history": [
+    {
+      "accepted_cycle": 8,
+      "actual": 300,
+      "completed_cycle": 23,
+      "expected": 300,
+      "expected_int24_hex": "0x00012c",
+      "input_word_hex": "0x04030201281e140a",
+      "latency_cycles": 15,
+      "raw_int24_hex": "0x00012c",
+      "read_bytes_hex": [
+        "0x2c",
+        "0x01",
+        "0x00"
+      ],
+      "tx_id": 1
+    },
+    {
+      "accepted_cycle": 28,
+      "actual": -65024,
+      "completed_cycle": 34,
+      "expected": -65024,
+      "expected_int24_hex": "0xff0200",
+      "input_word_hex": "0x7f7f7f7f80808080",
+      "latency_cycles": 6,
+      "raw_int24_hex": "0xff0200",
+      "read_bytes_hex": [
+        "0x00",
+        "0x02",
+        "0xff"
+      ],
+      "tx_id": 2
+    }
+  ],
+  "completion_sequence_sha256": "a1c92c854b9a978f6709874b9817a4e91fdae1685c565277b407dd98a1b8696f",
+  "counters": {
+    "busy_write_attempts": 6,
+    "ena_low_cycles": 6,
+    "frames_accepted": 2,
+    "frames_completed": 2,
+    "read_bubble_cycles": 9,
+    "read_offer_cycles": 15,
+    "read_stall_cycles": 3,
+    "read_transfers": 6,
+    "reset_aborted_read_bytes": 0,
+    "reset_aborted_write_bytes": 0,
+    "reset_edges": 0,
+    "write_offer_cycles": 22,
+    "write_transfers": 16
+  },
+  "cycles": 34,
+  "error_counts": {
+    "arithmetic": 0,
+    "ordering": 0,
+    "protocol": 0,
+    "simulation": 0,
+    "x_state": 0
+  },
+  "fifo_depth": 4,
+  "phase": "Phase 6B wrapper DV",
+  "reset_events": [],
+  "runtime": {
+    "cocotb": "2.1.0",
+    "python": "3.12.14",
+    "simulator": "icarus",
+    "simulator_version": "Icarus Verilog version 14.0 (devel) (s20260301-1708-geb2f75a2a-dirty)"
+  },
+  "scenario": "wrapper-directed-ena-isolation",
+  "schema": 1,
+  "scoreboard": {
+    "accepted": 2,
+    "capacity_limit": 6,
+    "completed": 2,
+    "fifo_depth": 4,
+    "flushed": 0,
+    "input_buffer_capacity": 1,
+    "max_outstanding": 1,
+    "next_tx_id": 3,
+    "outstanding": 0,
+    "queue_length": 0,
+    "saturation_limit_frames": 6
+  },
+  "seed": null,
+  "status": "PASS",
+  "target_frames": null,
+  "test_metrics": {
+    "directed_ena_isolation": {
+      "core_out_valid_while_pins_suppressed_cycles": 6,
+      "ena_low_cycles": 6,
+      "host_transfers_during_ena_low": 0,
+      "in_buf_valid_q_during_ena_low": 0,
+      "ordered_results": [
+        300,
+        -65024
+      ],
+      "outstanding_frames_unchanged": 1,
+      "pins_suppressed_every_cycle": true,
+      "queued_result_after_ena_restore": 300,
+      "rd_idx_q_before": 0,
+      "rd_idx_q_during_ena_low": 0,
+      "resumed_partial_frame_result": -65024,
+      "wr_idx_q_before": 3,
+      "wr_idx_q_during_ena_low": 3
+    }
+  }
+}
