@@ -1,0 +1,180 @@
+name: Phase 6C IHP H-03 KLayout DRC (opt-in)
+
+# Manual-dispatch KLayout DRC of the frozen H-03 IHP SG13G2 GDS. KLayout and
+# ciel run inside the pinned LibreLane container. No LibreLane hardening, P&R,
+# or netlist modification is performed by this workflow.
+#
+# The DRC runner replicates LibreLane 3.1.0's KLayout.DRC step for ihp-sg13g2:
+# the top-level ihp-sg13g2.drc deck with no_recommended=true and run_mode=deep.
+# KLayout.Density and KLayout.Antenna are separate LibreLane steps in the IHP
+# configuration, not part of KLayout.DRC.
+#
+# TEMPORARY: the branch-scoped push trigger below exists only so the new
+# workflow can be executed while it is not yet on the default branch. It is
+# removed before the final commit; the finished workflow is dispatch-only.
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - phase6c-ihp-h03-klayout-drc
+    paths:
+      - .github/workflows/ihp-h03-klayout-drc.yml
+      - scripts/run_phase6c_h03_klayout_drc.py
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: phase6c-ihp-h03-klayout-drc
+  cancel-in-progress: false
+
+env:
+  H03_RUN_ID: "53237875009"
+  H03_ARTIFACT_ID: "18441940908"
+  H03_ARTIFACT_NAME: phase6a-B-02-ihp-sg13g2-raw
+  H03_GDS_SHA256: 0598dfb6d6a6e004830b37769dd009103c8c7985f4ce16976e552ca294fd8f3a
+  IHP_PDK_COMMIT: e73adb4045731ddec21634146d536380057f6a26
+  TOOL_IMAGE: ghcr.io/librelane/librelane:3.1.0@sha256:7ef59cbef9f3285e519f94ae394147614e0cdf10c65f0b9635d98be2860e0830
+  DRC_ROOT: reports/generated/h03_klayout_drc
+
+jobs:
+  klayout-drc:
+    name: KLayout DRC (official IHP deck, pinned container)
+    runs-on: ubuntu-26.04
+    timeout-minutes: 90
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Download H-03 raw hardening artifact
+        uses: actions/download-artifact@v8
+        with:
+          name: ${{ env.H03_ARTIFACT_NAME }}
+          run-id: ${{ env.H03_RUN_ID }}
+          github-token: ${{ github.token }}
+          repository: ${{ github.repository }}
+          path: ${{ env.DRC_ROOT }}/artifact
+
+      - name: Verify H-03 artifact provenance before DRC
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib
+          import json
+          from pathlib import Path
+
+          root = Path("reports/generated/h03_klayout_drc/artifact")
+          expected_gds = "0598dfb6d6a6e004830b37769dd009103c8c7985f4ce16976e552ca294fd8f3a"
+          build = json.loads((root / "phase6a_build_info.json").read_text(encoding="utf-8"))
+          assert build["run_label"] == "H-03", build.get("run_label")
+          assert str(build["workflow_run_id"]) == "53237875009", build.get("workflow_run_id")
+          assert build["pdk"] == "ihp-sg13g2", build.get("pdk")
+          assert build["clock_period_ns"] == 20, build.get("clock_period_ns")
+          assert build["postroute_artifact_name"] == "phase6a-B-02-ihp-sg13g2-raw", build.get("postroute_artifact_name")
+          gds = root / "runs" / "wokwi" / "final" / "gds" / "tt_um_wenda_siliconpilot.gds"
+          digest = hashlib.sha256(gds.read_bytes()).hexdigest()
+          assert digest == expected_gds, f"GDS SHA-256 mismatch: {digest}"
+          record = (root / "phase6a_gds_sha256.txt").read_text(encoding="utf-8")
+          assert expected_gds in record, "phase6a_gds_sha256.txt does not record the expected digest"
+          print(f"GDS SHA-256 verified: {digest}")
+          print(f"GDS bytes: {gds.stat().st_size}")
+          print(f"H-03 hardening run: {build['workflow_run_id']}")
+          print(f"IHP PDK: {build['pdk']}, clock period: {build['clock_period_ns']} ns")
+          PY
+
+      - name: Fetch pinned IHP SG13G2 PDK via ciel (LibreLane container)
+        shell: bash
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          docker run --rm \
+            --user "$(id -u):$(id -g)" \
+            -e HOME=/tmp \
+            -e GITHUB_TOKEN \
+            -e IHP_PDK_COMMIT \
+            -v "$PWD:/work" \
+            -w /work \
+            --entrypoint /bin/sh \
+            "$TOOL_IMAGE" -c '
+              set -eu
+              ciel enable --pdk-family ihp-sg13 --pdk-root "$PWD/pdk_root" "$IHP_PDK_COMMIT"
+            '
+
+      - name: Run official IHP SG13G2 KLayout DRC (pinned LibreLane container)
+        shell: bash
+        run: |
+          set -euo pipefail
+          docker run --rm \
+            --user "$(id -u):$(id -g)" \
+            -e HOME=/tmp \
+            -e PYTHONDONTWRITEBYTECODE=1 \
+            -e IHP_PDK_COMMIT \
+            -v "$PWD:/work" \
+            -w /work \
+            --entrypoint /bin/sh \
+            "$TOOL_IMAGE" -c '
+              set -eu
+              klayout -b -v
+              python3 scripts/run_phase6c_h03_klayout_drc.py run \
+                --artifact-dir reports/generated/h03_klayout_drc/artifact \
+                --pdk-root "$PWD/pdk_root/ciel/ihp-sg13/versions/$IHP_PDK_COMMIT" \
+                --out-dir reports/generated/h03_klayout_drc/drc
+            '
+
+      - name: Print KLayout DRC summary
+        if: always()
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+
+          path = Path("reports/generated/h03_klayout_drc/drc/drc_summary.json")
+          if not path.is_file():
+              print("No drc_summary.json was produced")
+              raise SystemExit(0)
+          data = json.loads(path.read_text(encoding="utf-8"))
+          print("status:", data["status"])
+          print("verdict:", data["verdict"])
+          print("wall_seconds:", data["wall_seconds"])
+          print("klayout_version:", data["tool"]["version"].splitlines()[0] if data["tool"]["version"] else "unknown")
+          print("gds_sha256:", data["input"]["gds_sha256"])
+          print("pdk_commit:", data["pdk"]["pdk_commit"])
+          print("main_deck:", data["pdk"]["main_deck"]["relative_path"])
+          print("main_deck_sha256:", data["pdk"]["main_deck"]["sha256"])
+          violations = data["violations"]
+          print("total_items:", violations["total_items"])
+          print("total_multiplicity:", violations["total_multiplicity"])
+          print("declared_category_count:", violations["declared_category_count"])
+          print("category_count_with_items:", violations["category_count_with_items"])
+          print("unknown_categories:", violations["unknown_categories"])
+          for category in sorted(violations["nonzero_categories"], key=lambda item: (-item["item_count"], item["path"])):
+              sample = category.get("sample") or {}
+              print(
+                  "  {:s}: items={:d} multiplicity={:d} cell={!s} bbox={!s}".format(
+                      category["path"],
+                      category["item_count"],
+                      category["multiplicity_total"],
+                      sample.get("cell"),
+                      sample.get("bbox"),
+                  )
+              )
+          if data["outputs"].get("parse_error"):
+              print("parse_error:", data["outputs"]["parse_error"])
+          if data["outputs"].get("tool_error"):
+              print("tool_error:", data["outputs"]["tool_error"])
+          PY
+
+      - name: Upload KLayout DRC results
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: h03-klayout-drc
+          path: ${{ env.DRC_ROOT }}/drc/
+          if-no-files-found: error
+          retention-days: 30
