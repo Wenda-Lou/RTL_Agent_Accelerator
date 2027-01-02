@@ -46,12 +46,16 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Download Stage B raw artifacts from run ${{ env.STAGEB_RUN_ID }}
+      - name: Download IHP raw artifact from run ${{ env.STAGEB_RUN_ID }}
         uses: actions/download-artifact@v8
         with:
           run-id: ${{ env.STAGEB_RUN_ID }}
           github-token: ${{ github.token }}
-          path: stageb_artifacts
+          # Single-artifact runs are extracted directly into path (v8 does not
+          # create an artifact-name subdirectory); path is therefore the exact
+          # directory expected by run_postroute_stress_sweep.py.
+          name: phase6a-B-02-ihp-sg13g2-raw
+          path: stageb_artifacts/phase6a-B-02-ihp-sg13g2-raw
 
       - name: Fetch pinned PDK Liberty files via ciel (LibreLane container)
         shell: bash
